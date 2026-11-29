@@ -1,0 +1,47 @@
+{
+	"_comment": "Bulguksa (gyeongju_01) layout candidates for comparison only. Load together with gyeongju_test_stages.json (which defines the gyeongju destination and the current layout gyeongju_01). Not in data/*.json, not exported.",
+	"stages": [
+		{
+			"id": "gyeongju_01_wide",
+			"destination": "gyeongju",
+			"name_ko": "경주 1 · 불국사 (후보: 석축 I3h)",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"board": { "cols": 8, "rows": 5 },
+			"walls": [],
+			"blocks": [
+				{ "id": "rd", "color": "roof_dark", "shape": "I3h", "pos": [0, 0], "capacity": "auto" },
+				{ "id": "wg", "color": "wall_gold", "shape": "I2h", "pos": [5, 0], "capacity": "auto" },
+				{ "id": "dr", "color": "dancheong_red", "shape": "dot", "pos": [7, 0], "capacity": "auto" },
+				{ "id": "sk", "color": "sky", "shape": "I2h", "pos": [3, 1], "capacity": "auto" },
+				{ "id": "ss", "color": "stone_shadow", "shape": "I3h", "pos": [0, 2], "capacity": "auto" },
+				{ "id": "sl", "color": "stone_light", "shape": "I3h", "pos": [4, 2], "capacity": "auto" },
+				{ "id": "bl", "color": "blossom", "shape": "I2v", "pos": [7, 2], "capacity": "auto" },
+				{ "id": "pi", "color": "pine", "shape": "dot", "pos": [3, 4], "capacity": "auto" }
+			]
+		},
+		{
+			"id": "gyeongju_01_8x4",
+			"destination": "gyeongju",
+			"name_ko": "경주 1 · 불국사 (후보: 8x4)",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"board": { "cols": 8, "rows": 4 },
+			"walls": [],
+			"blocks": [
+				{ "id": "rd", "color": "roof_dark", "shape": "I3h", "pos": [0, 0], "capacity": "auto" },
+				{ "id": "wg", "color": "wall_gold", "shape": "I2h", "pos": [5, 0], "capacity": "auto" },
+				{ "id": "dr", "color": "dancheong_red", "shape": "dot", "pos": [7, 0], "capacity": "auto" },
+				{ "id": "sk", "color": "sky", "shape": "I2h", "pos": [3, 1], "capacity": "auto" },
+				{ "id": "ss", "color": "stone_shadow", "shape": "Lr", "pos": [0, 2], "capacity": "auto" },
+				{ "id": "sl", "color": "stone_light", "shape": "O", "pos": [5, 2], "capacity": "auto" },
+				{ "id": "bl", "color": "blossom", "shape": "I2v", "pos": [7, 2], "capacity": "auto" },
+				{ "id": "pi", "color": "pine", "shape": "dot", "pos": [3, 3], "capacity": "auto" }
+			]
+		}
+	]
+}

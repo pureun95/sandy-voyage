@@ -1,0 +1,10 @@
+[
+ {"key": "water",     "name_ko": "하늘·수면",   "color": "#4f82f5"},
+ {"key": "dusk",      "name_ko": "노을·반영",   "color": "#a495f0"},
+ {"key": "blossom",   "name_ko": "벚꽃·구름",   "color": "#f59ddb"},
+ {"key": "roof",      "name_ko": "기와·그늘",   "color": "#46507f"},
+ {"key": "pine",      "name_ko": "소나무·단청", "color": "#3f7f6f"},
+ {"key": "lantern",   "name_ko": "등불·석축",   "color": "#f7c060"},
+ {"key": "pillar",    "name_ko": "기둥·난간",   "color": "#c4503f"},
+ {"key": "leaf",      "name_ko": "새잎·풀",     "color": "#bcc23a"}
+]

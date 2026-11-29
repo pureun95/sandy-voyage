@@ -307,6 +307,8 @@ def dark_priority(album_idx, album_rgb, centers_lab, rect):
 def apply_touchup(idx, spec, color_index, album_idx=None, album_rgb=None, centers_lab=None):
     """spec (JSON, puzzle px, colors as palette key or #hex):
        album_recolor: [{rect, from: [colors], album: {album #hex: color}, min_votes}, ...]
+       replace: [[x0,y0,x1,y1,[from colors],to], ...]  inside rect, sand colors in `from` -> `to`
+                (semantic split, e.g. sunset glow quantized to tower stone -> cloud color)
        dark_priority: [[x0,y0,x1,y1], ...]   rule-based detail pass (needs the album)
        outline_bright: [[x0,y0,x1,y1,L,fill,edge], ...]  album-bright stone -> fill + 1px edge
        adaptive_two_tone: [[x0,y0,x1,y1,light,shadow,win], ...]  local-mean split of two tones
@@ -314,6 +316,8 @@ def apply_touchup(idx, spec, color_index, album_idx=None, album_rgb=None, center
        hlines: [[x0,x1,y,color], ...]        x1 inclusive
        vlines: [[x,y0,y1,color], ...]        y1 inclusive
        pixels: [[x,y,color], ...]
+       merge_rect: [[x0,y0,x1,y1,max_px], ...]  components <= max_px inside rect merge into their
+                longest-border neighbour (local cleanup, e.g. a fragmented water reflection)
        Edits are applied in this order. Returns (idx, number of changed pixels)."""
     out = idx.copy()
     for r in spec.get("album_recolor", []):
@@ -337,6 +341,9 @@ def apply_touchup(idx, spec, color_index, album_idx=None, album_rgb=None, center
                     best = max(votes.items(), key=lambda kv: kv[1])
                     if best[1] >= need:
                         out[y, x] = best[0]
+    for x0, y0, x1, y1, frm, to in spec.get("replace", []):
+        sub = out[y0:y1, x0:x1]
+        sub[np.isin(sub, [color_index(c) for c in frm])] = color_index(to)
     for r in spec.get("dark_priority", []):
         x0, y0, x1, y1 = r
         out[y0:y1, x0:x1] = dark_priority(album_idx, album_rgb, centers_lab, r)
@@ -372,6 +379,8 @@ def apply_touchup(idx, spec, color_index, album_idx=None, album_rgb=None, center
         out[y0:y1 + 1, x] = color_index(c)
     for x, y, c in spec.get("pixels", []):
         out[y, x] = color_index(c)
+    for x0, y0, x1, y1, mx in spec.get("merge_rect", []):
+        out[y0:y1, x0:x1] = merge_small(out[y0:y1, x0:x1], int(mx))
     return out, int((out != idx).sum())
 
 

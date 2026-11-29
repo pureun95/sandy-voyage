@@ -1,0 +1,10 @@
+[
+ {"key": "sky",          "name_ko": "하늘",       "color": "#568ffc"},
+ {"key": "dusk",         "name_ko": "노을 구름",  "color": "#a59cf5"},
+ {"key": "blossom",      "name_ko": "벚꽃·구름",  "color": "#f59ad2"},
+ {"key": "stone_light",  "name_ko": "석재 밝은 면", "color": "#fbd98a"},
+ {"key": "stone_mid",    "name_ko": "석재 중간",  "color": "#e8904f"},
+ {"key": "stone_shadow", "name_ko": "석재 그림자", "color": "#8f5d62"},
+ {"key": "grass",        "name_ko": "잔디",       "color": "#bdbd2c"},
+ {"key": "forest",       "name_ko": "나무·산",    "color": "#3f7558"}
+]

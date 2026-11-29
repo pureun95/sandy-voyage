@@ -25,3 +25,23 @@ Regenerate the Bulguksa v2 candidates (album 256 + puzzle 128):
         --report art_src/gyeongju/gyeongju_s1_v2_report.json
 
 Check against the game's loader: `godot --headless --path . -s res://tests/check_landscape_candidate.gd -- <puzzle.png> <album.png>`
+
+Regenerate Gyeongju 2 (Cheomseongdae) and 3 (Donggung Palace & Wolji Pond). Each stage has its own
+8-key palette. The first run writes the album 256 and the automatic puzzle 128; the second run applies
+the touch-up, and only its puzzle is kept, as `gyeongju_sN_refined_puzzle128.png` (its album output
+is identical to the first run's):
+
+    python tools/landscape_pipeline.py art_src/gyeongju/cheomseongdae_reference.png \
+        assets/destinations/gyeongju gyeongju_s2 --puzzle-tiny 5 \
+        --palette art_src/gyeongju/gyeongju_s2_palette8.json \
+        --roi tower:435,170,925,920 --roi sky:0,0,1254,560 \
+        --report art_src/gyeongju/gyeongju_s2_report.json
+    python tools/landscape_pipeline.py art_src/gyeongju/cheomseongdae_reference.png <tmp> \
+        gyeongju_s2_refined --puzzle-tiny 5 \
+        --palette art_src/gyeongju/gyeongju_s2_palette8.json \
+        --touchup art_src/gyeongju/gyeongju_s2_refined_touchup.json \
+        --roi tower:435,170,925,920 --roi sky:0,0,1254,560 \
+        --report art_src/gyeongju/gyeongju_s2_refined_report.json
+    # same for s3: donggung_wolji_reference.png, gyeongju_s3_palette8.json,
+    # gyeongju_s3_refined_touchup.json, --roi pavilion:440,300,1160,640 --roi roof:440,300,1160,520
+    # --roi reflection:440,740,1160,1100

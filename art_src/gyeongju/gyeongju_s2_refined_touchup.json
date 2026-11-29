@@ -1,0 +1,12 @@
+{
+ "_comment": [
+  "gyeongju_s2 (Cheomseongdae) refined puzzle128 touch-up (puzzle px, palette art_src/gyeongju/gyeongju_s2_palette8.json).",
+  "replace: sunset glow in the sky quantized to tower stone (stone_light / stone_mid) -> blossom, in three sky rects that stay clear of the tower outline (tower x 46-83 at y 17-58).",
+  "dark_priority: tower body (x 46-85, y 28-87) so the 1-px mortar courses survive the 2x2 halving; merge_rect then removes the 1-2 px specks it creates (tower recall_strong 0.56 -> 0.59, isolated px 38 -> 0)."
+ ],
+ "replace": [[0, 0, 45, 58, ["stone_light", "stone_mid"], "blossom"],
+             [86, 0, 128, 58, ["stone_light", "stone_mid"], "blossom"],
+             [45, 0, 86, 17, ["stone_light", "stone_mid"], "blossom"]],
+ "dark_priority": [[46, 28, 86, 88]],
+ "merge_rect": [[44, 26, 88, 90, 2]]
+}

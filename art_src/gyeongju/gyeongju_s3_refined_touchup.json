@@ -1,0 +1,16 @@
+{
+ "_comment": [
+  "gyeongju_s3 (Donggung Palace & Wolji Pond) refined puzzle128 touch-up (puzzle px, palette art_src/gyeongju/gyeongju_s3_palette8.json).",
+  "album_recolor 1: dark teal / blue mountains and water quantized to roof navy (#29576c, #47877c, #4988a7 -> pine, #3d73ae -> water), so the roof no longer merges with the hills.",
+  "album_recolor 2: salmon / mauve lights on the stone wall and its reflection quantized to pillar red (#e28e71, #f48f44 -> lantern, #b17a80 -> dusk); real pillars (#ce503c, #7b3d4a) stay red.",
+  "album_recolor 3: main roof (x 44-121, y 30-51): any 2x2 block with a roof-tile pixel (#4c5aa2, #47436b, #352a38) -> roof, filling lavender highlight holes that leaked into the sky.",
+  "merge_rect: hills either side of the hall, the reflection and the foreground (<= 3-4 px fragments); final_tiny 2."
+ ],
+ "album_recolor": [
+  {"rect": [0, 0, 128, 128], "from": ["roof"], "album": {"#29576c": "pine", "#47877c": "pine", "#4988a7": "pine", "#3d73ae": "water"}, "min_votes": 2},
+  {"rect": [0, 60, 128, 104], "from": ["pillar"], "album": {"#e28e71": "lantern", "#f48f44": "lantern", "#b17a80": "dusk"}, "min_votes": 2},
+  {"rect": [44, 30, 122, 52], "from": ["dusk", "water", "pine", "blossom"], "album": {"#4c5aa2": "roof", "#47436b": "roof", "#352a38": "roof"}, "min_votes": 1}
+ ],
+ "merge_rect": [[0, 34, 58, 62, 3], [96, 34, 128, 62, 3], [20, 78, 112, 102, 4], [0, 96, 128, 128, 3]],
+ "final_tiny": 2
+}
