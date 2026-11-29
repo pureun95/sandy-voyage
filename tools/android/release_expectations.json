@@ -1,0 +1,15 @@
+{
+	"_comment": "Fixed facts of the Google Play build, checked by tools/android/verify_release.py before and after every AAB export. Change only on purpose (package name and upload key are permanent on Google Play). History: 0.1.0/1 first upload; 0.1.1/2 closed test; 0.1.1/3 portrait-feature fix (Play flagged android.hardware.screen.portrait as required).",
+	"preset_name": "Android",
+	"package": "com.purinstudio.sandyvoyage",
+	"upload_cert_sha256": "86:7E:F6:9F:AA:1C:C5:29:A8:2E:90:56:CC:5F:49:5A:C9:1D:8E:C7:62:74:01:E2:26:0C:9A:90:16:6C:47:AB",
+	"min_sdk": 29,
+	"target_sdk": 36,
+	"abis": ["arm64-v8a"],
+	"max_native_page_align_required": 16384,
+	"required_features_false": ["android.hardware.screen.portrait"],
+	"allowed_permissions": [],
+	"export_exclude_must_contain": ["tests/*", "assets/destinations/gyeongju/*", "addons/play_manifest/*"],
+	"editor_plugins_must_enable": ["res://addons/play_manifest/plugin.cfg"],
+	"bundle_must_not_contain": ["review/", "tests/", "art_src/", "store/", "addons/play_manifest", "assets/destinations/gyeongju/", "tools/", "build/"]
+}
