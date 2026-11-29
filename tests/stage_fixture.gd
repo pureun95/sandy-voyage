@@ -15,6 +15,10 @@ static func inject(path: String) -> PackedStringArray:
 	StageLoader.destinations()  # fill the caches first so lazy loading does not drop the injection
 	StageLoader.stages()
 	for d in data.get("destinations", []):
+		if StageLoader._dest_cache.has(d.id):
+			# Real data (data/destinations.json) wins; the fixture's copy is only for before it existed.
+			print("stage_fixture: destination %s exists in data/destinations.json, fixture copy skipped" % d.id)
+			continue
 		var dest: Dictionary = d.duplicate(true)
 		dest.album_path = str(d.album)
 		var paths := {}
@@ -31,7 +35,7 @@ static func inject(path: String) -> PackedStringArray:
 		StageLoader._dest_cache[d.id] = dest
 	for s in data.get("stages", []):
 		if not StageLoader.get_stage(str(s.id)).is_empty():
-			push_error("stage_fixture: stage %s already exists in data/stages.json" % s.id)
+			print("stage_fixture: stage %s exists in data/stages.json, fixture copy skipped" % s.id)
 			continue
 		StageLoader._stage_cache.append(s)
 		ids.append(str(s.id))

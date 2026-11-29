@@ -99,6 +99,8 @@ func _build() -> void:
 	fx.suction_min = float(sfx_cfg.get("min_seconds", 0.22))
 	fx.suction_max = float(sfx_cfg.get("max_seconds", 0.8))
 	fx.suction_finish_scale = float(sfx_cfg.get("finish_speed_scale", 1.6))
+	fx.suction_grain_scale = float(sfx_cfg.get("grain_scale", 1.0))
+	fx.suction_rim_alpha = float(sfx_cfg.get("rim_alpha", 1.0))
 	add_child(fx)
 	board_view.fx = fx
 

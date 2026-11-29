@@ -145,6 +145,97 @@
 				{ "id": "st", "color": "stone", "shape": "I2h", "pos": [1, 3], "capacity": "auto" },
 				{ "id": "la", "color": "lamp", "shape": "dot", "pos": [7, 4], "capacity": "auto" }
 			]
+		},
+		{
+			"id": "gyeongju_01",
+			"destination": "gyeongju",
+			"name_ko": "경주 1 · 불국사",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"board": { "cols": 8, "rows": 5 },
+			"walls": [],
+			"blocks": [
+				{ "id": "rd", "color": "roof_dark", "shape": "I3h", "pos": [0, 0], "capacity": "auto" },
+				{ "id": "wg", "color": "wall_gold", "shape": "I2h", "pos": [5, 0], "capacity": "auto" },
+				{ "id": "dr", "color": "dancheong_red", "shape": "dot", "pos": [7, 0], "capacity": "auto" },
+				{ "id": "sk", "color": "sky", "shape": "I2h", "pos": [3, 1], "capacity": "auto" },
+				{ "id": "ss", "color": "stone_shadow", "shape": "I3h", "pos": [0, 2], "capacity": "auto" },
+				{ "id": "sl", "color": "stone_light", "shape": "I3h", "pos": [4, 2], "capacity": "auto" },
+				{ "id": "bl", "color": "blossom", "shape": "I2v", "pos": [7, 2], "capacity": "auto" },
+				{ "id": "pi", "color": "pine", "shape": "dot", "pos": [3, 4], "capacity": "auto" }
+			]
+		},
+		{
+			"id": "gyeongju_02",
+			"destination": "gyeongju",
+			"name_ko": "경주 2 · 첨성대",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": { "128": "gyeongju_02_puzzle_128_8colors.png" },
+				"album": "gyeongju_02_album_256.png",
+				"palette": [
+					{ "key": "sky", "name_ko": "하늘", "color": "#568ffc" },
+					{ "key": "dusk", "name_ko": "노을 구름", "color": "#a59cf5" },
+					{ "key": "blossom", "name_ko": "벚꽃·구름", "color": "#f59ad2" },
+					{ "key": "stone_light", "name_ko": "석재 밝은 면", "color": "#fbd98a" },
+					{ "key": "stone_mid", "name_ko": "석재 중간", "color": "#e8904f" },
+					{ "key": "stone_shadow", "name_ko": "석재 그림자", "color": "#8f5d62" },
+					{ "key": "grass", "name_ko": "잔디", "color": "#bdbd2c" },
+					{ "key": "forest", "name_ko": "나무·산", "color": "#3f7558" }
+				]
+			},
+			"board": { "cols": 8, "rows": 5 },
+			"walls": [],
+			"blocks": [
+				{ "id": "sk", "color": "sky", "shape": "I3h", "pos": [0, 0], "capacity": "auto" },
+				{ "id": "du", "color": "dusk", "shape": "I2h", "pos": [3, 0], "capacity": "auto" },
+				{ "id": "gr", "color": "grass", "shape": "I3h", "pos": [5, 0], "capacity": "auto" },
+				{ "id": "bl", "color": "blossom", "shape": "O", "pos": [0, 2], "capacity": "auto" },
+				{ "id": "sl", "color": "stone_light", "shape": "I3h", "pos": [3, 2], "capacity": "auto" },
+				{ "id": "sm", "color": "stone_mid", "shape": "Jr", "pos": [6, 2], "capacity": "auto" },
+				{ "id": "ss", "color": "stone_shadow", "shape": "I2v", "pos": [2, 3], "capacity": "auto" },
+				{ "id": "fo", "color": "forest", "shape": "I2h", "pos": [4, 4], "capacity": "auto" }
+			]
+		},
+		{
+			"id": "gyeongju_03",
+			"destination": "gyeongju",
+			"name_ko": "경주 3 · 동궁과 월지",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": { "128": "gyeongju_03_puzzle_128_8colors.png" },
+				"album": "gyeongju_03_album_256.png",
+				"palette": [
+					{ "key": "water", "name_ko": "하늘·수면", "color": "#4f82f5" },
+					{ "key": "dusk", "name_ko": "노을·반영", "color": "#a495f0" },
+					{ "key": "blossom", "name_ko": "벚꽃·구름", "color": "#f59ddb" },
+					{ "key": "roof", "name_ko": "기와·그늘", "color": "#46507f" },
+					{ "key": "pine", "name_ko": "소나무·단청", "color": "#3f7f6f" },
+					{ "key": "lantern", "name_ko": "등불·석축", "color": "#f7c060" },
+					{ "key": "pillar", "name_ko": "기둥·난간", "color": "#c4503f" },
+					{ "key": "leaf", "name_ko": "새잎·풀", "color": "#bcc23a" }
+				]
+			},
+			"board": { "cols": 8, "rows": 4 },
+			"walls": [],
+			"blocks": [
+				{ "id": "wa", "color": "water", "shape": "I3h", "pos": [2, 0], "capacity": "auto" },
+				{ "id": "la", "color": "lantern", "shape": "I2h", "pos": [5, 0], "capacity": "auto" },
+				{ "id": "pi", "color": "pine", "shape": "dot", "pos": [0, 0], "capacity": "auto" },
+				{ "id": "ro", "color": "roof", "shape": "O", "pos": [0, 2], "capacity": "auto" },
+				{ "id": "bl", "color": "blossom", "shape": "I2v", "pos": [7, 1], "capacity": "auto" },
+				{ "id": "du", "color": "dusk", "shape": "Lr", "pos": [5, 2], "capacity": "auto" },
+				{ "id": "pl", "color": "pillar", "shape": "dot", "pos": [4, 3], "capacity": "auto" },
+				{ "id": "le", "color": "leaf", "shape": "I2h", "pos": [2, 2], "capacity": "auto" }
+			]
 		}
 	]
 }

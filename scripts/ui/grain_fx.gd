@@ -38,6 +38,8 @@ var suction_speed := 350.0   # px/s (set from config by the game screen)
 var suction_min := 0.22
 var suction_max := 0.8
 var suction_finish_scale := 1.6
+var suction_grain_scale := 1.0  # suction particle size relative to one sand cell
+var suction_rim_alpha := 1.0    # opacity of the contrasting rim
 var in_flight := {}               # block id -> particles still flying to it
 var _sf := PackedVector2Array()   # from
 var _sc := PackedVector2Array()   # bezier control
@@ -213,10 +215,10 @@ func _draw() -> void:
 		for back in [0.08, 0.04]:
 			if u > back:
 				var q := _suction_pos(i, u - back)
-				var ts := s * (0.55 if back > 0.05 else 0.75)
+				var ts := s * (0.55 if back > 0.05 else 0.75) * suction_grain_scale
 				draw_rect(Rect2(q - ts * 0.5, ts), Color(col, 0.35 if back > 0.05 else 0.6))
 		var p := _suction_pos(i, u)
-		var sc := 1.0 if u < 0.82 else 1.0 - 0.45 * (u - 0.82) / 0.18
+		var sc := (1.0 if u < 0.82 else 1.0 - 0.45 * (u - 0.82) / 0.18) * suction_grain_scale
 		var r := Rect2(p - s * sc * 0.5, s * sc)
-		draw_rect(r.grow(1.0), _srim[i])  # rim keeps it distinct over sand of any color
+		draw_rect(r.grow(1.0), Color(_srim[i], suction_rim_alpha))  # rim keeps it distinct over sand of any color
 		draw_rect(r, col)

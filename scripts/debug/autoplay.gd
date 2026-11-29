@@ -24,6 +24,8 @@ var stage_id := ""
 var shots_dir := ""
 var _frames := PackedFloat32Array()   # frame delta (ms)
 var _ticks := PackedFloat32Array()    # game.tick cost (ms)
+var _sv := PackedFloat32Array()       # SandView._process cost (ms)
+var _gpu := PackedFloat32Array()      # viewport GPU render time (ms)
 var _gs: GameScreen
 var _recording := false
 var _drags := 0
@@ -49,10 +51,14 @@ func _ready() -> void:
 			print("AUTOPLAY extra stages: ", load("res://tests/stage_fixture.gd").inject(a.substr(15)))
 		elif a == "--probe":
 			probe = true
+		elif a.begins_with("--sand-look="):
+			# Benchmark switch: overrides game_config.json sand_look.enabled for this run only.
+			StageLoader.config().get("sand_look", {})["enabled"] = a.substr(12) == "on"
 		elif a.begins_with("--probe-every="):
 			probe_every = int(a.substr(14))
 		elif a.begins_with("--frame-every="):
 			frame_every = int(a.substr(14))
+	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	if probe and shots_dir == "":
 		push_error("autoplay: --probe needs --shots=DIR (frames, diffs and probe.json go there)")
 		probe = false
@@ -79,6 +85,9 @@ func _process(delta: float) -> void:
 	if _recording and is_instance_valid(_gs):
 		_frames.append(delta * 1000.0)
 		_ticks.append(_gs.last_tick_usec / 1000.0)
+		if is_instance_valid(_gs.sand_view):
+			_sv.append(_gs.sand_view.last_update_usec / 1000.0)
+		_gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid()))
 
 
 func _frames_wait(n: int) -> void:
@@ -247,12 +256,13 @@ func _run_ui_shots() -> void:
 		["14_continent_oceania", func(): main.show_continent("oceania")],
 		["15_album_europe", func(): main.show_album("europe")],
 		["17_album_asia", func(): main.show_album("asia")],
+		["18_sheet_gyeongju", func(): main.show_destination("gyeongju")],
 	]
 	for st in steps:
 		st[1].call()
 		await _frames_wait(45)
 		await _shot(st[0])
-		if st[0] == "07_sheet_edinburgh_premium":
+		if st[0] == "07_sheet_edinburgh_premium" and not App.entitlements.travel_pass:
 			if not await _click_button(main, "여행 패스 안내"):
 				_fail("pass info button not found")
 			await _frames_wait(10)
@@ -414,6 +424,8 @@ func _report() -> void:
 		if f > 17.5:
 			over += 1
 	var rep := {"stage": stage_id, "frame_ms": _stats(_frames), "tick_ms": _stats(_ticks),
+		"sand_view_ms": _stats(_sv), "gpu_ms": _stats(_gpu),
+		"sand_look": bool(StageLoader.config().get("sand_look", {}).get("enabled", false)),
 		"frames_over_17_5ms": over, "drags": _drags, "drag_mismatch": _drag_mismatch, "failures": _failures}
 	print("AUTOPLAY STATS ", JSON.stringify(rep))
 	if shots_dir != "":
@@ -575,6 +587,7 @@ func _probe_screen(tag: String) -> void:
 	var hole := 0
 	var wrong := 0
 	var cells := g.map.cells
+	var look := _gs.sand_view.look
 	var diff := Image.create(w, g.map.height, false, Image.FORMAT_RGBA8)
 	for y in g.map.height:
 		for x in w:
@@ -589,6 +602,10 @@ func _probe_screen(tag: String) -> void:
 					best = k
 			var want := int(cells[y * w + x])
 			var want_id := -1 if want == SandMap.EMPTY else want
+			# sand_look draws loose sand (not its start color) with colors borrowed from neighbours
+			# on purpose; only untouched cells must match their palette color exactly.
+			if look and want_id >= 0 and want != _orig[y * w + x]:
+				continue
 			if best == want_id:
 				diff.set_pixel(x, y, Color(pal[want_id], 0.35) if want_id >= 0 else Color(0, 0, 0, 0))
 				continue

@@ -27,6 +27,9 @@ art_src/**/*_auto.png
 art_src/**/*_report.json
 art_src/**/album_display_check.png
 
+# review/: screenshots, videos and reports for manual review (Godot skips it via review/.gdignore)
+review/
+
 # Python helpers (analysis venvs, caches)
 .venv/
 venv/

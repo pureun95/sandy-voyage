@@ -4,6 +4,14 @@
 	"particle_limit": 1200,
 	"particle_flight_seconds": [0.35, 0.6],
 	"default_resolution": 128,
+	"sand_look": {
+		"_comment": "Sand rendering for every stage (SandView + scripts/ui/sand_look.gdshader); rendering only, never changes sand data. enabled false = original flat palette shader. Untouched sand (same color as at the start, not moving) always draws as the crisp original picture. grain: loose/moving sand as micro x micro grains borrowing colors from a point jittered by up to jitter/2 cells, brightness varied by shade. motion: cells changed within the last snapshot_frames..2x frames shimmer (strength 0..1, speed in micro grains per second). dent: a cell a suction just emptied darkens by strength and fades back over frames.",
+		"enabled": true,
+		"snapshot_frames": 6,
+		"grain": { "enabled": true, "micro": 3, "jitter": 1.4, "shade": 0.12 },
+		"motion": { "enabled": true, "strength": 0.5, "speed": 30.0 },
+		"dent": { "enabled": true, "strength": 0.25, "frames": 21 }
+	},
 	"gravity": {
 		"_comment": "Stages with \"physics\": \"gravity\". collect = grains pulled into one block per second; fall = cells a grain falls per second (one simulation step per cell).",
 		"collect_per_second_at_128": 600,
@@ -27,7 +35,10 @@
 			"cells_per_second_at_128": 70,
 			"min_seconds": 0.22,
 			"max_seconds": 0.8,
-			"finish_speed_scale": 1.6
+			"finish_speed_scale": 1.6,
+			"_comment_look": "grain_scale: particle size relative to one sand cell; rim_alpha: opacity of the contrasting rim (1 = original look).",
+			"grain_scale": 0.8,
+			"rim_alpha": 0.55
 		}
 	}
 }

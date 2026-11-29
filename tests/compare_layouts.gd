@@ -9,7 +9,8 @@ extends SceneTree
 ## tiered search only when none can). Per decision it records
 ##   choices  - blocks that can reach their own color by moving alone (strategy / freedom),
 ##   blocked  - decisions where no block can, so another block must be moved aside first,
-##   mobility - legal one-cell moves on the board (movement space).
+##   mobility - legal one-cell moves on the board (movement space),
+##   isolated - blocks that cannot move at all at that moment (boxed in by walls/blocks).
 ## Drag counts come from policies, not from an optimal solver: compare them between layouts only.
 
 var cap := 400
@@ -54,6 +55,8 @@ func _play(stage: Dictionary, seed: int) -> Dictionary:
 	var choices := 0
 	var mobility := 0
 	var min_mob := 999
+	var isolated := 0
+	var isolated_max := 0
 	var ticks := 0
 	var status := "cleared"
 	while game.remaining > 0:
@@ -77,10 +80,17 @@ func _play(stage: Dictionary, seed: int) -> Dictionary:
 			if not path.is_empty():
 				opts.append(path)
 		var mob := 0
+		var iso := 0
 		for b in board.active_blocks():
+			var bm := 0
 			for d in PuzzleBoard.DIRS:
 				if board.can_place(b, b.pos + d):
-					mob += 1
+					bm += 1
+			mob += bm
+			if bm == 0:
+				iso += 1
+		isolated += iso
+		isolated_max = maxi(isolated_max, iso)
 		decisions += 1
 		choices += opts.size()
 		mobility += mob
@@ -111,7 +121,8 @@ func _play(stage: Dictionary, seed: int) -> Dictionary:
 			ticks += 1
 			wait += 1
 	return {"status": status, "drags": drags, "decisions": decisions, "blocked": blocked,
-		"choices": choices, "mobility": mobility, "min_mobility": min_mob, "seconds": ticks * dt}
+		"choices": choices, "mobility": mobility, "min_mobility": min_mob, "isolated": isolated,
+		"isolated_max": isolated_max, "seconds": ticks * dt}
 
 
 func _summarize(stage: Dictionary, rows: Array) -> Dictionary:
@@ -126,6 +137,8 @@ func _summarize(stage: Dictionary, rows: Array) -> Dictionary:
 	var ch := 0
 	var mob := 0
 	var minm := 999
+	var iso := 0
+	var iso_max := 0
 	var secs := []
 	for r in rnd:
 		if r.status == "cleared":
@@ -137,6 +150,8 @@ func _summarize(stage: Dictionary, rows: Array) -> Dictionary:
 		ch += r.choices
 		mob += r.mobility
 		minm = mini(minm, r.min_mobility)
+		iso += r.isolated
+		iso_max = maxi(iso_max, r.isolated_max)
 	d.sort()
 	secs.sort()
 	return {"board": "%dx%d" % [stage.board.cols, stage.board.rows], "free_cells": free,
@@ -146,4 +161,5 @@ func _summarize(stage: Dictionary, rows: Array) -> Dictionary:
 		"random_seconds_med": secs[secs.size() / 2] if not secs.is_empty() else -1,
 		"avg_choices_per_decision": snappedf(float(ch) / maxi(dec, 1), 0.01),
 		"blocked_decision_ratio": snappedf(float(blk) / maxi(dec, 1), 0.001),
-		"avg_mobility": snappedf(float(mob) / maxi(dec, 1), 0.1), "min_mobility": minm}
+		"avg_mobility": snappedf(float(mob) / maxi(dec, 1), 0.1), "min_mobility": minm,
+		"avg_isolated_blocks": snappedf(float(iso) / maxi(dec, 1), 0.01), "max_isolated_blocks": iso_max}

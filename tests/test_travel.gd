@@ -68,9 +68,21 @@ func test_catalog() -> void:
 func test_built_and_access() -> void:
 	print("[built / access]")
 	var built := TravelCatalog.destinations().filter(func(d): return TravelCatalog.is_built(d.id)).map(func(d): return d.id)
-	check(built == ["fuji", "london", "hawaii"], "only destinations with art + stages are built: %s" % [built])
-	for sid in ["hawaii_01", "hawaii_02", "hawaii_03", "fuji_01", "fuji_02", "fuji_03", "london_01", "london_02", "london_03"]:
+	check(built == ["gyeongju", "fuji", "london", "hawaii"], "only destinations with art + stages are built: %s" % [built])
+	for sid in ["hawaii_01", "hawaii_02", "hawaii_03", "fuji_01", "fuji_02", "fuji_03", "london_01", "london_02", "london_03",
+			"gyeongju_01", "gyeongju_02", "gyeongju_03"]:
 		check(TravelCatalog.is_stage_built(sid), "%s built" % sid)
+	# Gyeongju is built but premium (catalog access unchanged): it needs the travel pass.
+	var g := fresh_save()
+	check(TravelCatalog.is_premium("gyeongju") and TravelCatalog.stage_state(g, "gyeongju", 1, {"travel_pass": false}) == "pass",
+		"gyeongju built + premium -> 'pass' without the travel pass")
+	check(TravelCatalog.stage_state(g, "gyeongju", 1, {"travel_pass": true}) == "open"
+		and TravelCatalog.stage_state(g, "gyeongju", 2, {"travel_pass": true}) == "locked",
+		"with the pass: gyeongju 1 open, 2 locked until 1 is cleared")
+	check(TravelCatalog.postcard_path("gyeongju", 2) != TravelCatalog.postcard_path("gyeongju", 1)
+		and TravelCatalog.postcard_path("gyeongju", 3).ends_with("gyeongju_03_album_256.png"),
+		"each gyeongju stage has its own postcard (stage landscape album)")
+	check(TravelCatalog.stage_title("gyeongju_02") == "첨성대", "stage title from name_ko")
 	check(not TravelCatalog.is_stage_built("paris_01") and not TravelCatalog.is_stage_built("hawaii_04"), "catalog-only stages are not built")
 	var s := fresh_save()
 	var none := {"travel_pass": false}

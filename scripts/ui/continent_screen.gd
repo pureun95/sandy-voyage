@@ -91,6 +91,7 @@ func _labels(map: MapView, list: Array, cur: String) -> void:
 		if r.end.x > map.size.x - 4:
 			r.position.x = p.x - 16 - sz.x
 		if boxes.any(func(o): return o.intersects(r)) or not Rect2(Vector2.ZERO, map.size).encloses(r):
+			l.free()  # never added to the tree: free it, or it stays an orphan node
 			continue
 		boxes.append(r)
 		l.position = map.position + r.position

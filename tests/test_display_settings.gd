@@ -40,8 +40,13 @@ func test_display_texture() -> void:
 	check(Postcard.display_texture(null) == null, "null stays null")
 	for d in StageLoader.destinations().values():
 		var t := load(d.album_path) as Texture2D
-		check(Postcard.display_texture(t) == t,
-			"%s %dpx album returned unchanged (same LINEAR path as before)" % [d.id, t.get_width()])
+		if t.get_width() > 256:
+			check(Postcard.display_texture(t) == t,
+				"%s %dpx album returned unchanged (same LINEAR path as before)" % [d.id, t.get_width()])
+		else:
+			var up: Texture2D = Postcard.display_texture(t)
+			check(up != t and up.get_width() == t.get_width() * 4,
+				"%s %dpx album pre-scaled x4 for display (nearest)" % [d.id, t.get_width()])
 	var small := load(ALBUM_256) as Texture2D
 	if small == null:
 		print("  (skip 256 checks: %s not present)" % ALBUM_256)

@@ -10,6 +10,10 @@ var entitlements := {"travel_pass": false, "no_ads": false}
 
 
 func _ready() -> void:
+	# Debug builds only: `-- --debug-travel-pass` grants the travel pass for this run so premium
+	# stages can be play-tested before the store exists. Release builds ignore it; nothing is saved.
+	if OS.is_debug_build() and "--debug-travel-pass" in OS.get_cmdline_user_args():
+		entitlements.travel_pass = true
 	save.load_data()
 	thumbs = ThumbLoader.new()
 	thumbs.name = "Thumbs"
