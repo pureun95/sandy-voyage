@@ -4,6 +4,11 @@
 	"particle_limit": 1200,
 	"particle_flight_seconds": [0.35, 0.6],
 	"default_resolution": 128,
+	"ui_style": {
+		"_comment": "Rendering only (never changes rules or saves). look: \"crystal_glass\" = Crystal Sand design (Soft Glass UI, Crystal Glass sand vessels; Phase 2: puzzle screen) or \"classic\" = previous pixel crate look. A --ui-look=classic|crystal_glass command-line argument overrides it. glass_quality: \"high\" or \"low\" (low: cheaper vessel normals, no corner glints, for weak GPUs).",
+		"look": "crystal_glass",
+		"glass_quality": "high"
+	},
 	"sand_look": {
 		"_comment": "Sand rendering for every stage (SandView + scripts/ui/sand_look.gdshader); rendering only, never changes sand data. enabled false = original flat palette shader. Untouched sand (same color as at the start, not moving) always draws as the crisp original picture. grain: loose/moving sand as micro x micro grains borrowing colors from a point jittered by up to jitter/2 cells, brightness varied by shade. motion: cells changed within the last snapshot_frames..2x frames shimmer (strength 0..1, speed in micro grains per second). dent: a cell a suction just emptied darkens by strength and fades back over frames.",
 		"enabled": true,

@@ -3,6 +3,10 @@ extends Control
 ## Draws the block board and handles drag input. One drag moves a block along one
 ## axis (chosen from the initial drag direction); it is clamped by walls, edges and
 ## other blocks, then snaps to the nearest cell with a short settle animation.
+##
+## Two looks (Glass.look()): "crystal_glass" draws each block as a CrystalBlock child node (glass
+## vessel shader) over a glass tray; "classic" keeps the pixel travel crate below. Both read the
+## same state (positions, shown_progress, collecting) and never change game rules.
 
 signal block_moved(block: SandBlock)
 
@@ -27,6 +31,15 @@ var _time := 0.0
 var _font: Font
 var _geo := {}  # SandBlock -> cached block-local drawing geometry (see _block_geo)
 var _badge_font: FontVariation
+# crystal_glass look
+var glass := false
+var _views := {}       # SandBlock -> CrystalBlock
+var _tray: Control     # static board tray (drawn once)
+var _hint_layer: Control
+var _vessels: Node2D
+var _over: Control     # badges
+var _anim := {}        # SandBlock -> {"sel", "lift", "intake"} smoothed values
+var _hq := true
 
 
 func bind(g: SandGame) -> void:
@@ -35,6 +48,9 @@ func bind(g: SandGame) -> void:
 	_geo.clear()
 	g.block_filled.connect(_on_block_filled)
 	_font = ThemeDB.fallback_font
+	glass = Glass.enabled()
+	if glass:
+		_setup_glass()
 	queue_redraw()
 
 
@@ -60,6 +76,13 @@ func intake_point(b: SandBlock, sand_x: float) -> Vector2:
 		if d < best_d:
 			best_d = d
 			best = r.position
+	if glass and _views.has(b):
+		var v: CrystalBlock = _views[b]
+		var cx := best.x - (Vector2(b.pos) * cell + visual_offset(b)).x  # block-local cell left
+		var span := v.cavity_span_near(cx + cell * 0.5)
+		var lx := randf_range(span.x, span.y)
+		v.pour_x = lx
+		return v.position + v.landing_point(lx)
 	return best + Vector2(randf_range(0.2, 0.8) * cell, randf_range(0.25, 0.7) * cell)
 
 
@@ -102,6 +125,8 @@ func _motion(p: Vector2) -> void:
 			return
 		_drag_axis = Vector2i.RIGHT if absf(d.x) >= absf(d.y) else Vector2i.DOWN
 		game.set_held(_drag, true)  # lifted: stops collecting until it lands again
+		if glass and _views.has(_drag):
+			(_views[_drag] as CrystalBlock).play_sweep()
 		_drag_min = -game.board.max_steps(_drag, -_drag_axis) * cell
 		_drag_max = game.board.max_steps(_drag, _drag_axis) * cell
 	var along := d.x if _drag_axis == Vector2i.RIGHT else d.y
@@ -149,6 +174,15 @@ func _on_block_filled(b: SandBlock) -> void:
 
 
 func _pop(b: SandBlock) -> void:
+	if glass:
+		var v: CrystalBlock = _views.get(b)
+		if v != null:
+			v.set_fraction(1.0)
+			v.play_complete()
+			_views.erase(b)
+			_anim.erase(b)
+		Sfx.play("block_full")
+		return
 	# The pop starts as the block's exact crate outline and expands/fades from its centre.
 	var g := _block_geo(b)
 	var box: Rect2 = g.outer_box
@@ -180,11 +214,14 @@ func _process(delta: float) -> void:
 	for g in _ghosts:
 		g.t += delta / 0.55
 	_ghosts = _ghosts.filter(func(g): return g.t < 1.0)
+	if glass:
+		_update_glass(delta)
+		return
 	queue_redraw()
 
 
 func _draw() -> void:
-	if game == null:
+	if game == null or glass:
 		return
 	var bd := game.board
 	draw_rect(Rect2(Vector2.ZERO, size), UiKit.BOARD_BG)
@@ -568,3 +605,191 @@ static func _bounds(p: PackedVector2Array) -> Rect2:
 	for v in p:
 		r = r.expand(v)
 	return r
+
+
+# ---------------------------------------------------------------- crystal_glass look
+# Layers (children, back to front): tray (drawn once), drag hint, vessels (CrystalBlock nodes),
+# percent badges. Per frame the vessels only get new uniforms; nothing is re-triangulated.
+
+const GLASS_LIFT_SELECT := 2.0
+const GLASS_LIFT_DRAG := 7.0
+
+
+func _setup_glass() -> void:
+	_hq = Glass.high_quality()
+	_tray = _layer(_draw_tray)
+	_hint_layer = _layer(_draw_hint)
+	_vessels = Node2D.new()
+	add_child(_vessels)
+	_over = _layer(_draw_badges)
+	_over.z_index = 10
+	for b in game.board.blocks:
+		if not b.removed:
+			_view(b)
+	_update_glass(0.0)
+
+
+func _layer(painter: Callable) -> Control:
+	var c := _PaintLayer.new()
+	c.painter = painter
+	c.mouse_filter = MOUSE_FILTER_IGNORE
+	c.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	add_child(c)
+	return c
+
+
+func _view(b: SandBlock) -> CrystalBlock:
+	var v: CrystalBlock = _views.get(b)
+	if v != null:
+		return v
+	v = CrystalBlock.new()
+	var grain := fx.grain if fx != null else 5.0 * cell / 80.0
+	v.setup(b.cells, game.map.palette[b.color_id], cell, grain, float(absi(hash(b.id)) % 1000) / 1000.0, _hq)
+	_vessels.add_child(v)
+	_views[b] = v
+	_anim[b] = {"sel": 0.0, "lift": 0.0, "intake": 0.0}
+	return v
+
+
+func _update_glass(delta: float) -> void:
+	var k := cell / 80.0
+	var a := 1.0 - exp(-delta * 16.0) if delta > 0.0 else 1.0
+	var live: Array[SandBlock] = []
+	for b in game.board.blocks:
+		if not b.removed:
+			live.append(b)
+	for b in _landing:
+		if not live.has(b):
+			live.append(b)
+	for b in live:
+		var v := _view(b)
+		var st: Dictionary = _anim[b]
+		var held := b == _drag
+		var dragging := held and _drag_axis != Vector2i.ZERO
+		var lift_to := (GLASS_LIFT_DRAG if dragging else (GLASS_LIFT_SELECT if held else 0.0)) * k
+		st.sel = lerpf(st.sel, 1.0 if held else 0.0, a)
+		st.lift = lerpf(st.lift, lift_to, a)
+		var collecting: bool = not b.removed and b.pos.y == 0 and game.collector.is_collecting(b) and not game.is_held(b)
+		st.intake = lerpf(st.intake, 1.0 if collecting else 0.0, 1.0 - exp(-delta * 8.0) if delta > 0.0 else 1.0)
+		var rest := Vector2(b.pos) * cell + visual_offset(b)
+		# Never lift the glass over the landscape: a vessel on row 0 may rise only into its inset.
+		var lift := minf(st.lift, maxf(0.0, rest.y + CrystalBlock.INSET * k))
+		v.sel = st.sel
+		v.lift = lift
+		v.intake = st.intake
+		v.pour = st.intake
+		v.position = rest - Vector2(0, lift)
+		v.z_index = 5 if held else 0
+		v.set_fraction(shown_progress(b))
+	if _drag != null:
+		_hint_layer.queue_redraw()
+	elif _hint_layer.get_meta("drawn", false):
+		_hint_layer.set_meta("drawn", false)
+		_hint_layer.queue_redraw()
+	_over.queue_redraw()
+
+
+func _draw_tray(c: Control) -> void:
+	var bd := game.board
+	var k := cell / 80.0
+	var tray := StyleBoxFlat.new()
+	tray.bg_color = Glass.TRAY
+	tray.corner_radius_bottom_left = roundi(20 * k)
+	tray.corner_radius_bottom_right = roundi(20 * k)
+	c.draw_style_box(tray, Rect2(Vector2.ZERO, size))
+	var slot := StyleBoxFlat.new()
+	slot.bg_color = Glass.SLOT
+	slot.set_corner_radius_all(roundi(13 * k))
+	slot.border_width_top = maxi(1, roundi(3 * k))
+	slot.border_color = Glass.SLOT_SHADE
+	var wall := StyleBoxFlat.new()
+	wall.bg_color = Glass.WALL_BODY
+	wall.set_corner_radius_all(roundi(14 * k))
+	wall.border_width_top = maxi(1, roundi(7 * k))
+	wall.border_width_bottom = maxi(1, roundi(3 * k))
+	wall.border_color = Glass.WALL_TOP
+	wall.shadow_color = Color(Glass.SHADOW, 0.16)
+	wall.shadow_size = roundi(5 * k)
+	wall.shadow_offset = Vector2(0, 3 * k)
+	var wall_lo := StyleBoxFlat.new()
+	wall_lo.bg_color = Color(0, 0, 0, 0)
+	wall_lo.set_corner_radius_all(roundi(14 * k))
+	wall_lo.border_width_bottom = maxi(1, roundi(4 * k))
+	wall_lo.border_color = Glass.WALL_BODY.darkened(0.12)
+	for y in bd.rows:
+		for x in bd.cols:
+			var r := Rect2(Vector2(x, y) * cell, Vector2(cell, cell))
+			if bd.walls.has(Vector2i(x, y)):
+				c.draw_style_box(wall, r.grow(-4 * k))
+				c.draw_style_box(wall_lo, r.grow(-4 * k))
+			else:
+				c.draw_style_box(slot, r.grow(-5 * k))
+	# Intake edge: board row 0 touches the landscape.
+	c.draw_rect(Rect2(0, 0, size.x, 3 * k), Color(Glass.CORAL, 0.55))
+
+
+func _draw_hint(c: Control) -> void:
+	if _drag == null or _hint.is_empty():
+		return
+	c.set_meta("drawn", true)
+	var bd := game.board
+	var k := cell / 80.0
+	var hc: Color = game.map.palette[_drag.color_id]
+	var pulse := 0.28 + 0.14 * sin(_time * 6.0)
+	var here := _drag.contact_columns()
+	var sb := StyleBoxFlat.new()
+	sb.set_corner_radius_all(roundi(13 * k))
+	sb.bg_color = Color(hc, pulse)
+	sb.border_width_top = maxi(2, roundi(6 * k))
+	sb.border_color = Color(hc.lerp(Color.WHITE, 0.2), 0.95)
+	for x in bd.cols:
+		if here.has(x):
+			continue
+		if (_hint[x] >> _drag.color_id) & 1 and not bd.walls.has(Vector2i(x, 0)):
+			c.draw_style_box(sb, Rect2(Vector2(x, 0) * cell, Vector2(cell, cell)).grow(-5 * k))
+
+
+## Percent badge: a small frosted pill on the bottom-right cell of the vessel; hidden at 0%.
+func _draw_badges(c: Control) -> void:
+	var k := cell / 80.0
+	if _badge_font == null:
+		_badge_font = FontVariation.new()
+		_badge_font.base_font = _font
+		_badge_font.variation_embolden = BADGE_EMBOLDEN
+	for b in _views:
+		var v: CrystalBlock = _views[b]
+		var pct_i := int(floor(shown_progress(b) * 100.0))
+		if pct_i <= 0 or v.is_completing():
+			continue
+		var corner: Vector2i = b.cells[0]
+		for q in b.cells:
+			if q.y > corner.y or (q.y == corner.y and q.x > corner.x):
+				corner = q
+		var num := str(pct_i)
+		var fs := maxi(10, roundi(BADGE_FONT * k))
+		var ps := maxi(8, roundi(BADGE_PCT_FONT * k))
+		var nw := _badge_font.get_string_size(num, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var pw := _badge_font.get_string_size("%", HORIZONTAL_ALIGNMENT_LEFT, -1, ps).x
+		var bh := BADGE_H * k
+		var bw := nw + pw + (BADGE_PAD * 2.0 + 1.0) * k
+		var cr := Rect2(v.position + Vector2(corner) * cell, Vector2(cell, cell))
+		var r := Rect2(cr.end.x - 5.0 * k - bw, cr.end.y - 4.0 * k - bh, bw, bh)
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(1, 1, 1, 0.88)
+		sb.set_corner_radius_all(roundi(bh * 0.5))
+		sb.set_border_width_all(maxi(1, roundi(1.5 * k)))
+		sb.border_color = CrystalBlock.rim_color(v.sand_color)
+		c.draw_style_box(sb, r)
+		var asc := _badge_font.get_ascent(fs)
+		var base_y := r.position.y + (bh - (asc + _badge_font.get_descent(fs))) * 0.5 + asc
+		var x := r.position.x + BADGE_PAD * k
+		c.draw_string(_badge_font, Vector2(x, base_y), num, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Glass.INK)
+		c.draw_string(_badge_font, Vector2(x + nw + 1.0 * k, base_y), "%", HORIZONTAL_ALIGNMENT_LEFT, -1, ps, Glass.INK_SOFT)
+
+
+class _PaintLayer extends Control:
+	var painter: Callable
+
+	func _draw() -> void:
+		if painter.is_valid():
+			painter.call(self)

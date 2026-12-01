@@ -17,6 +17,8 @@ var board_view: BoardView
 var fx: GrainFx
 var _title: Label
 var _progress: ProgressBar
+var _glass_progress: GlassSurface
+var _shown_pct := -1
 var _pct: Label
 var _overlay: Control
 var _clear_pending := -1.0
@@ -42,6 +44,20 @@ func start(p_stage_id: String) -> void:
 
 func _build() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_glass_progress = null
+	_shown_pct = -1
+	if Glass.enabled():
+		_build_glass_chrome()
+	else:
+		_build_classic_chrome()
+	_build_play_area()
+	if Glass.enabled():
+		_build_glass_controls()
+	else:
+		_build_classic_controls()
+
+
+func _build_classic_chrome() -> void:
 	var bg := ColorRect.new()
 	bg.color = UiKit.BG
 	bg.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -68,16 +84,45 @@ func _build() -> void:
 	add_child(_pct)
 
 	# Frame around landscape + board (one physical column).
-	var cols := game.board.cols
-	var cell := LAND_SIZE / cols
-	var board_h := cell * game.board.rows
 	var frame := Panel.new()
 	frame.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL_DARK, 22))
 	frame.position = LAND_POS - Vector2(10, 10)
-	frame.size = Vector2(LAND_SIZE + 20, LAND_SIZE + board_h + 20)
+	frame.size = Vector2(LAND_SIZE + 20, LAND_SIZE + _board_h() + 20)
 	frame.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(frame)
 
+
+func _board_h() -> float:
+	return LAND_SIZE / game.board.cols * game.board.rows
+
+
+## Crystal Sand chrome: pastel background, a Soft Glass header (stage name, destination, sand
+## progress capsule) and a crystal frame around landscape + board. Same layout box as classic:
+## the landscape and board keep their exact positions and sizes.
+func _build_glass_chrome() -> void:
+	add_child(Glass.background())
+	var head := Glass.surface("panel", Rect2(24, 12, 672, 84))
+	add_child(head)
+	_title = Glass.label(str(game.stage.get("name_ko", stage_id)), 28, Glass.INK, true)
+	_title.position = Vector2(48, 20)
+	_title.size = Vector2(380, 38)
+	_title.clip_text = true
+	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	add_child(_title)
+	var res := Glass.label("%s · %d×%d" % [game.destination.get("name_ko", ""), game.map.width, game.map.height], 18, Glass.INK_SOFT)
+	res.position = Vector2(48, 58)
+	add_child(res)
+	_glass_progress = Glass.surface("capsule", Rect2(440, 54, 176, 28))
+	add_child(_glass_progress)
+	_pct = Glass.label("0%", 24, Glass.INK, true, HORIZONTAL_ALIGNMENT_RIGHT)
+	_pct.position = Vector2(600, 50)
+	_pct.size = Vector2(80, 34)
+	add_child(_pct)
+	add_child(Glass.surface("frame", Rect2(LAND_POS - Vector2(12, 12), Vector2(LAND_SIZE + 24, LAND_SIZE + _board_h() + 24))))
+
+
+func _build_play_area() -> void:
+	var board_h := _board_h()
 	sand_view = SandView.new()
 	sand_view.position = LAND_POS
 	sand_view.size = Vector2(LAND_SIZE, LAND_SIZE)
@@ -107,14 +152,31 @@ func _build() -> void:
 	game.grains_collected.connect(_on_grains)
 	game.stage_cleared.connect(_on_cleared)
 
-	# Bottom controls
+
+func _controls() -> Array:
+	return [["여행지", func(): exit_requested.emit(), "back"], ["다시 하기", func(): start(stage_id), "retry"],
+		["설정", func(): _toggle_settings(), "gear"]]
+
+
+func _build_glass_controls() -> void:
+	var bar := HBoxContainer.new()
+	bar.position = Vector2(40, 1182)
+	bar.size = Vector2(640, 76)
+	bar.add_theme_constant_override("separation", 18)
+	add_child(bar)
+	for spec in _controls():
+		var b := Glass.button(spec[0], spec[1], "button", spec[2])
+		b.size_flags_horizontal = SIZE_EXPAND_FILL
+		bar.add_child(b)
+
+
+func _build_classic_controls() -> void:
 	var bar := HBoxContainer.new()
 	bar.position = Vector2(40, 1170)
 	bar.size = Vector2(640, 80)
 	bar.add_theme_constant_override("separation", 16)
 	add_child(bar)
-	for spec in [["여행지", func(): exit_requested.emit()], ["다시 하기", func(): start(stage_id)],
-			["설정", func(): _toggle_settings()]]:
+	for spec in _controls():
 		var b := UiKit.button(spec[0], spec[1])
 		b.size_flags_horizontal = SIZE_EXPAND_FILL
 		bar.add_child(b)
@@ -173,8 +235,14 @@ func _process(delta: float) -> void:
 	game.tick(delta)
 	last_tick_usec = Time.get_ticks_usec() - t0
 	var shown := shown_progress()
-	_progress.value = shown
-	_pct.text = "%d%%" % int(floor(shown * 100.0))
+	if _glass_progress != null:
+		_glass_progress.set_fill(shown)
+	else:
+		_progress.value = shown
+	var pct := int(floor(shown * 100.0))
+	if pct != _shown_pct:
+		_shown_pct = pct
+		_pct.text = "%d%%" % pct
 	if _clear_pending > 0.0 and fx.in_flight_total() == 0:  # wait for the last grains to land
 		_clear_pending -= delta
 		if _clear_pending <= 0.0:

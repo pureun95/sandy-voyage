@@ -16,6 +16,8 @@ extends Node
 ##        texture against SandMap.cells; every `probe_every` frames hides the grain fx for one frame
 ##        and compares the rendered screen (cell centres) with the cells; saves the landscape+board
 ##        area every `frame_every` frames to DIR/frames/ (for a GIF/video). Report: DIR/probe.json
+##   ... --fill-shots --shots=DIR   (single stage) extra screenshots when the fullest block first
+##        shows >= 30% and >= 70%, and mid-completion of the first filled block (fill_*.png)
 
 const SAVE_PATH := "user://autoplay_save.json"
 
@@ -38,6 +40,9 @@ var _probe := {}
 var _orig := PackedByteArray()
 var _frame_no := 0
 var _taken := {}   # cell index -> frame it was collected (refill tracking)
+var fill_shots := false
+var _fill_marks := [0.3, 0.7]
+var _complete_shot := -1   # frames left until the completion screenshot
 
 
 func _ready() -> void:
@@ -51,6 +56,8 @@ func _ready() -> void:
 			print("AUTOPLAY extra stages: ", load("res://tests/stage_fixture.gd").inject(a.substr(15)))
 		elif a == "--probe":
 			probe = true
+		elif a == "--fill-shots":
+			fill_shots = true
 		elif a.begins_with("--sand-look="):
 			# Benchmark switch: overrides game_config.json sand_look.enabled for this run only.
 			StageLoader.config().get("sand_look", {})["enabled"] = a.substr(12) == "on"
@@ -88,6 +95,29 @@ func _process(delta: float) -> void:
 		if is_instance_valid(_gs.sand_view):
 			_sv.append(_gs.sand_view.last_update_usec / 1000.0)
 		_gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid()))
+	if fill_shots and _recording and is_instance_valid(_gs):
+		_fill_shot_check()
+
+
+func _fill_shot_check() -> void:
+	if not _gs.game.block_filled.is_connected(_on_fill_shot_block):
+		_gs.game.block_filled.connect(_on_fill_shot_block)
+	if not _fill_marks.is_empty():
+		var best := 0.0
+		for b in _gs.game.board.blocks:
+			if not b.removed:
+				best = maxf(best, _gs.board_view.shown_progress(b))
+		if best >= _fill_marks[0]:
+			_shot("fill_%02d" % int(_fill_marks.pop_front() * 100))
+	if _complete_shot > 0:
+		_complete_shot -= 1
+		if _complete_shot == 0:
+			_shot("fill_complete")
+
+
+func _on_fill_shot_block(_b: SandBlock) -> void:
+	if _complete_shot < 0:
+		_complete_shot = 12  # ~0.2 s into the completion flash (after the last grains land)
 
 
 func _frames_wait(n: int) -> void:
