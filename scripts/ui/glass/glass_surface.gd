@@ -27,7 +27,7 @@ func _init(p_kind := "panel") -> void:
 
 func apply_kind(p_kind: String) -> void:
 	kind = p_kind
-	var spec: Dictionary = Glass.SURFACES.get(kind, Glass.SURFACES.panel)
+	var spec: Dictionary = Glass.surface_spec(kind)
 	for key in spec:
 		_mat.set_shader_parameter(key, spec[key])
 	var off: Vector2 = spec.get("shadow_off", Vector2(0, 6))

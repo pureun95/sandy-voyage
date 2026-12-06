@@ -230,8 +230,25 @@ static func postcard_path(dest_id: String, n: int) -> String:
 	return p2 if ResourceLoader.exists(p2) else ""
 
 
-## Cover picture of a destination (stage 1 postcard, else any of its postcards).
+## Postcard identity of a stage (data "reward.postcard", default the stage id) and whether its
+## own postcard file still has to be made (Phase 2.3: the stage then shows the previous image).
+static func postcard_id(sid: String) -> String:
+	var stage := StageLoader.get_stage(sid)
+	return str(StageLoader.stage_destination(stage).get("postcard_id", sid)) if not stage.is_empty() else ""
+
+
+static func postcard_pending(sid: String) -> String:
+	var stage := StageLoader.get_stage(sid)
+	return str(StageLoader.stage_destination(stage).get("postcard_pending", "")) if not stage.is_empty() else ""
+
+
+## Cover picture of a destination: its own album image (data/destinations.json "album"), kept as
+## the representative picture when stages get their own postcards; else any of its postcards.
 static func cover_path(dest_id: String) -> String:
+	var d: Dictionary = StageLoader.destinations().get(dest_id, {})
+	var own := str(d.get("album_path", ""))
+	if own != "" and ResourceLoader.exists(own):
+		return own
 	for i in range(1, stages_per_destination() + 1):
 		var p := postcard_path(dest_id, i)
 		if p != "":

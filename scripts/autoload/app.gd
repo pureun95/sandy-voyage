@@ -20,6 +20,28 @@ func _ready() -> void:
 	add_child(thumbs)
 
 
+## Puzzle art variant a stage is played with (Phase 2.2 Pop Pixel prototype). "" = the stage's
+## original landscape puzzle. Release builds use only game_config.json puzzle_art.release
+## (empty for now: release keeps every original puzzle). Debug builds: `-- --puzzle-art=<id>`
+## (for every stage that has it; "landscape" = original) > the debug switch saved in settings
+## ("puzzle_art" {stage_id: id}) > puzzle_art.debug_default. Never changes stage ids or saves.
+func puzzle_variant(stage_id: String) -> String:
+	return StageLoader.effective_puzzle_variant(stage_id, OS.is_debug_build(), OS.get_cmdline_user_args(),
+		save.get_setting("puzzle_art", {}))
+
+
+## Debug comparison switch: cycles landscape -> each variant for `stage_id`; returns the new id.
+func cycle_puzzle_variant(stage_id: String) -> String:
+	var order := ["landscape"] + StageLoader.variant_ids(StageLoader.get_stage(stage_id))
+	var cur := puzzle_variant(stage_id)
+	var next: String = order[(order.find(cur if cur != "" else "landscape") + 1) % order.size()]
+	var saved: Variant = save.get_setting("puzzle_art", {})
+	var d: Dictionary = saved.duplicate() if saved is Dictionary else {}
+	d[stage_id] = next
+	save.set_setting("puzzle_art", d)
+	return next
+
+
 ## Sand resolution used to build stages (see effective_resolution). Reads the save, never writes it.
 func resolution() -> int:
 	return effective_resolution(save.get_setting("resolution", StageLoader.config().get("default_resolution", 128)),

@@ -83,12 +83,14 @@ static func get_stage(stage_id: String) -> Dictionary:
 ## Missing parts fall back to the destination's. Returns {} for an unknown destination.
 static func stage_destination(stage: Dictionary) -> Dictionary:
 	var dest: Dictionary = destinations().get(stage.get("destination", ""), {})
-	if dest.is_empty() or not stage.has("landscape"):
+	if dest.is_empty() or not (stage.has("landscape") or stage.has("reward")):
 		return dest
 	var sid := str(stage.get("id", ""))
+	if stage.has("puzzle_variant"):
+		sid += "#" + str(stage.puzzle_variant)  # a variant's art never shadows the stage's own
 	if _stage_dest_cache.has(sid):
 		return _stage_dest_cache[sid]
-	var ls: Dictionary = stage.landscape
+	var ls: Dictionary = stage.get("landscape", {})
 	var out := dest.duplicate(true)
 	if ls.has("puzzle"):
 		var paths := {}
@@ -106,8 +108,95 @@ static func stage_destination(stage: Dictionary) -> Dictionary:
 			colors.append(Color.html(p.color))
 		out.palette_colors = colors
 		out.palette_keys = keys
+	_apply_reward(stage, out)
 	_stage_dest_cache[sid] = out
 	return out
+
+
+## Puzzle art variants (Phase 2.2). A stage may carry
+##   "puzzle_variants": { "<variant id>": { "subject_ko", "puzzle": {"64","128"}, "palette": [...],
+##                         "board", "walls", "blocks" (+ optional rule keys) } }
+## A variant replaces only what is played: the sand image, its palette and the board layout.
+## The reward (postcard / album image) stays the stage's own: its "landscape.album" or the
+## destination album. Stage id, save keys and clear rules are unchanged, so clearing a variant
+## records the same stage and grants the same postcard.
+const VARIANT_KEYS := ["board", "walls", "blocks", "physics", "collect", "diagonal_needs_side_gap", "column_wake"]
+
+
+static func variant_ids(stage: Dictionary) -> Array:
+	return stage.get("puzzle_variants", {}).keys().filter(func(k): return not str(k).begins_with("_"))
+
+
+## The stage as played with puzzle art `variant` ("" or "landscape" or an unknown id = the stage
+## itself). The returned dict keeps the stage id and gains "puzzle_variant" and
+## "puzzle_subject_ko"; its "landscape" holds the variant's puzzle + palette and the original
+## album, so stage_destination() gives puzzle_paths from the variant and album_path from the stage.
+static func with_variant(stage: Dictionary, variant: String) -> Dictionary:
+	var vs: Dictionary = stage.get("puzzle_variants", {})
+	if variant == "" or variant == "landscape" or not vs.has(variant):
+		return stage
+	var v: Dictionary = vs[variant]
+	var out := stage.duplicate(true)
+	out.erase("puzzle_variants")
+	for k in VARIANT_KEYS:
+		if v.has(k):
+			out[k] = v[k].duplicate(true) if v[k] is Dictionary or v[k] is Array else v[k]
+	var ls := {"puzzle": v.puzzle, "palette": v.palette}
+	var album := str(stage.get("landscape", {}).get("album", ""))
+	if album != "":
+		ls.album = album
+	out.landscape = ls
+	out.puzzle_variant = variant
+	out.puzzle_subject_ko = str(v.get("subject_ko", ""))
+	return out
+
+
+## Variant id a stage is played with (see App.puzzle_variant): release builds read only
+## game_config puzzle_art.release; debug builds: --puzzle-art= > saved switch > puzzle_art.debug_default.
+static func effective_puzzle_variant(stage_id: String, debug_build: bool, args: PackedStringArray,
+		saved: Variant) -> String:
+	var ids := variant_ids(get_stage(stage_id))
+	var cfg: Dictionary = config().get("puzzle_art", {})
+	var pick := str(cfg.get("release", {}).get(stage_id, ""))
+	if debug_build:
+		pick = str(cfg.get("debug_default", {}).get(stage_id, pick))
+		if saved is Dictionary and saved.has(stage_id):
+			pick = str(saved[stage_id])
+		for a in args:
+			if a.begins_with("--puzzle-art="):
+				var want := a.substr(13)
+				if want == "landscape" or want in ids:
+					pick = want
+	return pick if pick in ids else ""
+
+
+## Phase 2.3 postcards: optional stage key  "reward": { "postcard": "<id>", "album": "<file>" }.
+## The album file (relative to asset_dir or res://) becomes the stage's postcard image when it
+## exists; until then the stage keeps its previous postcard (landscape.album or the destination
+## album) and "postcard_pending" names the missing file. "postcard_id" defaults to the stage id.
+static func _apply_reward(stage: Dictionary, out: Dictionary) -> void:
+	out.postcard_id = str(stage.get("id", ""))
+	out.postcard_pending = ""
+	var rw: Dictionary = stage.get("reward", {})
+	if rw.is_empty():
+		return
+	out.postcard_id = str(rw.get("postcard", out.postcard_id))
+	var file := str(rw.get("album", ""))
+	if file == "":
+		return
+	var path := _asset_path(file)
+	if ResourceLoader.exists(path):
+		out.album_path = path
+	else:
+		out.postcard_pending = path
+
+
+## Reward image (postcard / album picture) of a stage: never the puzzle art of a variant.
+static func reward_path(stage: Dictionary) -> String:
+	var base := stage
+	if stage.has("puzzle_variant"):
+		base = get_stage(str(stage.id))
+	return str(stage_destination(base).get("album_path", ""))
 
 
 static func _asset_path(p: String) -> String:

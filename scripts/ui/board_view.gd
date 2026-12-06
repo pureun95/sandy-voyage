@@ -40,6 +40,11 @@ var _vessels: Node2D
 var _over: Control     # badges
 var _anim := {}        # SandBlock -> {"sel", "lift", "intake"} smoothed values
 var _hq := true
+var _spec := {}          # Glass.variant_spec()
+var _ident := {}         # color_id -> {"rim", "id"} (Glass.identity_colors)
+var _accent := Color("#F7A6BC")
+var _tray_glass := false  # variant tray "glass"
+var _tray_sig := ""      # board state the tray mask was drawn for
 
 
 func bind(g: SandGame) -> void:
@@ -617,6 +622,22 @@ const GLASS_LIFT_DRAG := 7.0
 
 func _setup_glass() -> void:
 	_hq = Glass.high_quality()
+	_spec = Glass.variant_spec()
+	var theme := Glass.destination_theme(str(game.destination.get("id", "")))
+	_accent = Glass.theme_accent(theme)
+	# Identity colors for the colors actually on this board (similar pairs pulled apart).
+	var ids: Array[int] = []
+	for b in game.board.blocks:
+		if not ids.has(b.color_id):
+			ids.append(b.color_id)
+	var cols := []
+	for i in ids:
+		cols.append(game.map.palette[i])
+	var idc := Glass.identity_colors(cols, bool(_spec.get("ident", false)))
+	for n in ids.size():
+		_ident[ids[n]] = idc[n]
+	if _spec.get("tray", "slots") == "glass":
+		_tray_glass = true
 	_tray = _layer(_draw_tray)
 	_hint_layer = _layer(_draw_hint)
 	_vessels = Node2D.new()
@@ -644,7 +665,8 @@ func _view(b: SandBlock) -> CrystalBlock:
 		return v
 	v = CrystalBlock.new()
 	var grain := fx.grain if fx != null else 5.0 * cell / 80.0
-	v.setup(b.cells, game.map.palette[b.color_id], cell, grain, float(absi(hash(b.id)) % 1000) / 1000.0, _hq)
+	v.setup(b.cells, game.map.palette[b.color_id], cell, grain, float(absi(hash(b.id)) % 1000) / 1000.0, _hq,
+		_spec, _ident.get(b.color_id, {}) if bool(_spec.get("ident", false)) else {})
 	_vessels.add_child(v)
 	_views[b] = v
 	_anim[b] = {"sel": 0.0, "lift": 0.0, "intake": 0.0}
@@ -681,6 +703,15 @@ func _update_glass(delta: float) -> void:
 		v.position = rest - Vector2(0, lift)
 		v.z_index = 5 if held else 0
 		v.set_fraction(shown_progress(b))
+	if _tray_glass:
+		# The glass tray hides the grid behind resting vessels: redraw when the board changes.
+		var sig := _drag.id if _drag != null else ""
+		for b in game.board.blocks:
+			if not b.removed:
+				sig += "%s%d,%d;" % [b.id, b.pos.x, b.pos.y]
+		if sig != _tray_sig:
+			_tray_sig = sig
+			_tray.queue_redraw()
 	if _drag != null:
 		_hint_layer.queue_redraw()
 	elif _hint_layer.get_meta("drawn", false):
@@ -690,6 +721,9 @@ func _update_glass(delta: float) -> void:
 
 
 func _draw_tray(c: Control) -> void:
+	if _tray_glass:
+		_draw_tray_glass(c)
+		return
 	var bd := game.board
 	var k := cell / 80.0
 	var tray := StyleBoxFlat.new()
@@ -732,6 +766,8 @@ func _draw_hint(c: Control) -> void:
 	if _drag == null or _hint.is_empty():
 		return
 	c.set_meta("drawn", true)
+	if _tray_glass and _drag_axis != Vector2i.ZERO:
+		_draw_move_range(c)
 	var bd := game.board
 	var k := cell / 80.0
 	var hc: Color = game.map.palette[_drag.color_id]
@@ -774,15 +810,30 @@ func _draw_badges(c: Control) -> void:
 		var bw := nw + pw + (BADGE_PAD * 2.0 + 1.0) * k
 		var cr := Rect2(v.position + Vector2(corner) * cell, Vector2(cell, cell))
 		var r := Rect2(cr.end.x - 5.0 * k - bw, cr.end.y - 4.0 * k - bh, bw, bh)
+		var chip: bool = _spec.get("badge", "pill") == "chip"
+		var dot := 9.0 * k if chip else 0.0
+		if chip:
+			r = Rect2(r.position.x - dot - 3.0 * k, r.position.y, r.size.x + dot + 3.0 * k, r.size.y)
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(1, 1, 1, 0.88)
+		sb.bg_color = Color(1, 1, 1, 0.92 if chip else 0.88)
 		sb.set_corner_radius_all(roundi(bh * 0.5))
 		sb.set_border_width_all(maxi(1, roundi(1.5 * k)))
-		sb.border_color = CrystalBlock.rim_color(v.sand_color)
+		sb.border_color = v.rim
+		if chip:
+			sb.shadow_color = Color(Glass.SHADOW, 0.18)
+			sb.shadow_size = roundi(3 * k)
+			sb.shadow_offset = Vector2(0, 1.5 * k)
 		c.draw_style_box(sb, r)
 		var asc := _badge_font.get_ascent(fs)
 		var base_y := r.position.y + (bh - (asc + _badge_font.get_descent(fs))) * 0.5 + asc
 		var x := r.position.x + BADGE_PAD * k
+		if chip:
+			# Color chip: the exact sand color with its identity ring (which color this vessel takes).
+			var cc := Vector2(x + dot * 0.5, r.position.y + bh * 0.5)
+			c.draw_circle(cc, dot * 0.5 + 1.2 * k, v.rim)
+			c.draw_circle(cc, dot * 0.5 - 0.3 * k, v.sand_color)
+			c.draw_circle(cc + Vector2(-1.5, -1.5) * k, 1.4 * k, Color(1, 1, 1, 0.8))
+			x += dot + 3.0 * k
 		c.draw_string(_badge_font, Vector2(x, base_y), num, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Glass.INK)
 		c.draw_string(_badge_font, Vector2(x + nw + 1.0 * k, base_y), "%", HORIZONTAL_ALIGNMENT_LEFT, -1, ps, Glass.INK_SOFT)
 
@@ -793,3 +844,79 @@ class _PaintLayer extends Control:
 	func _draw() -> void:
 		if painter.is_valid():
 			painter.call(self)
+
+
+## Glass tray (variant D): one soft glass sheet (GlassSurface "tray" behind this layer). The grid
+## stays readable but quiet: faint rounded slot outlines on free cells only, none behind resting
+## vessels (so clear glass shows a clean tray), walls as raised frosted blocks.
+func _draw_tray_glass(c: Control) -> void:
+	var bd := game.board
+	var k := cell / 80.0
+	# The glass sheet: a flat stylebox is enough here (a shader quad cost ~0.1 ms GPU for a
+	# near-flat gradient): translucent white, a hairline lit top edge, rounded bottom corners.
+	var sheet := StyleBoxFlat.new()
+	sheet.bg_color = Color(1, 1, 1, 0.40)
+	sheet.corner_radius_bottom_left = roundi(20 * k)
+	sheet.corner_radius_bottom_right = roundi(20 * k)
+	sheet.border_width_bottom = maxi(1, roundi(1.5 * k))
+	sheet.border_color = Color(Glass.EDGE, 0.45)
+	sheet.anti_aliasing = true
+	c.draw_style_box(sheet, Rect2(Vector2.ZERO, size))
+	var taken := {}
+	for b in bd.blocks:
+		if b.removed or b == _drag:
+			continue
+		for q in b.occupied():
+			taken[q] = true
+	var slot := StyleBoxFlat.new()
+	slot.bg_color = Color(1, 1, 1, 0.22)
+	slot.set_corner_radius_all(roundi(14 * k))
+	slot.set_border_width_all(maxi(1, roundi(1.2 * k)))
+	slot.border_color = Color(Glass.EDGE, 0.42)
+	slot.anti_aliasing = true
+	var wall := StyleBoxFlat.new()
+	wall.bg_color = Color(Glass.WALL_BODY, 0.92)
+	wall.set_corner_radius_all(roundi(14 * k))
+	wall.border_width_top = maxi(1, roundi(6 * k))
+	wall.border_width_bottom = maxi(1, roundi(3 * k))
+	wall.border_color = Color(Glass.WALL_TOP, 0.95)
+	wall.shadow_color = Color(Glass.SHADOW, 0.20)
+	wall.shadow_size = roundi(6 * k)
+	wall.shadow_offset = Vector2(0, 3 * k)
+	var wall_lo := StyleBoxFlat.new()
+	wall_lo.bg_color = Color(0, 0, 0, 0)
+	wall_lo.set_corner_radius_all(roundi(14 * k))
+	wall_lo.border_width_bottom = maxi(1, roundi(4 * k))
+	wall_lo.border_color = Glass.WALL_BODY.darkened(0.18)
+	for y in bd.rows:
+		for x in bd.cols:
+			var q := Vector2i(x, y)
+			var r := Rect2(Vector2(x, y) * cell, Vector2(cell, cell))
+			if bd.walls.has(q):
+				c.draw_style_box(wall, r.grow(-4 * k))
+				c.draw_style_box(wall_lo, r.grow(-4 * k))
+			elif not taken.has(q):
+				c.draw_style_box(slot, r.grow(-6 * k))
+	# Intake edge: board row 0 touches the landscape (theme accent).
+	c.draw_rect(Rect2(0, 0, size.x, 3 * k), Color(_accent, 0.65))
+
+
+## While dragging (glass tray): the cells the vessel can reach along the locked axis glow softly.
+func _draw_move_range(c: Control) -> void:
+	var k := cell / 80.0
+	var lo := roundi(_drag_min / cell)
+	var hi := roundi(_drag_max / cell)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(1, 1, 1, 0.38)
+	sb.set_corner_radius_all(roundi(14 * k))
+	sb.set_border_width_all(maxi(1, roundi(1.5 * k)))
+	sb.border_color = Color(_accent, 0.55)
+	var seen := {}
+	for step in range(lo, hi + 1):
+		if step == 0:
+			continue
+		for q in _drag.cells:
+			var cellp: Vector2i = _drag.pos + q + _drag_axis * step
+			if not seen.has(cellp):
+				seen[cellp] = true
+				c.draw_style_box(sb, Rect2(Vector2(cellp) * cell, Vector2(cell, cell)).grow(-6 * k))

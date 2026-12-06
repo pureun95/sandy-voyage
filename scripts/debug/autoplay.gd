@@ -16,8 +16,22 @@ extends Node
 ##        texture against SandMap.cells; every `probe_every` frames hides the grain fx for one frame
 ##        and compares the rendered screen (cell centres) with the cells; saves the landscape+board
 ##        area every `frame_every` frames to DIR/frames/ (for a GIF/video). Report: DIR/probe.json
+##   godot --path . -- --autoplay=compare --stages=hawaii_02,fuji_02 --variants=classic,A,B,C,D --shots=DIR
+##        design comparison: each stage at its start layout, game tick frozen, the same fill
+##        fractions on the same blocks (COMPARE_FILL by block order) for every look/variant;
+##        writes cmp_<stage>_<variant>.png. Rendering only; isolated save as always.
+##   Premium destinations in autoplay=all: add `--debug-travel-pass` (App, debug builds only,
+##        runtime entitlement, never saved; release builds ignore it).
 ##   ... --fill-shots --shots=DIR   (single stage) extra screenshots when the fullest block first
 ##        shows >= 30% and >= 70%, and mid-completion of the first filled block (fill_*.png)
+##   ... --progress-shots --shots=DIR   (single stage, Phase 2.2) screenshots when the shown overall
+##        progress first reaches 30 / 50 / 80 % (p30/p50/p80.png), the Hawaii sheet before play
+##        (00_sheet) and after the clear (12_sheet), and the clear reveal (10a/10b/10_clear)
+##   ... --replay   (single stage) plays the stage a second time after the album shot and checks the
+##        replay keeps the first grant (no second postcard, first clear time kept)
+##   ... --puzzle-art=landscape|<variant id>   puzzle art variant (App, debug builds only)
+##   godot --path . -- --autoplay=starts --stages=hawaii_01,fuji_01 --shots=DIR [--puzzle-art=landscape]
+##        (Phase 2.3) start screen of each stage (start_<stage>.png), nothing is played
 
 const SAVE_PATH := "user://autoplay_save.json"
 
@@ -28,6 +42,8 @@ var _frames := PackedFloat32Array()   # frame delta (ms)
 var _ticks := PackedFloat32Array()    # game.tick cost (ms)
 var _sv := PackedFloat32Array()       # SandView._process cost (ms)
 var _gpu := PackedFloat32Array()      # viewport GPU render time (ms)
+var _dc := PackedFloat32Array()       # draw calls per frame
+var _prim := PackedFloat32Array()     # primitives per frame
 var _gs: GameScreen
 var _recording := false
 var _drags := 0
@@ -43,6 +59,11 @@ var _taken := {}   # cell index -> frame it was collected (refill tracking)
 var fill_shots := false
 var _fill_marks := [0.3, 0.7]
 var _complete_shot := -1   # frames left until the completion screenshot
+var progress_shots := false
+var replay := false
+var _progress_marks := [0.3, 0.5, 0.8]
+var _progress_log := []    # [{mark, seconds, drags}] when the shown progress first reached a mark
+var _play_t0 := 0
 
 
 func _ready() -> void:
@@ -58,6 +79,10 @@ func _ready() -> void:
 			probe = true
 		elif a == "--fill-shots":
 			fill_shots = true
+		elif a == "--progress-shots":
+			progress_shots = true
+		elif a == "--replay":
+			replay = true
 		elif a.begins_with("--sand-look="):
 			# Benchmark switch: overrides game_config.json sand_look.enabled for this run only.
 			StageLoader.config().get("sand_look", {})["enabled"] = a.substr(12) == "on"
@@ -84,6 +109,10 @@ func _ready() -> void:
 		_run_all.call_deferred()
 	elif stage_id == "ui-shots":
 		_run_ui_shots.call_deferred()
+	elif stage_id == "compare":
+		_run_compare.call_deferred()
+	elif stage_id == "starts":
+		_run_starts.call_deferred()
 	else:
 		_run_one.call_deferred()
 
@@ -95,8 +124,15 @@ func _process(delta: float) -> void:
 		if is_instance_valid(_gs.sand_view):
 			_sv.append(_gs.sand_view.last_update_usec / 1000.0)
 		_gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid()))
+		_dc.append(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+		_prim.append(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 	if fill_shots and _recording and is_instance_valid(_gs):
 		_fill_shot_check()
+	if _recording and is_instance_valid(_gs) and not _progress_marks.is_empty() 			and _gs.shown_progress() >= float(_progress_marks[0]):
+		var m: float = _progress_marks.pop_front()
+		_progress_log.append({"mark": m, "seconds": snappedf((Time.get_ticks_msec() - _play_t0) / 1000.0, 0.1), "drags": _drags})
+		if progress_shots:
+			_shot("p%02d" % roundi(m * 100))
 
 
 func _fill_shot_check() -> void:
@@ -144,6 +180,11 @@ func _run_one() -> void:
 	main.show_home()
 	await _frames_wait(20)
 	await _shot("00_home")
+	var dest := str(TravelCatalog.split_stage_id(stage_id).get("destination", ""))
+	if progress_shots and dest != "":
+		main.show_destination(dest)
+		await _frames_wait(40)
+		await _shot("00_sheet")
 	_gs = main.show_game(stage_id)
 	await _frames_wait(30)
 	await _shot("01_start")
@@ -151,21 +192,112 @@ func _run_one() -> void:
 		_probe_begin()
 		await _probe_screen("start")
 	var t0 := Time.get_ticks_msec()
+	_play_t0 = t0
 	await _play_current(true)
 	var play_s := (Time.get_ticks_msec() - t0) / 1000.0
-	await _frames_wait(90)
+	var reward := ""
+	var puzzle := ""
+	if progress_shots:
+		var w := 0
+		while not is_instance_valid(_gs._overlay) and w < 400:
+			await get_tree().process_frame
+			w += 1
+		await _frames_wait(50)
+		await _shot("10a_reveal_puzzle")
+		await _frames_wait(37)
+		await _shot("10b_reveal_flip")
+		await _frames_wait(110)
+	else:
+		await _frames_wait(90)
 	await _shot("10_clear")
-	print("AUTOPLAY RESULT stage=%s res=%d cleared=%s drags=%d drag_mismatch=%d play_time=%.1fs remaining=%d saved_album=%s" % [
-		stage_id, _gs.game.map.width, _gs.game.cleared, _drags, _drag_mismatch, play_s, _gs.game.remaining,
-		App.save.is_unlocked(_gs.game.destination.id)])
+	reward = _gs.reward_path()
+	puzzle = _gs.puzzle_path()
+	print("AUTOPLAY RESULT stage=%s variant=%s res=%d cleared=%s drags=%d drag_mismatch=%d play_time=%.1fs remaining=%d saved_album=%s postcards=%d" % [
+		stage_id, App.puzzle_variant(stage_id), _gs.game.map.width, _gs.game.cleared, _drags, _drag_mismatch, play_s,
+		_gs.game.remaining, App.save.is_unlocked(_gs.game.destination.id), TravelCatalog.total_postcards(App.save)])
+	print("AUTOPLAY REWARD puzzle=%s reward=%s postcard_path=%s distinct=%s" % [puzzle, reward,
+		TravelCatalog.postcard_path(dest, int(TravelCatalog.split_stage_id(stage_id).get("n", 0))), puzzle != reward])
+	print("AUTOPLAY PROGRESS ", JSON.stringify(_progress_log))
+	if reward == "" or reward == puzzle and App.puzzle_variant(stage_id) != "":
+		_fail("reward image missing or equal to the puzzle image")
 	_report()
 	if probe:
 		_probe_report()
 	var ok := _gs.game.cleared and _failures.is_empty()
 	main.show_album()
-	await _frames_wait(20)
+	await _frames_wait(30)
 	await _shot("11_album")
+	if progress_shots and dest != "":
+		main.show_destination(dest)
+		await _frames_wait(40)
+		await _shot("12_sheet")
+	if replay:
+		var at := App.save.clear_time(stage_id)
+		var cards := TravelCatalog.total_postcards(App.save)
+		_gs = main.show_game(stage_id)
+		await _frames_wait(30)
+		_progress_marks = []
+		await _play_current(false)
+		var w2 := 0
+		while not is_instance_valid(_gs._overlay) and w2 < 400:
+			await get_tree().process_frame
+			w2 += 1
+		await _frames_wait(200)
+		await _shot("20_replay_clear")
+		var same := App.save.clear_time(stage_id) == at and TravelCatalog.total_postcards(App.save) == cards
+		print("AUTOPLAY REPLAY cleared=%s postcards=%d->%d clear_time_kept=%s" % [_gs.game.cleared, cards,
+			TravelCatalog.total_postcards(App.save), App.save.clear_time(stage_id) == at])
+		if not same or not _gs.game.cleared:
+			_fail("replay changed the grant or did not clear")
+		ok = ok and same and _gs.game.cleared
 	get_tree().quit(0 if ok else 1)
+
+
+# ---------------------------------------------------------------- design comparison
+
+const COMPARE_FILL := [0.0, 0.3, 0.7, 0.45, 0.0, 0.85, 0.15, 0.55]
+
+
+func _run_compare() -> void:
+	var stages := ["hawaii_02"]
+	var variants := ["classic", "A", "B", "C", "D"]
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--stages="):
+			stages = Array(a.substr(9).split(","))
+		elif a.begins_with("--variants="):
+			variants = Array(a.substr(11).split(","))
+	for sid in stages:
+		for v in variants:
+			if v == "classic":
+				Glass.override_look("classic")
+			else:
+				Glass.override_look("crystal_glass", v)
+			_gs = main.show_game(sid)
+			await _frames_wait(5)
+			_gs.set_process(false)  # freeze the game: no tick, no clear
+			var blocks: Array = _gs.game.board.blocks.duplicate()
+			blocks.sort_custom(func(x, y): return x.id < y.id)
+			for i in blocks.size():
+				var b: SandBlock = blocks[i]
+				b.collected = roundi(b.capacity * float(COMPARE_FILL[i % COMPARE_FILL.size()]))
+			_gs._glass_progress_set(0.42)
+			await _frames_wait(40)
+			await _shot("cmp_%s_%s" % [sid, v])
+	print("COMPARE: stages=%s variants=%s" % [stages, variants])
+	get_tree().quit(0)
+
+
+func _run_starts() -> void:
+	var stages: Array = StageLoader.stages().map(func(s): return s.id)
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--stages="):
+			stages = Array(a.substr(9).split(","))
+	for sid in stages:
+		_gs = main.show_game(sid)
+		await _frames_wait(30)
+		await _shot("start_%s" % sid)
+		print("START %s variant=%s puzzle=%s" % [sid, App.puzzle_variant(sid), _gs.puzzle_path()])
+	get_tree().quit(0)
 
 
 # ---------------------------------------------------------------- all stages via UI
@@ -455,8 +587,10 @@ func _report() -> void:
 			over += 1
 	var rep := {"stage": stage_id, "frame_ms": _stats(_frames), "tick_ms": _stats(_ticks),
 		"sand_view_ms": _stats(_sv), "gpu_ms": _stats(_gpu),
+		"draw_calls": _stats(_dc), "primitives": _stats(_prim),
+		"ui_look": Glass.look(), "glass_variant": Glass.variant(), "glass_hq": Glass.high_quality(),
 		"sand_look": bool(StageLoader.config().get("sand_look", {}).get("enabled", false)),
-		"frames_over_17_5ms": over, "drags": _drags, "drag_mismatch": _drag_mismatch, "failures": _failures}
+		"frames_over_17_5ms": over, "puzzle_variant": App.puzzle_variant(stage_id), "progress": _progress_log, "drags": _drags, "drag_mismatch": _drag_mismatch, "failures": _failures}
 	print("AUTOPLAY STATS ", JSON.stringify(rep))
 	if shots_dir != "":
 		var f := FileAccess.open(shots_dir.path_join("stats.json"), FileAccess.WRITE)
@@ -659,6 +793,28 @@ func _probe_screen(tag: String) -> void:
 		img.save_png(shots_dir.path_join("probe/%s_screen.png" % tag))
 	if total > 0:
 		printerr("PROBE %s: screen != cells: ghost=%d hole=%d wrong=%d" % [tag, ghost, hole, wrong])
+		_probe_explain(diff)
+
+
+## Where the mismatching cells are and what the board was drawing at that moment (glass look):
+## vessels that are lifted, selected or completing are the usual suspects near the board edge.
+func _probe_explain(diff: Image) -> void:
+	var cells := []
+	for y in diff.get_height():
+		for x in diff.get_width():
+			var c := diff.get_pixel(x, y)
+			if c == Color.RED or c == Color.BLUE or c == Color.MAGENTA:
+				cells.append(Vector2i(x, y))
+	var bv := _gs.board_view
+	var views := []
+	for b in bv._views:
+		var v: CrystalBlock = bv._views[b]
+		views.append("%s pos=%s y=%.1f lift=%.1f sel=%.2f scale=%.3f done=%s" % [b.id, b.pos, v.position.y, v.lift, v.sel, v.scale.y, v.is_completing()])
+	if bv.glass and bv._vessels != null:
+		for v in bv._vessels.get_children():
+			if (v as CrystalBlock).is_completing():
+				views.append("COMPLETING y=%.1f scale=%.3f box=%s" % [v.position.y, v.scale.y, (v as CrystalBlock).box_size()])
+	printerr("PROBE cells=%s drag=%s views=%s" % [cells.slice(0, 40), bv._drag.id if bv._drag else "-", views])
 
 
 func _probe_report() -> void:

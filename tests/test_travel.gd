@@ -117,7 +117,11 @@ func test_landscape_fallback() -> void:
 	print("[per-stage landscape]")
 	var stage := StageLoader.get_stage("hawaii_02")
 	var art := StageLoader.stage_destination(stage)
-	check(art == StageLoader.destinations().hawaii, "no landscape key -> destination art (unchanged)")
+	# Phase 2.3: the stage's reward adds postcard_id / postcard_pending, the art itself is unchanged.
+	var dest: Dictionary = StageLoader.destinations().hawaii
+	check(art.puzzle_paths == dest.puzzle_paths and art.palette_keys == dest.palette_keys
+		and (art.album_path == dest.album_path or art.get("postcard_pending", "") == ""),
+		"no landscape key -> destination art (unchanged; own postcard only once its file exists)")
 	check(TravelCatalog.postcard_path("hawaii", 2) == StageLoader.destinations().hawaii.album_path, "postcard falls back to destination album")
 	var own := stage.duplicate(true)
 	own.id = "hawaii_test_own"

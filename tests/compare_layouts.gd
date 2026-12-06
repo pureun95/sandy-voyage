@@ -4,6 +4,7 @@ extends SceneTree
 ##       --extra=res://tests/fixtures/gyeongju_test_stages.json \
 ##       --extra=res://tests/fixtures/gyeongju_01_layout_candidates.json \
 ##       --stages=gyeongju_01,gyeongju_01_wide,gyeongju_01_8x4 [--runs=12] [--cap=400]
+##   A stage id may name a puzzle art variant: --stages=hawaii_01,hawaii_01:pop_palm
 ## Per stage: one run with the validator policy (LevelSolver.find_next_tiered), then `runs` runs
 ## with a randomised policy (a random block among those that can reach their color alone; the
 ## tiered search only when none can). Per decision it records
@@ -30,7 +31,11 @@ func _init() -> void:
 			cap = int(a.substr(6))
 	var out := {}
 	for id in ids:
-		var stage := StageLoader.get_stage(id)
+		# "stage_id:variant" plays a puzzle art variant (Phase 2.2), e.g. hawaii_01:pop_palm.
+		var parts := id.split(":")
+		var stage := StageLoader.get_stage(parts[0])
+		if parts.size() > 1:
+			stage = StageLoader.with_variant(stage, parts[1])
 		if stage.is_empty():
 			printerr("unknown stage ", id)
 			continue
@@ -103,7 +108,9 @@ func _play(stage: Dictionary, seed: int) -> Dictionary:
 		else:
 			var r := LevelSolver.find_next_tiered(board, game.collector)
 			if r.status != "found":
-				status = "stuck"
+				# "stuck:none" = proved no layout lets any block collect (a real dead end);
+				# "stuck:limit" = the search hit its state bound (solver limit, not proof).
+				status = "stuck:" + str(r.status)
 				break
 			moves = r.moves
 		for m in moves:
@@ -154,7 +161,11 @@ func _summarize(stage: Dictionary, rows: Array) -> Dictionary:
 		iso_max = maxi(iso_max, r.isolated_max)
 	d.sort()
 	secs.sort()
-	return {"board": "%dx%d" % [stage.board.cols, stage.board.rows], "free_cells": free,
+	var stuck := {}
+	for r in rnd:
+		if str(r.status).begins_with("stuck") or r.status == "cap":
+			stuck[r.status] = int(stuck.get(r.status, 0)) + 1
+	return {"board": "%dx%d" % [stage.board.cols, stage.board.rows], "free_cells": free, "not_cleared": stuck,
 		"policy": rows[0],
 		"random_runs": rnd.size(), "random_cleared": cleared,
 		"random_drags_min_med_max": [d[0], d[d.size() / 2], d[-1]] if not d.is_empty() else [],

@@ -10,6 +10,14 @@ shader_type canvas_item;
 //
 // Layers, back to front: board shadow, selection glow, cavity glass, sand, inner walls,
 // glass wall (bevel, rim, corner glints), front reflections, completion sparkle.
+//
+// Variants (Glass.VARIANTS) are parameter presets of this one shader:
+//   crystal = 0: Phase 2 model (A, B): wall = one bevel band + identity outline; cavity alpha
+//                cav_a, gloss / contour scale the reflections. A's values reproduce Phase 2.
+//   crystal = 1: Phase 2.1 crystal model (C, D): clear cavity tinted only toward its walls, a
+//                thick wall with two surfaces (outer bevel lit on the light side, inner bevel lit
+//                on the far side, darker glass between, dark lines at both surfaces), reflections
+//                that follow the contour, a colored inner identity line.
 
 uniform int mask = 1;
 uniform ivec2 grid = ivec2(1, 1);
@@ -34,6 +42,13 @@ uniform float grain = 5.0;        // sand grain size in px (one landscape cell)
 uniform float seed = 0.0;
 uniform float clip_top = -100000.0; // block-local y of the board top: glow/shadow never go above
 uniform bool hq = true;           // false: cheaper normals (screen derivatives), no corner glints
+uniform float crystal = 0.0;      // 0 = Phase 2 model, 1 = crystal model
+uniform float cav_a = 0.85;       // cavity glass opacity (top; +0.10 toward the bottom)
+uniform float cav_tint = 0.50;    // cavity tint amount (white -> sand color)
+uniform float gloss = 1.0;        // static diagonal gloss streak strength
+uniform float contour = 0.60;     // reflection along the lit inner edge
+uniform float id_inner = 0.0;     // colored inner identity line (crystal model)
+uniform vec4 id_col : source_color = vec4(0.5); // identity line color (vivid sand color)
 
 varying vec2 lp;
 
@@ -108,31 +123,34 @@ void fragment() {
 	vec2 p = lp;
 	float s = sd(p) + inset;               // > 0 outside the vessel
 	float aa = max(fwidth(s), 0.35) * 0.8;
+	vec2 ds = vec2(dFdx(s), dFdy(s));      // before any branch: derivatives need uniform flow
 	vec3 white = vec3(1.0);
 	vec2 box = vec2(grid) * cell;
 	vec4 col = vec4(0.0);
-	float above = step(clip_top, p.y); // at or below the board top
+	float above = step(clip_top, p.y);     // at or below the board top: nothing is drawn above it
 
-	// Shadow on the board: stays where the block rests, softer and wider while lifted.
-	float sh_off = 4.0 * k + lift;
-	float ss = sd(p - vec2(0.0, sh_off)) + inset;
-	float blur = (5.0 + lift * 1.2) * k;
-	float sh = (0.20 - 0.07 * sel) * (1.0 - smoothstep(-blur, blur, ss));
-	col = vec4(shadow_col.rgb, sh * smoothstep(-aa, aa, s) * above);
-
-	// Selection glow outside the rim, in the vessel's own color.
-	if (sel > 0.0 && s > 0.0) {
-		float g = sel * 0.55 * exp(-s / (4.5 * k)) * above;
-		col = over(col, vec4(mix(tint.rgb, white, 0.15), g));
+	if (s > -aa) {
+		// Shadow on the board: stays where the block rests, softer and wider while lifted.
+		float sh_off = 4.0 * k + lift;
+		float ss = sd(p - vec2(0.0, sh_off)) + inset;
+		float blur = (5.0 + lift * 1.2) * k;
+		float sh = (0.20 - 0.07 * sel) * (1.0 - smoothstep(-blur, blur, ss));
+		col = vec4(shadow_col.rgb, sh * smoothstep(-aa, aa, s));
+		// Selection glow outside the rim, in the vessel's own color.
+		if (sel > 0.0 && s > 0.0) {
+			float g = sel * 0.55 * exp(-s / (4.5 * k));
+			col = over(col, vec4(mix(tint.rgb, white, 0.15), g));
+		}
 	}
 
 	float fade = done >= 0.0 ? 1.0 - smoothstep(0.55, 1.0, done) : 1.0;
 	float cov = 1.0 - smoothstep(-aa, aa, s);
-	vec2 ds = vec2(dFdx(s), dFdy(s));  // outside the branch: derivatives need uniform flow
 	if (cov > 0.0) {
-		// Outward normal of the glass surface and how much it faces the light (top-left).
+		float t = -s;                    // depth from the outer surface
+		// Outward normal of the glass and how much it faces the light (top-left). The exact
+		// normal (4 more distance samples) only where it shows: walls and near them.
 		vec2 n;
-		if (hq) {
+		if (hq && t < wall + 9.0 * k) {
 			float e = 1.0;
 			n = vec2(sd(p + vec2(e, 0.0)) - sd(p - vec2(e, 0.0)), sd(p + vec2(0.0, e)) - sd(p - vec2(0.0, e)));
 		} else {
@@ -141,19 +159,34 @@ void fragment() {
 		n = normalize(n + vec2(0.00001));
 		vec2 L = normalize(vec2(-0.55, -0.83));
 		float facing = dot(n, L);
-		float t = -s;                    // depth from the outer surface
+		float lit = clamp(facing, 0.0, 1.0);
+		float shade = clamp(-facing, 0.0, 1.0);
 		float vy = clamp(p.y / box.y, 0.0, 1.0);
+		float boost = 1.0 + 0.7 * sel;   // reflections sharpen while selected / dragged
 		vec4 body;
 
 		if (t > wall) {
-			// ---- cavity: clear glass with the target color as a faint tint
+			// ---- cavity
 			float ti = t - wall;
-			// Frosted enough that the tray slots behind never read as a grid inside the vessel.
-			body = vec4(mix(white, tint.rgb, 0.50), 0.85 + 0.10 * vy);
-			body.rgb = mix(body.rgb, white, 0.40 * (1.0 - vy));
-			// Inner wall shade: the glass wall seen edge-on from inside.
-			float wsh = exp(-ti / (5.0 * k));
-			body = over(body, vec4(mix(tint.rgb, rim.rgb, 0.55), 0.30 * wsh));
+			if (crystal < 0.5) {
+				body = vec4(mix(white, tint.rgb, cav_tint), cav_a + 0.10 * vy);
+				body.rgb = mix(body.rgb, white, 0.40 * (1.0 - vy));
+				float wsh = exp(-ti / (5.0 * k));
+				body = over(body, vec4(mix(tint.rgb, rim.rgb, 0.55), 0.30 * wsh));
+			} else {
+				// Clear inside: the tint gathers toward the walls (glass seen at a grazing angle),
+				// the middle stays nearly clear.
+				float edge_t = exp(-ti / (8.0 * k));
+				body = vec4(mix(white, tint.rgb, cav_tint), cav_a + 0.08 * vy);
+				body = over(body, vec4(mix(white, tint.rgb, 0.8), 0.36 * edge_t));
+				// Identity: the target color glows softly from the walls inward (color seen through
+				// thick glass edges), no hard line.
+				float glow_id = exp(-ti / (3.5 * k));
+				body = over(body, vec4(id_col.rgb, id_inner * 0.42 * glow_id));
+				// Inner surface of the wall: a faint refraction line.
+				float line_dark = exp(-pow(ti / (0.8 * k), 2.0));
+				body = over(body, vec4(rim.rgb, 0.22 * line_dark));
+			}
 			// Light focused through the glass onto the inner bottom walls.
 			float caus = exp(-ti / (2.2 * k)) * clamp(-facing - 0.2, 0.0, 1.0);
 			body = over(body, vec4(white, 0.55 * caus));
@@ -178,41 +211,72 @@ void fragment() {
 				float sa = smoothstep(-0.6, 0.6, below);
 				body = over(body, vec4(sand, sa));
 			}
-			// Front reflection on the glass, over the sand: a soft streak along the lit inner edge
-			// and a gentle sheen on the upper part.
+			// Front reflections over the sand: a streak along the lit inner edge, a gentle sheen on
+			// the upper part, the diagonal gloss (variant strength).
 			float streak = exp(-pow((ti - 4.0 * k) / (1.8 * k), 2.0)) * clamp(facing * 1.4, 0.0, 1.0);
-			body = over(body, vec4(white, 0.60 * streak + 0.10 * (1.0 - smoothstep(0.0, 0.5, vy))));
-			// Static double gloss streak across the vessel (the classic "this is glass" cue).
-			float gx = (p.x - p.y * 0.55) / (box.x + box.y * 0.55);
-			float gloss = 0.20 * smoothstep(0.05, 0.0, abs(gx - 0.16)) + 0.12 * smoothstep(0.025, 0.0, abs(gx - 0.25));
-			body = over(body, vec4(white, gloss));
+			body = over(body, vec4(white, min(1.0, contour * streak * (crystal > 0.5 ? boost : 1.0))
+				+ 0.10 * (1.0 - smoothstep(0.0, 0.5, vy))));
+			if (crystal > 0.5) {
+				// Soft corner reflections: the rounded inner corners facing the light.
+				float cr = pow(lit, 10.0) * exp(-ti / (7.0 * k));
+				body = over(body, vec4(white, 0.45 * cr * boost));
+			}
+			if (gloss > 0.0) {
+				float gx = (p.x - p.y * 0.55) / (box.x + box.y * 0.55);
+				float gl = 0.20 * smoothstep(0.05, 0.0, abs(gx - 0.16)) + 0.12 * smoothstep(0.025, 0.0, abs(gx - 0.25));
+				body = over(body, vec4(white, gloss * gl));
+			}
 			// Top opening glows while grains are coming in.
 			if (intake > 0.0) {
 				float top = exp(-ti / (8.0 * k)) * clamp(-n.y, 0.0, 1.0) * (1.0 - smoothstep(0.0, cell * 0.45, p.y));
 				body = over(body, vec4(mix(white, tint.rgb, 0.25), intake * top * (0.38 + 0.16 * sin(TIME * 9.0))));
 			}
-		} else {
-			// ---- glass wall: thick clear edge with a bevel catching the light
+		} else if (crystal < 0.5) {
+			// ---- glass wall, Phase 2 model: one bevel band and a colored outline
 			float u = t / wall;                       // 0 outer surface .. 1 inner surface
 			vec3 glass = mix(white, tint.rgb, 0.50);
-			glass = mix(glass, mix(tint.rgb, rim.rgb, 0.6), clamp(-facing, 0.0, 1.0) * 0.55);
-			body = vec4(glass, 0.86 + 0.12 * clamp(-facing, 0.0, 1.0));
+			glass = mix(glass, mix(tint.rgb, rim.rgb, 0.6), shade * 0.55);
+			body = vec4(glass, 0.86 + 0.12 * shade);
 			float bevel = exp(-pow((u - 0.42) / 0.20, 2.0));
-			float lit = clamp(facing, 0.0, 1.0);
 			body = over(body, vec4(white, min(1.0, bevel * (0.45 + 0.60 * lit) * (1.0 + 0.5 * sel))));
-			// Inner surface line (light bouncing off the inside of the wall).
 			float inner = smoothstep(0.72, 1.0, u);
-			body = over(body, vec4(mix(white, tint.rgb, 0.25), inner * (0.35 + 0.30 * clamp(-facing, 0.0, 1.0))));
+			body = over(body, vec4(mix(white, tint.rgb, 0.25), inner * (0.35 + 0.30 * shade)));
 			if (hq) {
-				// Corner glints: only the rounded corners face the light this directly.
 				float glint = pow(max(facing, 0.0), 24.0) * exp(-pow((u - 0.4) / 0.25, 2.0));
 				body = over(body, vec4(white, glint));
 			}
-			// Identity rim: a crisp colored outline so an empty vessel reads on the board.
 			float edge = 1.0 - smoothstep(1.6 * k, 2.6 * k, t);
 			vec3 rc = mix(rim.rgb, tint.rgb, 0.25 + 0.35 * lit);
 			body = over(body, vec4(mix(rc, white, 0.35 * sel), edge * (0.92 - 0.25 * lit)));
-			// Top intake lip lights up while collecting.
+			if (intake > 0.0) {
+				float top = clamp(-n.y, 0.0, 1.0) * (1.0 - smoothstep(0.0, cell * 0.2, p.y));
+				body = over(body, vec4(white, intake * top * (0.5 + 0.25 * sin(TIME * 9.0))));
+			}
+		} else {
+			// ---- glass wall, crystal model: two surfaces with glass between them
+			float u = t / wall;
+			// Body of the wall: clear, slightly tinted, darker and more colored on the shaded side
+			// (light travelling through more glass).
+			vec3 glass = mix(white, tint.rgb, 0.45);
+			glass = mix(glass, mix(tint.rgb, rim.rgb, 0.6), shade * 0.70);
+			body = vec4(glass, 0.62 + 0.25 * shade);
+			// Darker core between the two surfaces gives the wall its thickness.
+			float core = exp(-pow((u - 0.56) / 0.17, 2.0));
+			body = over(body, vec4(mix(tint.rgb, rim.rgb, 0.7), core * (0.12 + 0.30 * shade)));
+			// Outer bevel: bright on the lit side, a faint line elsewhere.
+			float ob = exp(-pow((u - 0.24) / 0.10, 2.0));
+			body = over(body, vec4(white, min(1.0, ob * (0.18 + 0.85 * pow(lit, 1.3)) * boost)));
+			// Inner bevel: lit on the far (shaded) side, where light leaves the glass.
+			float ib = exp(-pow((u - 0.80) / 0.09, 2.0));
+			body = over(body, vec4(white, min(1.0, ib * (0.12 + 0.75 * shade) * boost)));
+			if (hq) {
+				float glint = pow(lit, 24.0) * exp(-pow((u - 0.28) / 0.2, 2.0));
+				body = over(body, vec4(white, min(1.0, glint * boost)));
+			}
+			// Outer surface: a thin colored refraction edge (not a white outline) so the vessel
+			// reads on the pale tray; lighter where the light hits it.
+			float edge = 1.0 - smoothstep(1.2 * k, 2.2 * k, t);
+			body = over(body, vec4(mix(rim.rgb, tint.rgb, 0.2 + 0.4 * lit), edge * (0.88 - 0.35 * lit)));
 			if (intake > 0.0) {
 				float top = clamp(-n.y, 0.0, 1.0) * (1.0 - smoothstep(0.0, cell * 0.2, p.y));
 				body = over(body, vec4(white, intake * top * (0.5 + 0.25 * sin(TIME * 9.0))));
@@ -242,5 +306,5 @@ void fragment() {
 		body.a *= cov;
 		col = over(col, body);
 	}
-	COLOR = vec4(col.rgb, col.a * fade);
+	COLOR = vec4(col.rgb, col.a * fade * above);
 }

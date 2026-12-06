@@ -34,15 +34,21 @@ var lift := 0.0              # px raised above the board
 var intake := 0.0            # 0..1 collecting glow
 var pour := 0.0              # 0..1 heap under the landing point
 var pour_x := 0.0
+var rim := Color.BLACK       # identity rim actually used (badges reuse it)
+var wall_px := WALL           # wall thickness at the 80 px reference cell
 var _mat: ShaderMaterial
 var _prof: Dictionary
+var _pivot := Vector2.ZERO
 var _done := -1.0
 var _sweep := -1.0
 var _base_pos := Vector2.ZERO
 var _sent := {}
 
 
-func setup(p_cells: Array, color: Color, p_cell: float, grain_px: float, seed := 0.0, hq := true) -> void:
+## `look`: a Glass.VARIANTS preset (shader parameters + wall thickness); empty = Glass.variant_spec().
+## `ident`: identity colors {"rim", "id"} from Glass.identity_colors (empty = derived from `color`).
+func setup(p_cells: Array, color: Color, p_cell: float, grain_px: float, seed := 0.0, hq := true,
+		look := {}, ident := {}) -> void:
 	cells.clear()
 	grid = Vector2i.ONE
 	var bits := 0
@@ -55,7 +61,10 @@ func setup(p_cells: Array, color: Color, p_cell: float, grain_px: float, seed :=
 	cell = p_cell
 	sand_color = color
 	var k := cell / REF_CELL
-	_prof = profile(cells, cell)
+	if look.is_empty():
+		look = Glass.variant_spec()
+	wall_px = float(look.get("wall", WALL))
+	_prof = profile(cells, cell, wall_px)
 	_mat = ShaderMaterial.new()
 	_mat.shader = VesselShader
 	material = _mat
@@ -64,11 +73,15 @@ func setup(p_cells: Array, color: Color, p_cell: float, grain_px: float, seed :=
 	_mat.set_shader_parameter("cell", cell)
 	_mat.set_shader_parameter("k", k)
 	_mat.set_shader_parameter("inset", INSET * k)
-	_mat.set_shader_parameter("wall", WALL * k)
+	_mat.set_shader_parameter("wall", wall_px * k)
+	for key in ["crystal", "cav_a", "cav_tint", "gloss", "contour", "id_inner"]:
+		_mat.set_shader_parameter(key, float(look.get(key, 0.0)))
 	_mat.set_shader_parameter("radius", RADIUS * k)
 	_mat.set_shader_parameter("fillet", FILLET * k)
 	_mat.set_shader_parameter("tint", color)
-	_mat.set_shader_parameter("rim", rim_color(color))
+	rim = ident.get("rim", rim_color(color))
+	_mat.set_shader_parameter("rim", rim)
+	_mat.set_shader_parameter("id_col", ident.get("id", Glass.vivid(color)))
 	_mat.set_shader_parameter("shadow_col", Glass.SHADOW)
 	# Fine sand: half a landscape grain, so the vessel reads as fine colored sand, not pixels.
 	_mat.set_shader_parameter("grain", clampf(grain_px * 0.5, 2.0 * k, 3.5 * k))
@@ -149,7 +162,7 @@ func landing_point(local_x: float) -> Vector2:
 func cavity_span_near(local_x: float) -> Vector2:
 	var c := floorf(local_x / cell)
 	var k := cell / REF_CELL
-	var m := (INSET + WALL + 3.0) * k
+	var m := (INSET + wall_px + 3.0) * k
 	return Vector2(c * cell + m, (c + 1.0) * cell - m)
 
 
@@ -165,6 +178,11 @@ func play_complete() -> void:
 	_done = 0.0
 	_sweep = 0.0
 	_base_pos = position
+	# Grow from the centre, except a vessel touching the board top grows from its top edge, so the
+	# expanding flash never covers the landscape (probe: 2-4 px over sand row 127 otherwise).
+	_pivot = box_size() * Vector2(0.5, 0.5)
+	if position.y <= INSET * cell / REF_CELL + 0.5:
+		_pivot.y = 0.0
 	intake = 0.0
 	pour = 0.0
 
@@ -197,7 +215,7 @@ func _process(delta: float) -> void:
 		var e := 1.0 - pow(1.0 - minf(_done, 1.0), 3.0)
 		var s := 1.0 + 0.07 * e
 		scale = Vector2(s, s)
-		position = _base_pos + box_size() * 0.5 * (1.0 - s)
+		position = _base_pos + _pivot * (1.0 - s)
 		if _done >= 1.0:
 			completed.emit()
 			queue_free()
@@ -209,7 +227,7 @@ func _process(delta: float) -> void:
 	_uni("pour_x", pour_x)
 	_uni("done", _done)
 	_uni("sweep", _sweep)
-	_uni("clip_top", -position.y)
+	_uni("clip_top", -position.y / maxf(scale.y, 0.001))
 
 
 func _uni(param: String, v: Variant) -> bool:
@@ -231,15 +249,15 @@ func _draw() -> void:
 ## Cavity of the vessel as 1 px rows: ys[i] = row top, ws[i] = cavity width in that row; plus the
 ## cavity top/bottom per integer x. Same geometry as the shader: cell union, convex corners
 ## rounded by RADIUS, concave ones by FILLET, shrunk by INSET + WALL.
-static func profile(p_cells: Array[Vector2i], p_cell: float) -> Dictionary:
-	var key := "%s|%.2f" % [str(p_cells), p_cell]
+static func profile(p_cells: Array[Vector2i], p_cell: float, wall := WALL) -> Dictionary:
+	var key := "%s|%.2f|%.2f" % [str(p_cells), p_cell, wall]
 	if _profiles.has(key):
 		return _profiles[key]
 	var k := p_cell / REF_CELL
 	var shape := _cell_union(p_cells, p_cell)
 	shape = _off(_off(shape, -RADIUS * k, Geometry2D.JOIN_MITER), RADIUS * k, Geometry2D.JOIN_ROUND)
 	shape = _off(_off(shape, FILLET * k, Geometry2D.JOIN_MITER), -FILLET * k, Geometry2D.JOIN_ROUND)
-	var cav := _off(shape, -(INSET + WALL) * k, Geometry2D.JOIN_ROUND)
+	var cav := _off(shape, -(INSET + wall) * k, Geometry2D.JOIN_ROUND)
 	var bb := Rect2(cav[0], Vector2.ZERO)
 	for v in cav:
 		bb = bb.expand(v)

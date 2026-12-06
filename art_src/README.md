@@ -45,3 +45,13 @@ is identical to the first run's):
     # same for s3: donggung_wolji_reference.png, gyeongju_s3_palette8.json,
     # gyeongju_s3_refined_touchup.json, --roi pavilion:440,300,1160,640 --roi roof:440,300,1160,520
     # --roi reflection:440,740,1160,1100
+
+## pop/ — Pop Pixel puzzle art (Phase 2.2 prototype)
+
+Puzzle-only art (the reward postcard stays the landscape album image). `pop/make_hawaii_pop.py`
+draws the Hawaii 1 candidates (palm tree, surfboard) on a 64x64 grid with 5 flat colors and
+writes `assets/puzzles/hawaii/hawaii_01_pop_<name>_64.png` + a nearest x2 `_128.png`:
+
+    python art_src/pop/make_hawaii_pop.py
+
+Palettes must match `data/stages.json` hawaii_01 `puzzle_variants`.

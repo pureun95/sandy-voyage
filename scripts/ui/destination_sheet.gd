@@ -112,8 +112,17 @@ func _stage_card(n: int) -> Control:
 	card.size = Vector2(208, 318)
 	var built := state != "unbuilt"
 	var path := TravelCatalog.postcard_path(destination_id, n) if built else ""
-	var img := PostcardImage.create(path, Vector2(184, 124), "새 엽서 준비 중" if not built else "",
-		state in ["locked", "pass"])
+	# Phase 2.2: a stage played with Pop Pixel art shows that puzzle object until it is cleared;
+	# the postcard (reward) appears only after the clear. Original landscape stages are unchanged.
+	var puzzle_art := ""
+	if built and state != "cleared":
+		var played := StageLoader.with_variant(StageLoader.get_stage(sid), App.puzzle_variant(sid))
+		if played.has("puzzle_variant"):
+			puzzle_art = str(StageLoader.stage_destination(played).puzzle_paths.get("128", ""))
+	var img := PostcardImage.create(puzzle_art if puzzle_art != "" else path, Vector2(184, 124),
+		"새 엽서 준비 중" if not built else "", state in ["locked", "pass"])
+	if puzzle_art != "":
+		img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	img.position = Vector2(12, 12)
 	card.add_child(img)
 	var num := UiKit.title(" %d " % n, 16)

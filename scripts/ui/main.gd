@@ -9,7 +9,8 @@ func _ready() -> void:
 	theme = UiKit.theme()
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var auto := ""
-	for a in OS.get_cmdline_user_args():
+	# Debug builds only: release builds never start the autopilot (Phase 2.3 release check).
+	for a in (OS.get_cmdline_user_args() if OS.is_debug_build() else PackedStringArray()):
 		if a.begins_with("--autoplay="):
 			auto = a.substr(11)
 	if auto != "":

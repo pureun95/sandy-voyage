@@ -22,6 +22,10 @@ uniform float fill = -1.0;      // < 0: no fill
 uniform vec4 fill_col : source_color = vec4(1.0, 0.62, 0.48, 1.0);
 uniform float fill_inset = 4.0;
 uniform float grain = 3.0;
+uniform float radius_top = -1.0; // >= 0: different radius for the top corners (tray)
+uniform float ring = 0.0;        // > 0: frame lip width; a beveled glass lip around a picture
+uniform float tube = 0.0;        // 0..1 glass tube highlight over the fill (progress capsule)
+uniform float depth = 0.0;       // 0..1 extra thickness: lit top bevel + darker lower inner edge
 
 varying vec2 lp;
 
@@ -30,6 +34,9 @@ void vertex() {
 }
 
 float sd_rr(vec2 p, vec2 b, float r) {
+	if (radius_top >= 0.0 && p.y < 0.0) {
+		r = min(radius_top, r);
+	}
 	vec2 q = abs(p) - b + r;
 	return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
@@ -58,7 +65,11 @@ void fragment() {
 	vec4 col = vec4(shadow_col.rgb, sh * smoothstep(-aa, aa, s));
 
 	float cov = 1.0 - smoothstep(-aa, aa, s);
-	if (cov > 0.0) {
+	if (ring > 0.0 && -s > ring + 4.0) {
+		// Frame interior: covered by the picture and board, only the flat body shows through
+		// the translucent tray. Skips the lip, sheen and rim math on ~90% of the frame's pixels.
+		col = mix(body_top, body_bottom, clamp(lp.y / size.y, 0.0, 1.0));
+	} else if (cov > 0.0) {
 		float v = clamp(lp.y / size.y, 0.0, 1.0);
 		float t = -s;
 		vec4 body = mix(body_top, body_bottom, v);
@@ -82,6 +93,29 @@ void fragment() {
 			}
 		}
 
+		// Glass tube over the fill: a bright stripe along the upper third and a dark lower edge,
+		// so the progress reads as sand inside a glass capsule.
+		if (tube > 0.0) {
+			float yy = lp.y / size.y;
+			float stripe = exp(-pow((yy - 0.27) / 0.07, 2.0)) * smoothstep(0.0, 8.0, t);
+			body = over(body, vec4(white, 0.65 * tube * stripe));
+			body = over(body, vec4(edge_lo.rgb, 0.30 * tube * smoothstep(0.7, 1.0, yy) * smoothstep(0.0, 3.0, t)));
+		}
+		// Frame lip: the band between the outer edge and the picture is a rounded glass rim
+		// (light on top, a darker line where it meets the picture).
+		if (ring > 0.0 && t < ring + 2.0) {
+			float u = t / ring;
+			float lip_hi = exp(-pow((u - 0.35) / 0.18, 2.0)) * (1.0 - 0.6 * v);
+			body = over(body, vec4(white, 0.55 * lip_hi));
+			float lip_lo = exp(-pow((u - 0.92) / 0.10, 2.0));
+			body = over(body, vec4(edge_lo.rgb, 0.45 * lip_lo));
+		}
+		// Thickness: a lit bevel just inside the top edge, a darker lower inner edge.
+		if (depth > 0.0) {
+			float bev = exp(-pow((t - rim_w - 3.0) / 2.2, 2.0));
+			body = over(body, vec4(white, depth * 0.55 * bev * (1.0 - smoothstep(0.0, 0.55, v))));
+			body = over(body, vec4(edge_lo.rgb, depth * 0.35 * bev * smoothstep(0.55, 1.0, v)));
+		}
 		// Sheen on the upper part, inner top highlight, soft inner shade at the bottom.
 		body = over(body, vec4(white, sheen * (1.0 - smoothstep(0.0, 0.5, v)) * 0.55));
 		float hl = exp(-pow((t - rim_w - 1.8) / 1.1, 2.0)) * (1.0 - smoothstep(0.05, 0.5, v));

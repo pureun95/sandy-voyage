@@ -7,7 +7,8 @@ extends SceneTree
 ##   gallery_fill.png      L, J, Lr, Jr, T, O, I3h at 0 / 30 / 70 % and the completion flash
 ##   gallery_states.png    idle, selected, dragging (lift + shine sweep), collecting, complete
 ##   gallery_zoom.png      gallery_states at 2x for detail review
-## Colors are the real palettes of london_02 and hawaii_02.
+## Colors are the real palettes of london_02 and hawaii_02. `--glass-variant=A|B|C|D` picks the
+## preset (default: game_config); variants with the glass tray draw it behind the vessels.
 
 var out := ""
 var CB: GDScript
@@ -63,10 +64,17 @@ func _save(vp: SubViewport, file: String) -> void:
 
 ## Board-like tray behind the vessels: slots for every cell of `cells_rect` (in cells).
 func _tray(parent: Node, origin: Vector2, cells_rect: Vector2i, cell: float) -> void:
+	var G: GDScript = load("res://scripts/ui/glass/glass.gd")
+	var glass_tray: bool = G.variant_spec().get("tray", "slots") == "glass"
+	if glass_tray:
+		var gs: Control = G.surface("tray", Rect2(origin - Vector2(6, 6), Vector2(cells_rect) * cell + Vector2(12, 12)))
+		gs.set_param("radius_top", -1.0)
+		parent.add_child(gs)
 	var t := Slots.new()
 	t.position = origin
 	t.size = Vector2(cells_rect) * cell
 	t.cell = cell
+	t.glass = glass_tray
 	parent.add_child(t)
 
 
@@ -186,9 +194,24 @@ func _sheet_states(zoom: float, file: String) -> void:
 
 class Slots extends Control:
 	var cell := 80.0
+	var glass := false
 
 	func _draw() -> void:
 		var k := cell / 80.0
+		if glass:
+			var sl := StyleBoxFlat.new()
+			sl.bg_color = Color(1, 1, 1, 0.22)
+			sl.set_corner_radius_all(roundi(14 * k))
+			sl.set_border_width_all(maxi(1, roundi(1.2 * k)))
+			sl.border_color = Color("#B7AED6", 0.42)
+			var yy := 0.0
+			while yy < size.y - 1.0:
+				var xx := 0.0
+				while xx < size.x - 1.0:
+					draw_style_box(sl, Rect2(xx, yy, cell, cell).grow(-6 * k))
+					xx += cell
+				yy += cell
+			return
 		var tray := StyleBoxFlat.new()
 		tray.bg_color = Color(0.965, 0.955, 0.99, 0.80)
 		tray.set_corner_radius_all(roundi(20 * k))

@@ -1,0 +1,21 @@
+{
+	"_comment": "Crystal Sand background themes (rendering only; puzzle art and sand palettes are never recolored). bg: gradient stops top -> bottom (2+ colors, baked once into a small texture). accent: soft point color (progress sand, intake edge, tray glow). Lookup: destinations[id] -> continents[continent] -> default; a theme may give only the keys that differ. New destinations need no entry: they use their continent's theme.",
+	"default": {
+		"bg": ["#E6EFF8", "#E8E1F5", "#EEDCE8", "#F8F5EF"],
+		"accent": "#F7A6BC"
+	},
+	"continents": {
+		"asia": { "bg": ["#E8EEF8", "#EFE1EF", "#F4E2E6", "#F8F4EF"], "accent": "#F2A2B8" },
+		"europe": { "bg": ["#F6E6DC", "#E9DFF2", "#F1DDE3", "#F8F2EE"], "accent": "#F3A58C" },
+		"north_america": { "bg": ["#DDEEF6", "#E2F0EC", "#EEF1E6", "#FAF5EA"], "accent": "#6CC3B4" },
+		"south_america": { "bg": ["#E1F0EA", "#EDF0DE", "#F6E9DA", "#FAF4EA"], "accent": "#8CC08A" },
+		"africa": { "bg": ["#F7EBDC", "#F3E3D3", "#EFDCD8", "#FAF4EC"], "accent": "#E7A869" },
+		"oceania": { "bg": ["#DCEEF7", "#DDF0EA", "#EEF3E5", "#FBF6EA"], "accent": "#62C1C9" }
+	},
+	"destinations": {
+		"hawaii": { "bg": ["#D6ECF7", "#D9F0E8", "#ECF3E2", "#FBF5E7"], "accent": "#5FC6B6" },
+		"fuji": { "bg": ["#E2EEF9", "#F6DEE8", "#E9E1F5", "#FAF2F5"], "accent": "#F39CBA" },
+		"london": { "bg": ["#F8E2D4", "#E5DAF2", "#F5D3CF", "#F9EFE8"], "accent": "#F2A086" },
+		"gyeongju": { "bg": ["#F7F0E1", "#E3EBDB", "#F2E0DE", "#F9F5EC"], "accent": "#C79C8C" }
+	}
+}
