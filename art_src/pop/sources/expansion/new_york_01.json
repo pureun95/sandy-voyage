@@ -1,0 +1,95 @@
+{
+ "stage": "new_york_01",
+ "destination": "new_york",
+ "subject": "liberty",
+ "subject_ko": "자유의 여신상",
+ "subject_en": "Statue of Liberty",
+ "palette": {
+  "sky": "#ffc09a",
+  "statue": "#6fc2a8",
+  "flame": "#ffc93c",
+  "stone": "#8a5a3a",
+  "water": "#3f6fd0"
+ },
+ "names_ko": {
+  "sky": "노을",
+  "statue": "여신상",
+  "flame": "횃불·서판",
+  "stone": "받침대",
+  "water": "바다"
+ },
+ "note": "청록 여신상, 왕관 빛살, 치켜든 횃불, 받침대",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 11,
+  "thin_share": 0.003,
+  "small_region_share": 0.0,
+  "min_delta_e": 39.8,
+  "min_pair": "sky/stone",
+  "largest_color_share": 0.439,
+  "bottom_row_colors": [
+   "stone",
+   "water"
+  ],
+  "bottom_row_runs": 3,
+  "per_color": {
+   "sky": {
+    "color": "#ffc09a",
+    "px64": 1797,
+    "grains128": 7188,
+    "share": 0.439,
+    "regions": 3,
+    "largest_region_share": 0.594,
+    "small_region_px": 0,
+    "thin_px": 12,
+    "pale": false
+   },
+   "statue": {
+    "color": "#6fc2a8",
+    "px64": 381,
+    "grains128": 1524,
+    "share": 0.093,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "flame": {
+    "color": "#ffc93c",
+    "px64": 162,
+    "grains128": 648,
+    "share": 0.04,
+    "regions": 2,
+    "largest_region_share": 0.506,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "stone": {
+    "color": "#8a5a3a",
+    "px64": 676,
+    "grains128": 2704,
+    "share": 0.165,
+    "regions": 3,
+    "largest_region_share": 0.604,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "water": {
+    "color": "#3f6fd0",
+    "px64": 1080,
+    "grains128": 4320,
+    "share": 0.264,
+    "regions": 2,
+    "largest_region_share": 0.502,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "stage": "zermatt_03",
+ "destination": "zermatt",
+ "subject": "chalet",
+ "subject_ko": "샬레",
+ "subject_en": "Chalet",
+ "palette": {
+  "sky": "#9fd3ff",
+  "roof": "#6a4a3a",
+  "wood": "#d98a4a",
+  "flower": "#e8453c",
+  "grass": "#6cbf5a"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "roof": "지붕·창",
+  "wood": "나무 벽",
+  "flower": "꽃",
+  "grass": "잔디"
+ },
+ "note": "넓은 삼각 지붕의 나무 샬레, 발코니 꽃 상자",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 10,
+  "thin_share": 0.002,
+  "small_region_share": 0.0,
+  "min_delta_e": 39.2,
+  "min_pair": "wood/flower",
+  "largest_color_share": 0.368,
+  "bottom_row_colors": [
+   "grass"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1506,
+    "grains128": 6024,
+    "share": 0.368,
+    "regions": 2,
+    "largest_region_share": 0.849,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": true
+   },
+   "roof": {
+    "color": "#6a4a3a",
+    "px64": 1044,
+    "grains128": 4176,
+    "share": 0.255,
+    "regions": 4,
+    "largest_region_share": 0.831,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "wood": {
+    "color": "#d98a4a",
+    "px64": 528,
+    "grains128": 2112,
+    "share": 0.129,
+    "regions": 2,
+    "largest_region_share": 0.697,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "flower": {
+    "color": "#e8453c",
+    "px64": 202,
+    "grains128": 808,
+    "share": 0.049,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "grass": {
+    "color": "#6cbf5a",
+    "px64": 816,
+    "grains128": 3264,
+    "share": 0.199,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

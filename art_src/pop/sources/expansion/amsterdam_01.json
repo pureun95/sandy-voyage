@@ -1,0 +1,95 @@
+{
+ "stage": "amsterdam_01",
+ "destination": "amsterdam",
+ "subject": "windmill_nl",
+ "subject_ko": "풍차",
+ "subject_en": "Windmill",
+ "palette": {
+  "sky": "#9fd3ff",
+  "mill": "#6a4a3a",
+  "sail": "#f6e2b0",
+  "tulip": "#e8453c",
+  "grass": "#5faf4a"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "mill": "풍차",
+  "sail": "날개",
+  "tulip": "튤립",
+  "grass": "들판"
+ },
+ "note": "팔각 갈색 풍차와 넓은 날개 4장, 튤립 밭",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 35,
+  "thin_share": 0.013,
+  "small_region_share": 0.0,
+  "min_delta_e": 53.1,
+  "min_pair": "sail/grass",
+  "largest_color_share": 0.348,
+  "bottom_row_colors": [
+   "grass",
+   "tulip"
+  ],
+  "bottom_row_runs": 15,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1427,
+    "grains128": 5708,
+    "share": 0.348,
+    "regions": 4,
+    "largest_region_share": 0.624,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": true
+   },
+   "mill": {
+    "color": "#6a4a3a",
+    "px64": 489,
+    "grains128": 1956,
+    "share": 0.119,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 17,
+    "pale": false
+   },
+   "sail": {
+    "color": "#f6e2b0",
+    "px64": 611,
+    "grains128": 2444,
+    "share": 0.149,
+    "regions": 6,
+    "largest_region_share": 0.19,
+    "small_region_px": 0,
+    "thin_px": 9,
+    "pale": false
+   },
+   "tulip": {
+    "color": "#e8453c",
+    "px64": 412,
+    "grains128": 1648,
+    "share": 0.101,
+    "regions": 23,
+    "largest_region_share": 0.044,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "grass": {
+    "color": "#5faf4a",
+    "px64": 1157,
+    "grains128": 4628,
+    "share": 0.282,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 15,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

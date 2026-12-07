@@ -1,0 +1,94 @@
+{
+ "stage": "amsterdam_03",
+ "destination": "amsterdam",
+ "subject": "canal_houses",
+ "subject_ko": "운하 주택",
+ "subject_en": "Canal Houses",
+ "palette": {
+  "sky": "#9fd3ff",
+  "brick": "#c85a3c",
+  "teal": "#3faab0",
+  "cream": "#f6e2b0",
+  "water": "#3f6fd0"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "brick": "벽돌집",
+  "teal": "청록 집",
+  "cream": "크림 집·창",
+  "water": "운하"
+ },
+ "note": "박공지붕 운하 주택 다섯 채와 창, 운하에 비친 색 띠",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 42,
+  "thin_share": 0.005,
+  "small_region_share": 0.0,
+  "min_delta_e": 32.2,
+  "min_pair": "sky/teal",
+  "largest_color_share": 0.266,
+  "bottom_row_colors": [
+   "water"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 872,
+    "grains128": 3488,
+    "share": 0.213,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": true
+   },
+   "brick": {
+    "color": "#c85a3c",
+    "px64": 1090,
+    "grains128": 4360,
+    "share": 0.266,
+    "regions": 12,
+    "largest_region_share": 0.401,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "teal": {
+    "color": "#3faab0",
+    "px64": 639,
+    "grains128": 2556,
+    "share": 0.156,
+    "regions": 6,
+    "largest_region_share": 0.54,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "cream": {
+    "color": "#f6e2b0",
+    "px64": 559,
+    "grains128": 2236,
+    "share": 0.136,
+    "regions": 22,
+    "largest_region_share": 0.574,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "water": {
+    "color": "#3f6fd0",
+    "px64": 936,
+    "grains128": 3744,
+    "share": 0.229,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 8,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

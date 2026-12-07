@@ -1,0 +1,276 @@
+{
+ "tag": "hawaii_02__palm_v2",
+ "stage": "hawaii_02",
+ "base_variant": "pop_palm",
+ "name": "palm_v2",
+ "subject_ko": "야자수",
+ "destination": "hawaii",
+ "palette": {
+  "sky": "#74ccfb",
+  "sea": "#2a72dc",
+  "sand": "#ffd45a",
+  "leaf": "#33c25e",
+  "trunk": "#a55a30"
+ },
+ "palette_ref": {
+  "sky": "#6ec4fa",
+  "sea": "#1f6bd6",
+  "sand": "#ffd34e",
+  "leaf": "#2fc05a",
+  "trunk": "#a85a2c"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "sea": "바다",
+  "sand": "모래·해",
+  "leaf": "야자잎",
+  "trunk": "줄기·코코넛"
+ },
+ "layout_from": "pop_palm (release layout)",
+ "layout": {
+  "physics": "gravity",
+  "collect": "suction",
+  "diagonal_needs_side_gap": false,
+  "column_wake": true,
+  "board": {
+   "cols": 8,
+   "rows": 4
+  },
+  "walls": [],
+  "blocks": [
+   {
+    "id": "sk0",
+    "color": "sky",
+    "shape": "I3v",
+    "pos": [
+     5,
+     1
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "se1",
+    "color": "sea",
+    "shape": "O",
+    "pos": [
+     3,
+     2
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "sa2",
+    "color": "sand",
+    "shape": "O",
+    "pos": [
+     1,
+     1
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "le3",
+    "color": "leaf",
+    "shape": "I2h",
+    "pos": [
+     0,
+     3
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "tr4",
+    "color": "trunk",
+    "shape": "Jr",
+    "pos": [
+     6,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "sk5",
+    "color": "sky",
+    "shape": "I3h",
+    "pos": [
+     1,
+     0
+    ],
+    "capacity": "auto"
+   }
+  ]
+ },
+ "final": "auto (03_clean_64.png)",
+ "source": "art_src\\pop\\work\\hawaii_02__palm_v2\\00_source.png",
+ "source_size": [
+  64,
+  64
+ ],
+ "source_distinct_colors": 5,
+ "min_region": 3,
+ "cleanup_changed_px": 0,
+ "source_share": {
+  "sky": 0.346,
+  "sea": 0.21,
+  "sand": 0.136,
+  "leaf": 0.214,
+  "trunk": 0.093
+ },
+ "share_drift": {
+  "sky": 0.0,
+  "sea": 0.0,
+  "sand": 0.0,
+  "leaf": 0.0,
+  "trunk": 0.0
+ },
+ "notes": [],
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 10,
+  "thin_share": 0.01,
+  "small_region_share": 0.0,
+  "min_delta_e": 51.0,
+  "min_pair": "sky/sea",
+  "largest_color_share": 0.346,
+  "bottom_row_colors": [
+   "sand",
+   "trunk"
+  ],
+  "bottom_row_runs": 3,
+  "per_color": {
+   "sky": {
+    "color": "#74ccfb",
+    "px64": 1417,
+    "grains128": 5668,
+    "share": 0.346,
+    "regions": 3,
+    "largest_region_share": 0.531,
+    "small_region_px": 0,
+    "thin_px": 21,
+    "pale": false
+   },
+   "sea": {
+    "color": "#2a72dc",
+    "px64": 861,
+    "grains128": 3444,
+    "share": 0.21,
+    "regions": 2,
+    "largest_region_share": 0.571,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "sand": {
+    "color": "#ffd45a",
+    "px64": 558,
+    "grains128": 2232,
+    "share": 0.136,
+    "regions": 3,
+    "largest_region_share": 0.548,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   },
+   "leaf": {
+    "color": "#33c25e",
+    "px64": 878,
+    "grains128": 3512,
+    "share": 0.214,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 12,
+    "pale": false
+   },
+   "trunk": {
+    "color": "#a55a30",
+    "px64": 382,
+    "grains128": 1528,
+    "share": 0.093,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   }
+  },
+  "block_capacity_128": {
+   "sk0": 2834,
+   "sk5": 2834,
+   "se1": 3444,
+   "sa2": 2232,
+   "le3": 3512,
+   "tr4": 1528
+  },
+  "block_capacity_64": {
+   "sk0": 709,
+   "sk5": 708,
+   "se1": 861,
+   "sa2": 558,
+   "le3": 878,
+   "tr4": 382
+  },
+  "min_block_capacity_128": 1528,
+  "warnings": []
+ },
+ "verify": {
+  "tag": "hawaii_02__palm_v2",
+  "release": "hawaii_02:pop_palm",
+  "layout_from": "pop_palm (release layout)",
+  "static_rule": "ok",
+  "validator_ok": true,
+  "new": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    25,
+    27,
+    29
+   ],
+   "seconds_med": 28.25,
+   "components_start": 10.0,
+   "speckle_30_50_80": [
+    0.186,
+    0.177,
+    0.14
+   ],
+   "small_share_30_50_80": [
+    0.077,
+    0.097,
+    0.096
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 51.0,
+   "capacity_equals_sand": true
+  },
+  "current": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    34,
+    37,
+    37
+   ],
+   "seconds_med": 27.9833333333333,
+   "components_start": 7.0,
+   "speckle_30_50_80": [
+    0.167,
+    0.178,
+    0.059
+   ],
+   "small_share_30_50_80": [
+    0.061,
+    0.084,
+    0.026
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 48.8,
+   "capacity_equals_sand": true
+  },
+  "layout_reusable": true,
+  "verdict": "release layout fits this art (still needs a person to play it)"
+ }
+}

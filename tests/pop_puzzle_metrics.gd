@@ -1,7 +1,8 @@
 extends SceneTree
 ## Phase 2.2: readability / sand distribution metrics of puzzle art (headless, real SandGame ticks).
 ##   godot --headless --path . -s res://tests/pop_puzzle_metrics.gd -- \
-##       --stages=hawaii_01,hawaii_01:pop_palm,hawaii_01:pop_surf [--runs=4] [--out=DIR]
+##       --stages=hawaii_01,hawaii_01:pop_palm,hawaii_01:pop_surf [--runs=4] [--out=DIR] [--extra=FIXTURE.json]
+## --extra= injects test-only stages (tests/stage_fixture.gd), e.g. art staged by art_src/pop/puzzle_art_pipeline.py.
 ## "stage:variant" plays a puzzle_variants entry. Per stage: palette (min pairwise CIE76 delta E),
 ## sand per color vs block capacities, then `runs` plays (run 0 = validator policy, others =
 ## randomised policy as in compare_layouts.gd) with snapshots at 0 / 30 / 50 / 80 % collected:
@@ -26,7 +27,9 @@ func _init() -> void:
 	var ids := PackedStringArray()
 	var runs := 4
 	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--stages="):
+		if a.begins_with("--extra="):
+			load("res://tests/stage_fixture.gd").inject(a.substr(8))
+		elif a.begins_with("--stages="):
 			ids = a.substr(9).split(",")
 		elif a.begins_with("--runs="):
 			runs = int(a.substr(7))

@@ -1,0 +1,131 @@
+{
+	"pop_fuji_v2": {
+		"subject_ko": "후지산",
+		"_layout": "pop_fuji (release layout) (Phase 2.4 pipeline, fuji_03__fuji_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/fuji/fuji_03_pop_fuji_v2_64.png",
+			"128": "res://assets/puzzles/fuji/fuji_03_pop_fuji_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "sky",
+				"name_ko": "하늘",
+				"color": "#ffc58a"
+			},
+			{
+				"key": "sun",
+				"name_ko": "해",
+				"color": "#ff5a4a"
+			},
+			{
+				"key": "mountain",
+				"name_ko": "산",
+				"color": "#3d6fd1"
+			},
+			{
+				"key": "snow",
+				"name_ko": "눈·구름",
+				"color": "#ffffff"
+			},
+			{
+				"key": "lake",
+				"name_ko": "호수",
+				"color": "#22b5a8"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 5
+		},
+		"walls": [
+			[
+				1,
+				2
+			],
+			[
+				0,
+				2
+			],
+			[
+				7,
+				4
+			]
+		],
+		"blocks": [
+			{
+				"id": "sk0",
+				"color": "sky",
+				"shape": "I3h",
+				"pos": [
+					4,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "su1",
+				"color": "sun",
+				"shape": "Jr",
+				"pos": [
+					2,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "mo2",
+				"color": "mountain",
+				"shape": "O",
+				"pos": [
+					4,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sn3",
+				"color": "snow",
+				"shape": "Jr",
+				"pos": [
+					2,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "la4",
+				"color": "lake",
+				"shape": "T",
+				"pos": [
+					0,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sk5",
+				"color": "sky",
+				"shape": "Lr",
+				"pos": [
+					0,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "mo6",
+				"color": "mountain",
+				"shape": "O",
+				"pos": [
+					6,
+					2
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

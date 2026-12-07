@@ -1,0 +1,141 @@
+{
+	"pop_cheomseongdae_v2": {
+		"subject_ko": "첨성대",
+		"_layout": "pop_cheomseongdae (release layout) (Phase 2.4 pipeline, gyeongju_02__cheomseongdae_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/gyeongju/gyeongju_02_pop_cheomseongdae_v2_64.png",
+			"128": "res://assets/puzzles/gyeongju/gyeongju_02_pop_cheomseongdae_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "sky",
+				"name_ko": "하늘",
+				"color": "#7cc8ff"
+			},
+			{
+				"key": "stone",
+				"name_ko": "돌",
+				"color": "#e8b062"
+			},
+			{
+				"key": "dark",
+				"name_ko": "창·이음",
+				"color": "#5a3d46"
+			},
+			{
+				"key": "grass",
+				"name_ko": "잔디",
+				"color": "#7ccf5a"
+			},
+			{
+				"key": "blossom",
+				"name_ko": "벚꽃",
+				"color": "#ff9cc6"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 5
+		},
+		"walls": [
+			[
+				0,
+				3
+			],
+			[
+				1,
+				3
+			],
+			[
+				3,
+				4
+			]
+		],
+		"blocks": [
+			{
+				"id": "sk0",
+				"color": "sky",
+				"shape": "T",
+				"pos": [
+					1,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "st1",
+				"color": "stone",
+				"shape": "I3v",
+				"pos": [
+					5,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "da2",
+				"color": "dark",
+				"shape": "Lr",
+				"pos": [
+					6,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "gr3",
+				"color": "grass",
+				"shape": "Lr",
+				"pos": [
+					6,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "bl4",
+				"color": "blossom",
+				"shape": "O",
+				"pos": [
+					0,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sk5",
+				"color": "sky",
+				"shape": "O",
+				"pos": [
+					3,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "st6",
+				"color": "stone",
+				"shape": "I3h",
+				"pos": [
+					4,
+					4
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "bl7",
+				"color": "blossom",
+				"shape": "dot",
+				"pos": [
+					0,
+					4
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

@@ -1,0 +1,92 @@
+{
+ "stage": "gyeongju_02",
+ "subject": "cheomseongdae",
+ "subject_ko": "첨성대",
+ "palette": {
+  "sky": "#7cc8ff",
+  "stone": "#e8b062",
+  "dark": "#5a3d46",
+  "grass": "#7ccf5a",
+  "blossom": "#ff9cc6"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "stone": "돌",
+  "dark": "창·이음",
+  "grass": "잔디",
+  "blossom": "벚꽃"
+ },
+ "note": "아래로 부푼 병 모양 몸체, 가운데 창, 2단 기단, 정자석 2단 머리, 벚나무 액자",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 15,
+  "thin_share": 0.007,
+  "small_region_share": 0.0,
+  "min_delta_e": 54.3,
+  "min_pair": "dark/blossom",
+  "largest_color_share": 0.404,
+  "bottom_row_colors": [
+   "grass"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#7cc8ff",
+    "px64": 1655,
+    "grains128": 6620,
+    "share": 0.404,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 13,
+    "pale": false
+   },
+   "stone": {
+    "color": "#e8b062",
+    "px64": 788,
+    "grains128": 3152,
+    "share": 0.192,
+    "regions": 3,
+    "largest_region_share": 0.421,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "dark": {
+    "color": "#5a3d46",
+    "px64": 284,
+    "grains128": 1136,
+    "share": 0.069,
+    "regions": 7,
+    "largest_region_share": 0.183,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "grass": {
+    "color": "#7ccf5a",
+    "px64": 614,
+    "grains128": 2456,
+    "share": 0.15,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "blossom": {
+    "color": "#ff9cc6",
+    "px64": 755,
+    "grains128": 3020,
+    "share": 0.184,
+    "regions": 3,
+    "largest_region_share": 0.509,
+    "small_region_px": 0,
+    "thin_px": 10,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

@@ -1,0 +1,61 @@
+random plays ...
+sand mixing metrics ...
+{
+ "tag": "fuji_02__pagoda_v2",
+ "release": "fuji_02:pop_pagoda",
+ "layout_from": "pop_pagoda (release layout)",
+ "static_rule": "ok",
+ "validator_ok": true,
+ "new": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   17,
+   25,
+   32
+  ],
+  "seconds_med": 27.2333333333333,
+  "components_start": 27.0,
+  "speckle_30_50_80": [
+   0.273,
+   0.275,
+   0.193
+  ],
+  "small_share_30_50_80": [
+   0.148,
+   0.161,
+   0.13
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 52.5,
+  "capacity_equals_sand": true
+ },
+ "current": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   53,
+   61,
+   64
+  ],
+  "seconds_med": 29.1,
+  "components_start": 18.0,
+  "speckle_30_50_80": [
+   0.169,
+   0.246,
+   0.283
+  ],
+  "small_share_30_50_80": [
+   0.065,
+   0.103,
+   0.197
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 49.3,
+  "capacity_equals_sand": true
+ },
+ "layout_reusable": true,
+ "verdict": "release layout fits this art (still needs a person to play it)"
+}

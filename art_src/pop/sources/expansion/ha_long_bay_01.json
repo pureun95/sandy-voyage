@@ -1,0 +1,94 @@
+{
+ "stage": "ha_long_bay_01",
+ "destination": "ha_long_bay",
+ "subject": "junk_boat",
+ "subject_ko": "전통 돛단배",
+ "subject_en": "Junk Boat",
+ "palette": {
+  "sky": "#9fd3ff",
+  "sea": "#2f86c9",
+  "sail": "#e8643c",
+  "hull": "#7a4a30",
+  "karst": "#5f9f7a"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "sea": "바다",
+  "sail": "돛",
+  "hull": "선체·돛대",
+  "karst": "석회암 섬"
+ },
+ "note": "주황 대나무 돛 3장의 정크선, 뒤로 석회암 섬",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 24,
+  "thin_share": 0.051,
+  "small_region_share": 0.0,
+  "min_delta_e": 32.5,
+  "min_pair": "sky/sea",
+  "largest_color_share": 0.245,
+  "bottom_row_colors": [
+   "sea"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 991,
+    "grains128": 3964,
+    "share": 0.242,
+    "regions": 7,
+    "largest_region_share": 0.877,
+    "small_region_px": 0,
+    "thin_px": 121,
+    "pale": true
+   },
+   "sea": {
+    "color": "#2f86c9",
+    "px64": 791,
+    "grains128": 3164,
+    "share": 0.193,
+    "regions": 2,
+    "largest_region_share": 0.98,
+    "small_region_px": 0,
+    "thin_px": 39,
+    "pale": false
+   },
+   "sail": {
+    "color": "#e8643c",
+    "px64": 1004,
+    "grains128": 4016,
+    "share": 0.245,
+    "regions": 12,
+    "largest_region_share": 0.263,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "hull": {
+    "color": "#7a4a30",
+    "px64": 568,
+    "grains128": 2272,
+    "share": 0.139,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "karst": {
+    "color": "#5f9f7a",
+    "px64": 742,
+    "grains128": 2968,
+    "share": 0.181,
+    "regions": 2,
+    "largest_region_share": 0.515,
+    "small_region_px": 0,
+    "thin_px": 45,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

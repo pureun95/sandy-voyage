@@ -1,0 +1,97 @@
+{
+ "stage": "santorini_01",
+ "destination": "santorini",
+ "subject": "blue_dome",
+ "subject_ko": "파란 지붕 교회",
+ "subject_en": "Blue Dome Church",
+ "palette": {
+  "sky": "#ff9fb8",
+  "dome": "#2f5fd6",
+  "wall": "#ffffff",
+  "sea": "#2fb8c8",
+  "flower": "#d9467a"
+ },
+ "names_ko": {
+  "sky": "노을",
+  "dome": "파란 돔",
+  "wall": "흰 벽",
+  "sea": "에게해",
+  "flower": "부겐빌레아"
+ },
+ "note": "흰 벽과 파란 돔·문, 십자가, 분홍 꽃, 바다",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 12,
+  "thin_share": 0.003,
+  "small_region_share": 0.0,
+  "min_delta_e": 32.3,
+  "min_pair": "sky/flower",
+  "largest_color_share": 0.433,
+  "bottom_row_colors": [
+   "dome",
+   "flower",
+   "sea",
+   "wall"
+  ],
+  "bottom_row_runs": 6,
+  "per_color": {
+   "sky": {
+    "color": "#ff9fb8",
+    "px64": 1772,
+    "grains128": 7088,
+    "share": 0.433,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "dome": {
+    "color": "#2f5fd6",
+    "px64": 806,
+    "grains128": 3224,
+    "share": 0.197,
+    "regions": 4,
+    "largest_region_share": 0.543,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "wall": {
+    "color": "#ffffff",
+    "px64": 1015,
+    "grains128": 4060,
+    "share": 0.248,
+    "regions": 2,
+    "largest_region_share": 0.972,
+    "small_region_px": 0,
+    "thin_px": 10,
+    "pale": true
+   },
+   "sea": {
+    "color": "#2fb8c8",
+    "px64": 184,
+    "grains128": 736,
+    "share": 0.045,
+    "regions": 3,
+    "largest_region_share": 0.522,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "flower": {
+    "color": "#d9467a",
+    "px64": 319,
+    "grains128": 1276,
+    "share": 0.078,
+    "regions": 2,
+    "largest_region_share": 0.53,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

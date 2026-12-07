@@ -1,0 +1,6325 @@
+{
+	"_comment": "Phase 5 expansion stages: only stages that passed expansion_build.py verification. reward.album = final postcard (missing -> landscape.album placeholder, postcard_pending).",
+	"stages": [
+		{
+			"id": "beijing_01",
+			"destination": "beijing",
+			"name_ko": "베이징 1 · 만리장성",
+			"puzzle_subject_ko": "만리장성",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/beijing/beijing_01_64.png",
+					"128": "res://assets/expansion/puzzles/beijing/beijing_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#8fd0ff"
+					},
+					{
+						"key": "far",
+						"name_ko": "먼 산",
+						"color": "#a99ce0"
+					},
+					{
+						"key": "hill",
+						"name_ko": "언덕",
+						"color": "#5fbf6a"
+					},
+					{
+						"key": "wall",
+						"name_ko": "성벽",
+						"color": "#e2b57c"
+					},
+					{
+						"key": "dark",
+						"name_ko": "지붕·문",
+						"color": "#7a4a34"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/beijing_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "beijing_01",
+				"album": "beijing_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						3,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "fa1",
+					"color": "far",
+					"shape": "I3v",
+					"pos": [
+						5,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "hi2",
+					"color": "hill",
+					"shape": "I3h",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wa3",
+					"color": "wall",
+					"shape": "Jr",
+					"pos": [
+						3,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "da4",
+					"color": "dark",
+					"shape": "O",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "T",
+					"pos": [
+						1,
+						1
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "beijing_01_c07",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "beijing_02",
+			"destination": "beijing",
+			"name_ko": "베이징 2 · 판다",
+			"puzzle_subject_ko": "판다",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/beijing/beijing_02_64.png",
+					"128": "res://assets/expansion/puzzles/beijing/beijing_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "bg",
+						"name_ko": "배경",
+						"color": "#9fd8b0"
+					},
+					{
+						"key": "bamboo",
+						"name_ko": "대나무",
+						"color": "#3faa52"
+					},
+					{
+						"key": "white",
+						"name_ko": "흰 털",
+						"color": "#ffffff"
+					},
+					{
+						"key": "black",
+						"name_ko": "검은 털",
+						"color": "#2e2e40"
+					},
+					{
+						"key": "ground",
+						"name_ko": "땅",
+						"color": "#e2b87a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/beijing_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "beijing_02",
+				"album": "beijing_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					4,
+					2
+				]
+			],
+			"blocks": [
+				{
+					"id": "bg0",
+					"color": "bg",
+					"shape": "T",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ba1",
+					"color": "bamboo",
+					"shape": "I2h",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wh2",
+					"color": "white",
+					"shape": "O",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bl3",
+					"color": "black",
+					"shape": "T",
+					"pos": [
+						4,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr4",
+					"color": "ground",
+					"shape": "I2h",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bg5",
+					"color": "bg",
+					"shape": "O",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wh6",
+					"color": "white",
+					"shape": "I2h",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "beijing_02_c03",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "beijing_03",
+			"destination": "beijing",
+			"name_ko": "베이징 3 · 천단",
+			"puzzle_subject_ko": "천단",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/beijing/beijing_03_64.png",
+					"128": "res://assets/expansion/puzzles/beijing/beijing_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "roof",
+						"name_ko": "청기와",
+						"color": "#2f5fb3"
+					},
+					{
+						"key": "red",
+						"name_ko": "기둥",
+						"color": "#d9453d"
+					},
+					{
+						"key": "gold",
+						"name_ko": "금장식",
+						"color": "#ffc93c"
+					},
+					{
+						"key": "marble",
+						"name_ko": "대리석 기단",
+						"color": "#f3eee4"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/beijing_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "beijing_03",
+				"album": "beijing_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					4,
+					2
+				],
+				[
+					5,
+					2
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						7,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro1",
+					"color": "roof",
+					"shape": "O",
+					"pos": [
+						3,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "re2",
+					"color": "red",
+					"shape": "dot",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "go3",
+					"color": "gold",
+					"shape": "Jr",
+					"pos": [
+						1,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ma4",
+					"color": "marble",
+					"shape": "Lr",
+					"pos": [
+						5,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "dot",
+					"pos": [
+						2,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ma6",
+					"color": "marble",
+					"shape": "I2h",
+					"pos": [
+						2,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro7",
+					"color": "roof",
+					"shape": "dot",
+					"pos": [
+						1,
+						4
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "beijing_03_c07",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "bangkok_01",
+			"destination": "bangkok",
+			"name_ko": "방콕 1 · 툭툭",
+			"puzzle_subject_ko": "툭툭",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/bangkok/bangkok_01_64.png",
+					"128": "res://assets/expansion/puzzles/bangkok/bangkok_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#8fd6ff"
+					},
+					{
+						"key": "body",
+						"name_ko": "차체",
+						"color": "#ffc93c"
+					},
+					{
+						"key": "roof",
+						"name_ko": "지붕·줄무늬",
+						"color": "#e8453c"
+					},
+					{
+						"key": "dark",
+						"name_ko": "바퀴",
+						"color": "#2b2b3a"
+					},
+					{
+						"key": "road",
+						"name_ko": "도로",
+						"color": "#7a7f99"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/bangkok_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "bangkok_01",
+				"album": "bangkok_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I2h",
+					"pos": [
+						3,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bo1",
+					"color": "body",
+					"shape": "Lr",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro2",
+					"color": "roof",
+					"shape": "Lr",
+					"pos": [
+						4,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "da3",
+					"color": "dark",
+					"shape": "dot",
+					"pos": [
+						5,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro4",
+					"color": "road",
+					"shape": "I3h",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						6,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "bangkok_01_c00",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "bangkok_02",
+			"destination": "bangkok",
+			"name_ko": "방콕 2 · 코끼리",
+			"puzzle_subject_ko": "코끼리",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/bangkok/bangkok_02_64.png",
+					"128": "res://assets/expansion/puzzles/bangkok/bangkok_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "bg",
+						"name_ko": "노을",
+						"color": "#ffc28a"
+					},
+					{
+						"key": "gray",
+						"name_ko": "코끼리",
+						"color": "#8d93b0"
+					},
+					{
+						"key": "red",
+						"name_ko": "장식 천",
+						"color": "#e04a5f"
+					},
+					{
+						"key": "gold",
+						"name_ko": "금장식·해",
+						"color": "#ffe85a"
+					},
+					{
+						"key": "grass",
+						"name_ko": "풀",
+						"color": "#6cbf5a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/bangkok_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "bangkok_02",
+				"album": "bangkok_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					6,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "bg0",
+					"color": "bg",
+					"shape": "T",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr1",
+					"color": "gray",
+					"shape": "I3h",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "re2",
+					"color": "red",
+					"shape": "dot",
+					"pos": [
+						1,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "go3",
+					"color": "gold",
+					"shape": "I3h",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr4",
+					"color": "grass",
+					"shape": "Lr",
+					"pos": [
+						5,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bg5",
+					"color": "bg",
+					"shape": "I2h",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr6",
+					"color": "gray",
+					"shape": "T",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "bangkok_02_c08",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "bangkok_03",
+			"destination": "bangkok",
+			"name_ko": "방콕 3 · 황금 사원",
+			"puzzle_subject_ko": "황금 사원",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/bangkok/bangkok_03_64.png",
+					"128": "res://assets/expansion/puzzles/bangkok/bangkok_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "gold",
+						"name_ko": "금빛",
+						"color": "#ffc93c"
+					},
+					{
+						"key": "white",
+						"name_ko": "흰 벽",
+						"color": "#f6f0e6"
+					},
+					{
+						"key": "tile",
+						"name_ko": "주황 기와",
+						"color": "#e8643c"
+					},
+					{
+						"key": "tree",
+						"name_ko": "나무",
+						"color": "#3faa52"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/bangkok_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "bangkok_03",
+				"album": "bangkok_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					3,
+					3
+				],
+				[
+					6,
+					2
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "T",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "go1",
+					"color": "gold",
+					"shape": "Lr",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wh2",
+					"color": "white",
+					"shape": "I2v",
+					"pos": [
+						7,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ti3",
+					"color": "tile",
+					"shape": "I2v",
+					"pos": [
+						5,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "tr4",
+					"color": "tree",
+					"shape": "I2v",
+					"pos": [
+						6,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "T",
+					"pos": [
+						3,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "tr6",
+					"color": "tree",
+					"shape": "I3h",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wh7",
+					"color": "white",
+					"shape": "I3h",
+					"pos": [
+						1,
+						4
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "bangkok_03_c03",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "agra_01",
+			"destination": "agra",
+			"name_ko": "아그라 1 · 타지마할",
+			"puzzle_subject_ko": "타지마할",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/agra/agra_01_64.png",
+					"128": "res://assets/expansion/puzzles/agra/agra_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "노을",
+						"color": "#ffb38a"
+					},
+					{
+						"key": "marble",
+						"name_ko": "대리석",
+						"color": "#f7f4ff"
+					},
+					{
+						"key": "shade",
+						"name_ko": "아치 그늘",
+						"color": "#7a5fb8"
+					},
+					{
+						"key": "garden",
+						"name_ko": "정원",
+						"color": "#4caf6a"
+					},
+					{
+						"key": "pool",
+						"name_ko": "수로",
+						"color": "#2fb8d8"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/agra_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "agra_01",
+				"album": "agra_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "O",
+					"pos": [
+						4,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ma1",
+					"color": "marble",
+					"shape": "T",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sh2",
+					"color": "shade",
+					"shape": "T",
+					"pos": [
+						1,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ga3",
+					"color": "garden",
+					"shape": "Jr",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "po4",
+					"color": "pool",
+					"shape": "dot",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						7,
+						1
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "agra_01_c07",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "agra_02",
+			"destination": "agra",
+			"name_ko": "아그라 2 · 공작새",
+			"puzzle_subject_ko": "공작새",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/agra/agra_02_64.png",
+					"128": "res://assets/expansion/puzzles/agra/agra_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "bg",
+						"name_ko": "배경",
+						"color": "#f6e3b0"
+					},
+					{
+						"key": "tail",
+						"name_ko": "꽁지깃",
+						"color": "#2fae7a"
+					},
+					{
+						"key": "body",
+						"name_ko": "몸",
+						"color": "#2f6fd6"
+					},
+					{
+						"key": "eye",
+						"name_ko": "눈 무늬",
+						"color": "#ffc93c"
+					},
+					{
+						"key": "dark",
+						"name_ko": "깃 중심·다리",
+						"color": "#2b2f5a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/agra_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "agra_02",
+				"album": "agra_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					6,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "bg0",
+					"color": "bg",
+					"shape": "Lr",
+					"pos": [
+						4,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ta1",
+					"color": "tail",
+					"shape": "I2h",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bo2",
+					"color": "body",
+					"shape": "Jr",
+					"pos": [
+						5,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ey3",
+					"color": "eye",
+					"shape": "I3h",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "da4",
+					"color": "dark",
+					"shape": "Lr",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ta5",
+					"color": "tail",
+					"shape": "I2h",
+					"pos": [
+						1,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bg6",
+					"color": "bg",
+					"shape": "T",
+					"pos": [
+						1,
+						1
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "agra_02_c04",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "agra_03",
+			"destination": "agra",
+			"name_ko": "아그라 3 · 연꽃",
+			"puzzle_subject_ko": "연꽃",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/agra/agra_03_64.png",
+					"128": "res://assets/expansion/puzzles/agra/agra_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "water",
+						"name_ko": "물",
+						"color": "#3fb8b0"
+					},
+					{
+						"key": "pad",
+						"name_ko": "연잎",
+						"color": "#3f9f4a"
+					},
+					{
+						"key": "petal",
+						"name_ko": "꽃잎",
+						"color": "#ff8fb8"
+					},
+					{
+						"key": "deep",
+						"name_ko": "안쪽 꽃잎",
+						"color": "#b8306a"
+					},
+					{
+						"key": "center",
+						"name_ko": "꽃술",
+						"color": "#ffd24a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/agra_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "agra_03",
+				"album": "agra_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					2,
+					3
+				],
+				[
+					4,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "wa0",
+					"color": "water",
+					"shape": "T",
+					"pos": [
+						0,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pa1",
+					"color": "pad",
+					"shape": "I2h",
+					"pos": [
+						6,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pe2",
+					"color": "petal",
+					"shape": "dot",
+					"pos": [
+						6,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "de3",
+					"color": "deep",
+					"shape": "T",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ce4",
+					"color": "center",
+					"shape": "I3v",
+					"pos": [
+						7,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pa5",
+					"color": "pad",
+					"shape": "Jr",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wa6",
+					"color": "water",
+					"shape": "dot",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pe7",
+					"color": "petal",
+					"shape": "O",
+					"pos": [
+						4,
+						1
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "agra_03_c01",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "ha_long_bay_01",
+			"destination": "ha_long_bay",
+			"name_ko": "하롱베이 1 · 전통 돛단배",
+			"puzzle_subject_ko": "전통 돛단배",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/ha_long_bay/ha_long_bay_01_64.png",
+					"128": "res://assets/expansion/puzzles/ha_long_bay/ha_long_bay_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "sea",
+						"name_ko": "바다",
+						"color": "#2f86c9"
+					},
+					{
+						"key": "sail",
+						"name_ko": "돛",
+						"color": "#e8643c"
+					},
+					{
+						"key": "hull",
+						"name_ko": "선체·돛대",
+						"color": "#7a4a30"
+					},
+					{
+						"key": "karst",
+						"name_ko": "석회암 섬",
+						"color": "#5f9f7a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/ha_long_bay_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "ha_long_bay_01",
+				"album": "ha_long_bay_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I3v",
+					"pos": [
+						3,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "se1",
+					"color": "sea",
+					"shape": "I2v",
+					"pos": [
+						1,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sa2",
+					"color": "sail",
+					"shape": "Jr",
+					"pos": [
+						5,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "hu3",
+					"color": "hull",
+					"shape": "I3h",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ka4",
+					"color": "karst",
+					"shape": "I3v",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sa5",
+					"color": "sail",
+					"shape": "I3h",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "ha_long_bay_01_c08",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "ha_long_bay_02",
+			"destination": "ha_long_bay",
+			"name_ko": "하롱베이 2 · 석회암 섬",
+			"puzzle_subject_ko": "석회암 섬",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/ha_long_bay/ha_long_bay_02_64.png",
+					"128": "res://assets/expansion/puzzles/ha_long_bay/ha_long_bay_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "노을",
+						"color": "#ffc09a"
+					},
+					{
+						"key": "sun",
+						"name_ko": "해",
+						"color": "#ffe26a"
+					},
+					{
+						"key": "rock",
+						"name_ko": "바위",
+						"color": "#9a8fc8"
+					},
+					{
+						"key": "green",
+						"name_ko": "숲",
+						"color": "#2f7d5a"
+					},
+					{
+						"key": "sea",
+						"name_ko": "바다",
+						"color": "#3fb8d8"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/ha_long_bay_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "ha_long_bay_02",
+				"album": "ha_long_bay_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					6,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "su1",
+					"color": "sun",
+					"shape": "I3v",
+					"pos": [
+						7,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro2",
+					"color": "rock",
+					"shape": "I2v",
+					"pos": [
+						1,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr3",
+					"color": "green",
+					"shape": "T",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "se4",
+					"color": "sea",
+					"shape": "I3v",
+					"pos": [
+						5,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "se5",
+					"color": "sea",
+					"shape": "Jr",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr6",
+					"color": "green",
+					"shape": "I3v",
+					"pos": [
+						6,
+						0
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "ha_long_bay_02_c04",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "ha_long_bay_03",
+			"destination": "ha_long_bay",
+			"name_ko": "하롱베이 3 · 논라",
+			"puzzle_subject_ko": "논라",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/ha_long_bay/ha_long_bay_03_64.png",
+					"128": "res://assets/expansion/puzzles/ha_long_bay/ha_long_bay_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "paddy",
+						"name_ko": "논",
+						"color": "#7ccf5a"
+					},
+					{
+						"key": "hat",
+						"name_ko": "논라",
+						"color": "#f2cf74"
+					},
+					{
+						"key": "rim",
+						"name_ko": "엮은 테",
+						"color": "#a8783a"
+					},
+					{
+						"key": "ribbon",
+						"name_ko": "끈",
+						"color": "#e04a5f"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/ha_long_bay_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "ha_long_bay_03",
+				"album": "ha_long_bay_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					2,
+					4
+				],
+				[
+					4,
+					4
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "T",
+					"pos": [
+						2,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pa1",
+					"color": "paddy",
+					"shape": "T",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ha2",
+					"color": "hat",
+					"shape": "T",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ri3",
+					"color": "rim",
+					"shape": "I3h",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ri4",
+					"color": "ribbon",
+					"shape": "I3v",
+					"pos": [
+						7,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						5,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ri6",
+					"color": "rim",
+					"shape": "I3v",
+					"pos": [
+						6,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pa7",
+					"color": "paddy",
+					"shape": "Jr",
+					"pos": [
+						6,
+						0
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "ha_long_bay_03_c04",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "paris_01",
+			"destination": "paris",
+			"name_ko": "파리 1 · 에펠탑",
+			"puzzle_subject_ko": "에펠탑",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/paris/paris_01_64.png",
+					"128": "res://assets/expansion/puzzles/paris/paris_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "tower",
+						"name_ko": "탑",
+						"color": "#8a5a3c"
+					},
+					{
+						"key": "gold",
+						"name_ko": "전망대",
+						"color": "#e8b04a"
+					},
+					{
+						"key": "grass",
+						"name_ko": "샹드마르스",
+						"color": "#6cbf5a"
+					},
+					{
+						"key": "cloud",
+						"name_ko": "구름",
+						"color": "#ffffff"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/paris_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "paris_01",
+				"album": "paris_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "O",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "to1",
+					"color": "tower",
+					"shape": "T",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "go2",
+					"color": "gold",
+					"shape": "Lr",
+					"pos": [
+						4,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr3",
+					"color": "grass",
+					"shape": "I3v",
+					"pos": [
+						0,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "cl4",
+					"color": "cloud",
+					"shape": "dot",
+					"pos": [
+						1,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						7,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "paris_01_c00",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "paris_02",
+			"destination": "paris",
+			"name_ko": "파리 2 · 크루아상",
+			"puzzle_subject_ko": "크루아상",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/paris/paris_02_64.png",
+					"128": "res://assets/expansion/puzzles/paris/paris_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "bg",
+						"name_ko": "배경",
+						"color": "#ff9fb8"
+					},
+					{
+						"key": "dough",
+						"name_ko": "크루아상",
+						"color": "#eaa64a"
+					},
+					{
+						"key": "crust",
+						"name_ko": "결",
+						"color": "#8a4a1a"
+					},
+					{
+						"key": "plate",
+						"name_ko": "접시",
+						"color": "#f8f5ff"
+					},
+					{
+						"key": "table",
+						"name_ko": "식탁",
+						"color": "#5f8fe0"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/paris_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "paris_02",
+				"album": "paris_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					5,
+					4
+				]
+			],
+			"blocks": [
+				{
+					"id": "bg0",
+					"color": "bg",
+					"shape": "I2h",
+					"pos": [
+						1,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "do1",
+					"color": "dough",
+					"shape": "Jr",
+					"pos": [
+						1,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "cr2",
+					"color": "crust",
+					"shape": "Jr",
+					"pos": [
+						4,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pl3",
+					"color": "plate",
+					"shape": "I2v",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ta4",
+					"color": "table",
+					"shape": "I3v",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bg5",
+					"color": "bg",
+					"shape": "T",
+					"pos": [
+						3,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "do6",
+					"color": "dough",
+					"shape": "I2h",
+					"pos": [
+						3,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "paris_02_c05",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "paris_03",
+			"destination": "paris",
+			"name_ko": "파리 3 · 개선문",
+			"puzzle_subject_ko": "개선문",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/paris/paris_03_64.png",
+					"128": "res://assets/expansion/puzzles/paris/paris_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "노을",
+						"color": "#ff9a6a"
+					},
+					{
+						"key": "stone",
+						"name_ko": "석조",
+						"color": "#f2e2c0"
+					},
+					{
+						"key": "shade",
+						"name_ko": "아치 그늘",
+						"color": "#4a3a6a"
+					},
+					{
+						"key": "road",
+						"name_ko": "광장",
+						"color": "#8d93b0"
+					},
+					{
+						"key": "tree",
+						"name_ko": "가로수",
+						"color": "#5fbf6a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/paris_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "paris_03",
+				"album": "paris_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					1,
+					3
+				],
+				[
+					2,
+					4
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						1,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st1",
+					"color": "stone",
+					"shape": "T",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sh2",
+					"color": "shade",
+					"shape": "I2h",
+					"pos": [
+						3,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro3",
+					"color": "road",
+					"shape": "I3v",
+					"pos": [
+						7,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "tr4",
+					"color": "tree",
+					"shape": "T",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I3h",
+					"pos": [
+						5,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st6",
+					"color": "stone",
+					"shape": "Lr",
+					"pos": [
+						2,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro7",
+					"color": "road",
+					"shape": "dot",
+					"pos": [
+						5,
+						0
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "paris_03_c09",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "rome_01",
+			"destination": "rome",
+			"name_ko": "로마 1 · 콜로세움",
+			"puzzle_subject_ko": "콜로세움",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/rome/rome_01_64.png",
+					"128": "res://assets/expansion/puzzles/rome/rome_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "stone",
+						"name_ko": "석회암",
+						"color": "#e0a868"
+					},
+					{
+						"key": "arch",
+						"name_ko": "아치",
+						"color": "#8a5a3c"
+					},
+					{
+						"key": "grass",
+						"name_ko": "잔디",
+						"color": "#6cbf5a"
+					},
+					{
+						"key": "light",
+						"name_ko": "층 띠",
+						"color": "#fff8e0"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/rome_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "rome_01",
+				"album": "rome_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st1",
+					"color": "stone",
+					"shape": "I3v",
+					"pos": [
+						3,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ar2",
+					"color": "arch",
+					"shape": "Lr",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr3",
+					"color": "grass",
+					"shape": "T",
+					"pos": [
+						4,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "li4",
+					"color": "light",
+					"shape": "O",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I3h",
+					"pos": [
+						1,
+						3
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "rome_01_c01",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "rome_02",
+			"destination": "rome",
+			"name_ko": "로마 2 · 젤라토",
+			"puzzle_subject_ko": "젤라토",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/rome/rome_02_64.png",
+					"128": "res://assets/expansion/puzzles/rome/rome_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "bg",
+						"name_ko": "배경",
+						"color": "#8fd8c0"
+					},
+					{
+						"key": "cone",
+						"name_ko": "콘",
+						"color": "#e8a54a"
+					},
+					{
+						"key": "pink",
+						"name_ko": "딸기",
+						"color": "#ff8fb8"
+					},
+					{
+						"key": "cream",
+						"name_ko": "바닐라",
+						"color": "#fff1c2"
+					},
+					{
+						"key": "choc",
+						"name_ko": "초콜릿",
+						"color": "#8a5a3c"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/rome_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "rome_02",
+				"album": "rome_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					3,
+					4
+				]
+			],
+			"blocks": [
+				{
+					"id": "bg0",
+					"color": "bg",
+					"shape": "I2h",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "co1",
+					"color": "cone",
+					"shape": "Lr",
+					"pos": [
+						6,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pi2",
+					"color": "pink",
+					"shape": "I3v",
+					"pos": [
+						7,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "cr3",
+					"color": "cream",
+					"shape": "T",
+					"pos": [
+						2,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ch4",
+					"color": "choc",
+					"shape": "I3v",
+					"pos": [
+						1,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bg5",
+					"color": "bg",
+					"shape": "O",
+					"pos": [
+						4,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pi6",
+					"color": "pink",
+					"shape": "dot",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "rome_02_c00",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "rome_03",
+			"destination": "rome",
+			"name_ko": "로마 3 · 스쿠터",
+			"puzzle_subject_ko": "스쿠터",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/rome/rome_03_64.png",
+					"128": "res://assets/expansion/puzzles/rome/rome_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "배경",
+						"color": "#ffd98a"
+					},
+					{
+						"key": "body",
+						"name_ko": "스쿠터",
+						"color": "#4fc6b0"
+					},
+					{
+						"key": "dark",
+						"name_ko": "바퀴·핸들",
+						"color": "#2b2b3a"
+					},
+					{
+						"key": "seat",
+						"name_ko": "안장",
+						"color": "#8a5a3c"
+					},
+					{
+						"key": "road",
+						"name_ko": "도로",
+						"color": "#8d93b0"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/rome_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "rome_03",
+				"album": "rome_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					1,
+					3
+				],
+				[
+					6,
+					2
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "T",
+					"pos": [
+						0,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bo1",
+					"color": "body",
+					"shape": "Lr",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "da2",
+					"color": "dark",
+					"shape": "O",
+					"pos": [
+						3,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "se3",
+					"color": "seat",
+					"shape": "Jr",
+					"pos": [
+						5,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro4",
+					"color": "road",
+					"shape": "dot",
+					"pos": [
+						5,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I3h",
+					"pos": [
+						5,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bo6",
+					"color": "body",
+					"shape": "I2v",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro7",
+					"color": "road",
+					"shape": "Lr",
+					"pos": [
+						2,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "rome_03_c03",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "santorini_01",
+			"destination": "santorini",
+			"name_ko": "산토리니 1 · 파란 지붕 교회",
+			"puzzle_subject_ko": "파란 지붕 교회",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/santorini/santorini_01_64.png",
+					"128": "res://assets/expansion/puzzles/santorini/santorini_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "노을",
+						"color": "#ff9fb8"
+					},
+					{
+						"key": "dome",
+						"name_ko": "파란 돔",
+						"color": "#2f5fd6"
+					},
+					{
+						"key": "wall",
+						"name_ko": "흰 벽",
+						"color": "#ffffff"
+					},
+					{
+						"key": "sea",
+						"name_ko": "에게해",
+						"color": "#2fb8c8"
+					},
+					{
+						"key": "flower",
+						"name_ko": "부겐빌레아",
+						"color": "#d9467a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/santorini_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "santorini_01",
+				"album": "santorini_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I2h",
+					"pos": [
+						2,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "do1",
+					"color": "dome",
+					"shape": "I3h",
+					"pos": [
+						5,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wa2",
+					"color": "wall",
+					"shape": "I3v",
+					"pos": [
+						1,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "se3",
+					"color": "sea",
+					"shape": "dot",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "fl4",
+					"color": "flower",
+					"shape": "O",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "T",
+					"pos": [
+						3,
+						0
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "santorini_01_c03",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "santorini_02",
+			"destination": "santorini",
+			"name_ko": "산토리니 2 · 풍차",
+			"puzzle_subject_ko": "풍차",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/santorini/santorini_02_64.png",
+					"128": "res://assets/expansion/puzzles/santorini/santorini_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#7cc0f0"
+					},
+					{
+						"key": "white",
+						"name_ko": "흰 탑",
+						"color": "#f8f5ff"
+					},
+					{
+						"key": "thatch",
+						"name_ko": "지붕·문",
+						"color": "#8a4a2a"
+					},
+					{
+						"key": "sail",
+						"name_ko": "돛천",
+						"color": "#e8c27a"
+					},
+					{
+						"key": "cliff",
+						"name_ko": "절벽",
+						"color": "#e8885a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/santorini_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "santorini_02",
+				"album": "santorini_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					5,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						3,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wh1",
+					"color": "white",
+					"shape": "I3h",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "th2",
+					"color": "thatch",
+					"shape": "Lr",
+					"pos": [
+						6,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sa3",
+					"color": "sail",
+					"shape": "O",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "cl4",
+					"color": "cliff",
+					"shape": "I2h",
+					"pos": [
+						5,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I3v",
+					"pos": [
+						2,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wh6",
+					"color": "white",
+					"shape": "O",
+					"pos": [
+						4,
+						1
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "santorini_02_c04",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "santorini_03",
+			"destination": "santorini",
+			"name_ko": "산토리니 3 · 올리브",
+			"puzzle_subject_ko": "올리브",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/santorini/santorini_03_64.png",
+					"128": "res://assets/expansion/puzzles/santorini/santorini_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "bg",
+						"name_ko": "배경",
+						"color": "#fff1c2"
+					},
+					{
+						"key": "leaf",
+						"name_ko": "올리브 잎",
+						"color": "#7f9f4a"
+					},
+					{
+						"key": "olive",
+						"name_ko": "올리브",
+						"color": "#5a3d6a"
+					},
+					{
+						"key": "pot",
+						"name_ko": "토기",
+						"color": "#d9744a"
+					},
+					{
+						"key": "table",
+						"name_ko": "식탁",
+						"color": "#5f8fe0"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/santorini_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "santorini_03",
+				"album": "santorini_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					2,
+					3
+				],
+				[
+					6,
+					4
+				]
+			],
+			"blocks": [
+				{
+					"id": "bg0",
+					"color": "bg",
+					"shape": "I2h",
+					"pos": [
+						1,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "le1",
+					"color": "leaf",
+					"shape": "I3v",
+					"pos": [
+						3,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ol2",
+					"color": "olive",
+					"shape": "I3v",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "po3",
+					"color": "pot",
+					"shape": "I3h",
+					"pos": [
+						0,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ta4",
+					"color": "table",
+					"shape": "dot",
+					"pos": [
+						7,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bg5",
+					"color": "bg",
+					"shape": "Lr",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "po6",
+					"color": "pot",
+					"shape": "I3v",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ta7",
+					"color": "table",
+					"shape": "I3v",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "santorini_03_c03",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "amsterdam_01",
+			"destination": "amsterdam",
+			"name_ko": "암스테르담 1 · 풍차",
+			"puzzle_subject_ko": "풍차",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/amsterdam/amsterdam_01_64.png",
+					"128": "res://assets/expansion/puzzles/amsterdam/amsterdam_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "mill",
+						"name_ko": "풍차",
+						"color": "#6a4a3a"
+					},
+					{
+						"key": "sail",
+						"name_ko": "날개",
+						"color": "#f6e2b0"
+					},
+					{
+						"key": "tulip",
+						"name_ko": "튤립",
+						"color": "#e8453c"
+					},
+					{
+						"key": "grass",
+						"name_ko": "들판",
+						"color": "#5faf4a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/amsterdam_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "amsterdam_01",
+				"album": "amsterdam_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "Jr",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "mi1",
+					"color": "mill",
+					"shape": "I2v",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sa2",
+					"color": "sail",
+					"shape": "I2v",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "tu3",
+					"color": "tulip",
+					"shape": "I2h",
+					"pos": [
+						4,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr4",
+					"color": "grass",
+					"shape": "dot",
+					"pos": [
+						7,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						2,
+						1
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "amsterdam_01_c05",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "amsterdam_02",
+			"destination": "amsterdam",
+			"name_ko": "암스테르담 2 · 튤립",
+			"puzzle_subject_ko": "튤립",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/amsterdam/amsterdam_02_64.png",
+					"128": "res://assets/expansion/puzzles/amsterdam/amsterdam_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "red",
+						"name_ko": "빨간 튤립",
+						"color": "#e8453c"
+					},
+					{
+						"key": "yellow",
+						"name_ko": "노란 튤립",
+						"color": "#ffc93c"
+					},
+					{
+						"key": "stem",
+						"name_ko": "줄기·잎",
+						"color": "#3f9f4a"
+					},
+					{
+						"key": "soil",
+						"name_ko": "흙",
+						"color": "#9a6a4a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/amsterdam_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "amsterdam_02",
+				"album": "amsterdam_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					2,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I3v",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "re1",
+					"color": "red",
+					"shape": "I3v",
+					"pos": [
+						1,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ye2",
+					"color": "yellow",
+					"shape": "I3h",
+					"pos": [
+						4,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st3",
+					"color": "stem",
+					"shape": "Jr",
+					"pos": [
+						3,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "so4",
+					"color": "soil",
+					"shape": "I3v",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I2h",
+					"pos": [
+						4,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st6",
+					"color": "stem",
+					"shape": "I3h",
+					"pos": [
+						4,
+						4
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "amsterdam_02_c00",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "amsterdam_03",
+			"destination": "amsterdam",
+			"name_ko": "암스테르담 3 · 운하 주택",
+			"puzzle_subject_ko": "운하 주택",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/amsterdam/amsterdam_03_64.png",
+					"128": "res://assets/expansion/puzzles/amsterdam/amsterdam_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "brick",
+						"name_ko": "벽돌집",
+						"color": "#c85a3c"
+					},
+					{
+						"key": "teal",
+						"name_ko": "청록 집",
+						"color": "#3faab0"
+					},
+					{
+						"key": "cream",
+						"name_ko": "크림 집·창",
+						"color": "#f6e2b0"
+					},
+					{
+						"key": "water",
+						"name_ko": "운하",
+						"color": "#3f6fd0"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/amsterdam_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "amsterdam_03",
+				"album": "amsterdam_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					4,
+					4
+				],
+				[
+					5,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "O",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "br1",
+					"color": "brick",
+					"shape": "Jr",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "te2",
+					"color": "teal",
+					"shape": "I2v",
+					"pos": [
+						3,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "cr3",
+					"color": "cream",
+					"shape": "Jr",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wa4",
+					"color": "water",
+					"shape": "I3v",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "br5",
+					"color": "brick",
+					"shape": "I3v",
+					"pos": [
+						5,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wa6",
+					"color": "water",
+					"shape": "O",
+					"pos": [
+						6,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk7",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "amsterdam_03_c00",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "zermatt_01",
+			"destination": "zermatt",
+			"name_ko": "체르마트 1 · 마터호른",
+			"puzzle_subject_ko": "마터호른",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/zermatt/zermatt_01_64.png",
+					"128": "res://assets/expansion/puzzles/zermatt/zermatt_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#7cc0f0"
+					},
+					{
+						"key": "rock",
+						"name_ko": "바위",
+						"color": "#6f78b8"
+					},
+					{
+						"key": "snow",
+						"name_ko": "눈",
+						"color": "#ffffff"
+					},
+					{
+						"key": "meadow",
+						"name_ko": "초원",
+						"color": "#6cbf5a"
+					},
+					{
+						"key": "pine",
+						"name_ko": "전나무",
+						"color": "#2f7d5a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/zermatt_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "zermatt_01",
+				"album": "zermatt_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "T",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro1",
+					"color": "rock",
+					"shape": "I2h",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sn2",
+					"color": "snow",
+					"shape": "I3h",
+					"pos": [
+						4,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "me3",
+					"color": "meadow",
+					"shape": "I2v",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pi4",
+					"color": "pine",
+					"shape": "T",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "O",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "zermatt_01_c08",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "zermatt_02",
+			"destination": "zermatt",
+			"name_ko": "체르마트 2 · 산악열차",
+			"puzzle_subject_ko": "산악열차",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/zermatt/zermatt_02_64.png",
+					"128": "res://assets/expansion/puzzles/zermatt/zermatt_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "red",
+						"name_ko": "열차",
+						"color": "#e04a3c"
+					},
+					{
+						"key": "window",
+						"name_ko": "창·설산",
+						"color": "#fff1c2"
+					},
+					{
+						"key": "dark",
+						"name_ko": "선로·바퀴",
+						"color": "#3a3a5a"
+					},
+					{
+						"key": "meadow",
+						"name_ko": "초원",
+						"color": "#6cbf5a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/zermatt_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "zermatt_02",
+				"album": "zermatt_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					5,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						1,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "re1",
+					"color": "red",
+					"shape": "I3h",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wi2",
+					"color": "window",
+					"shape": "Jr",
+					"pos": [
+						1,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "da3",
+					"color": "dark",
+					"shape": "Jr",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "me4",
+					"color": "meadow",
+					"shape": "Jr",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I2h",
+					"pos": [
+						5,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "me6",
+					"color": "meadow",
+					"shape": "Lr",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "zermatt_02_c00",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "zermatt_03",
+			"destination": "zermatt",
+			"name_ko": "체르마트 3 · 샬레",
+			"puzzle_subject_ko": "샬레",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/zermatt/zermatt_03_64.png",
+					"128": "res://assets/expansion/puzzles/zermatt/zermatt_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "roof",
+						"name_ko": "지붕·창",
+						"color": "#6a4a3a"
+					},
+					{
+						"key": "wood",
+						"name_ko": "나무 벽",
+						"color": "#d98a4a"
+					},
+					{
+						"key": "flower",
+						"name_ko": "꽃",
+						"color": "#e8453c"
+					},
+					{
+						"key": "grass",
+						"name_ko": "잔디",
+						"color": "#6cbf5a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/zermatt_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "zermatt_03",
+				"album": "zermatt_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					0,
+					2
+				],
+				[
+					6,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "T",
+					"pos": [
+						2,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro1",
+					"color": "roof",
+					"shape": "Jr",
+					"pos": [
+						3,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wo2",
+					"color": "wood",
+					"shape": "I2v",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "fl3",
+					"color": "flower",
+					"shape": "I2h",
+					"pos": [
+						6,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr4",
+					"color": "grass",
+					"shape": "O",
+					"pos": [
+						1,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I2h",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro6",
+					"color": "roof",
+					"shape": "I2v",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr7",
+					"color": "grass",
+					"shape": "dot",
+					"pos": [
+						1,
+						1
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "zermatt_03_c05",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "new_york_01",
+			"destination": "new_york",
+			"name_ko": "뉴욕 1 · 자유의 여신상",
+			"puzzle_subject_ko": "자유의 여신상",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/new_york/new_york_01_64.png",
+					"128": "res://assets/expansion/puzzles/new_york/new_york_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "노을",
+						"color": "#ffc09a"
+					},
+					{
+						"key": "statue",
+						"name_ko": "여신상",
+						"color": "#6fc2a8"
+					},
+					{
+						"key": "flame",
+						"name_ko": "횃불·서판",
+						"color": "#ffc93c"
+					},
+					{
+						"key": "stone",
+						"name_ko": "받침대",
+						"color": "#8a5a3a"
+					},
+					{
+						"key": "water",
+						"name_ko": "바다",
+						"color": "#3f6fd0"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/new_york_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "new_york_01",
+				"album": "new_york_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I3v",
+					"pos": [
+						0,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st1",
+					"color": "statue",
+					"shape": "T",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "fl2",
+					"color": "flame",
+					"shape": "O",
+					"pos": [
+						6,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st3",
+					"color": "stone",
+					"shape": "Jr",
+					"pos": [
+						3,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wa4",
+					"color": "water",
+					"shape": "I3h",
+					"pos": [
+						1,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "dot",
+					"pos": [
+						1,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "new_york_01_c01",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "new_york_02",
+			"destination": "new_york",
+			"name_ko": "뉴욕 2 · 노란 택시",
+			"puzzle_subject_ko": "노란 택시",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/new_york/new_york_02_64.png",
+					"128": "res://assets/expansion/puzzles/new_york/new_york_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "bg",
+						"name_ko": "하늘",
+						"color": "#e0d6ff"
+					},
+					{
+						"key": "taxi",
+						"name_ko": "택시",
+						"color": "#ffd23a"
+					},
+					{
+						"key": "dark",
+						"name_ko": "체커·바퀴",
+						"color": "#2b2b3a"
+					},
+					{
+						"key": "glass",
+						"name_ko": "유리창",
+						"color": "#5fd8f0"
+					},
+					{
+						"key": "road",
+						"name_ko": "도로·빌딩",
+						"color": "#7a7f99"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/new_york_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "new_york_02",
+				"album": "new_york_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					5,
+					2
+				]
+			],
+			"blocks": [
+				{
+					"id": "bg0",
+					"color": "bg",
+					"shape": "Lr",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ta1",
+					"color": "taxi",
+					"shape": "O",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "da2",
+					"color": "dark",
+					"shape": "I3h",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gl3",
+					"color": "glass",
+					"shape": "I2h",
+					"pos": [
+						0,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro4",
+					"color": "road",
+					"shape": "I2v",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro5",
+					"color": "road",
+					"shape": "dot",
+					"pos": [
+						2,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bg6",
+					"color": "bg",
+					"shape": "I2h",
+					"pos": [
+						2,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "new_york_02_c06",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "new_york_03",
+			"destination": "new_york",
+			"name_ko": "뉴욕 3 · 고층빌딩",
+			"puzzle_subject_ko": "고층빌딩",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/new_york/new_york_03_64.png",
+					"128": "res://assets/expansion/puzzles/new_york/new_york_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "night",
+						"name_ko": "밤하늘",
+						"color": "#2f3270"
+					},
+					{
+						"key": "b1",
+						"name_ko": "빌딩",
+						"color": "#7a86c8"
+					},
+					{
+						"key": "b2",
+						"name_ko": "연보라 빌딩",
+						"color": "#ffb8d0"
+					},
+					{
+						"key": "win",
+						"name_ko": "불빛·달",
+						"color": "#ffd24a"
+					},
+					{
+						"key": "water",
+						"name_ko": "강",
+						"color": "#2a9d8f"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/new_york_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "new_york_03",
+				"album": "new_york_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					4,
+					2
+				],
+				[
+					7,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "ni0",
+					"color": "night",
+					"shape": "T",
+					"pos": [
+						5,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "b11",
+					"color": "b1",
+					"shape": "Jr",
+					"pos": [
+						2,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "b22",
+					"color": "b2",
+					"shape": "Lr",
+					"pos": [
+						3,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wi3",
+					"color": "win",
+					"shape": "I3h",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wa4",
+					"color": "water",
+					"shape": "T",
+					"pos": [
+						3,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ni5",
+					"color": "night",
+					"shape": "dot",
+					"pos": [
+						2,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "b26",
+					"color": "b2",
+					"shape": "I2v",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wa7",
+					"color": "water",
+					"shape": "O",
+					"pos": [
+						5,
+						3
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "new_york_03_c05",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "chichen_itza_01",
+			"destination": "chichen_itza",
+			"name_ko": "치첸이트사 1 · 마야 피라미드",
+			"puzzle_subject_ko": "마야 피라미드",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/chichen_itza/chichen_itza_01_64.png",
+					"128": "res://assets/expansion/puzzles/chichen_itza/chichen_itza_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "stone",
+						"name_ko": "석조",
+						"color": "#d9b27c"
+					},
+					{
+						"key": "shade",
+						"name_ko": "그늘·계단",
+						"color": "#8a5a2c"
+					},
+					{
+						"key": "jungle",
+						"name_ko": "밀림",
+						"color": "#3f9f5a"
+					},
+					{
+						"key": "temple",
+						"name_ko": "신전",
+						"color": "#5a3d46"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/chichen_itza_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "chichen_itza_01",
+				"album": "chichen_itza_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						1,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st1",
+					"color": "stone",
+					"shape": "I2v",
+					"pos": [
+						7,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sh2",
+					"color": "shade",
+					"shape": "O",
+					"pos": [
+						5,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ju3",
+					"color": "jungle",
+					"shape": "dot",
+					"pos": [
+						3,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "te4",
+					"color": "temple",
+					"shape": "I3v",
+					"pos": [
+						4,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "O",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "chichen_itza_01_c03",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "chichen_itza_02",
+			"destination": "chichen_itza",
+			"name_ko": "치첸이트사 2 · 선인장",
+			"puzzle_subject_ko": "선인장",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/chichen_itza/chichen_itza_02_64.png",
+					"128": "res://assets/expansion/puzzles/chichen_itza/chichen_itza_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "노을",
+						"color": "#ff9a5a"
+					},
+					{
+						"key": "cactus",
+						"name_ko": "선인장",
+						"color": "#3fae6a"
+					},
+					{
+						"key": "flower",
+						"name_ko": "꽃",
+						"color": "#ff6fa0"
+					},
+					{
+						"key": "sand",
+						"name_ko": "사막",
+						"color": "#f6e6a8"
+					},
+					{
+						"key": "mesa",
+						"name_ko": "메사",
+						"color": "#8a5ab8"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/chichen_itza_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "chichen_itza_02",
+				"album": "chichen_itza_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					0,
+					4
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I3h",
+					"pos": [
+						4,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ca1",
+					"color": "cactus",
+					"shape": "Lr",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "fl2",
+					"color": "flower",
+					"shape": "I2v",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sa3",
+					"color": "sand",
+					"shape": "O",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "me4",
+					"color": "mesa",
+					"shape": "I2h",
+					"pos": [
+						6,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sa6",
+					"color": "sand",
+					"shape": "I2h",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "chichen_itza_02_c04",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "chichen_itza_03",
+			"destination": "chichen_itza",
+			"name_ko": "치첸이트사 3 · 솜브레로",
+			"puzzle_subject_ko": "솜브레로",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/chichen_itza/chichen_itza_03_64.png",
+					"128": "res://assets/expansion/puzzles/chichen_itza/chichen_itza_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "bg",
+						"name_ko": "배경",
+						"color": "#3fc6c0"
+					},
+					{
+						"key": "straw",
+						"name_ko": "밀짚",
+						"color": "#f2cf74"
+					},
+					{
+						"key": "band",
+						"name_ko": "띠",
+						"color": "#e04a5f"
+					},
+					{
+						"key": "zig",
+						"name_ko": "지그재그 무늬",
+						"color": "#3fae6a"
+					},
+					{
+						"key": "brim",
+						"name_ko": "챙",
+						"color": "#a8783a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/chichen_itza_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "chichen_itza_03",
+				"album": "chichen_itza_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					0,
+					4
+				],
+				[
+					4,
+					4
+				]
+			],
+			"blocks": [
+				{
+					"id": "bg0",
+					"color": "bg",
+					"shape": "I2v",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st1",
+					"color": "straw",
+					"shape": "Lr",
+					"pos": [
+						1,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ba2",
+					"color": "band",
+					"shape": "I2v",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "zi3",
+					"color": "zig",
+					"shape": "T",
+					"pos": [
+						4,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "br4",
+					"color": "brim",
+					"shape": "I3v",
+					"pos": [
+						4,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bg5",
+					"color": "bg",
+					"shape": "Jr",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st6",
+					"color": "straw",
+					"shape": "O",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ba7",
+					"color": "band",
+					"shape": "Jr",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "chichen_itza_03_c08",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "rio_de_janeiro_01",
+			"destination": "rio_de_janeiro",
+			"name_ko": "리우데자네이루 1 · 예수상",
+			"puzzle_subject_ko": "예수상",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/rio_de_janeiro/rio_de_janeiro_01_64.png",
+					"128": "res://assets/expansion/puzzles/rio_de_janeiro/rio_de_janeiro_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "노을",
+						"color": "#ff9fb0"
+					},
+					{
+						"key": "statue",
+						"name_ko": "그리스도상",
+						"color": "#ffffff"
+					},
+					{
+						"key": "hill",
+						"name_ko": "산",
+						"color": "#3f9f6a"
+					},
+					{
+						"key": "sea",
+						"name_ko": "바다",
+						"color": "#2f6fd6"
+					},
+					{
+						"key": "sun",
+						"name_ko": "해",
+						"color": "#ffb34a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/rio_de_janeiro_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "rio_de_janeiro_01",
+				"album": "rio_de_janeiro_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "T",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st1",
+					"color": "statue",
+					"shape": "I3h",
+					"pos": [
+						1,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "hi2",
+					"color": "hill",
+					"shape": "I3v",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "se3",
+					"color": "sea",
+					"shape": "Jr",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "su4",
+					"color": "sun",
+					"shape": "Lr",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						6,
+						0
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "rio_de_janeiro_01_c05",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "rio_de_janeiro_02",
+			"destination": "rio_de_janeiro",
+			"name_ko": "리우데자네이루 2 · 앵무새",
+			"puzzle_subject_ko": "앵무새",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/rio_de_janeiro/rio_de_janeiro_02_64.png",
+					"128": "res://assets/expansion/puzzles/rio_de_janeiro/rio_de_janeiro_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "bg",
+						"name_ko": "숲",
+						"color": "#bfe8a0"
+					},
+					{
+						"key": "red",
+						"name_ko": "빨간 깃",
+						"color": "#e8453c"
+					},
+					{
+						"key": "blue",
+						"name_ko": "파란 날개",
+						"color": "#2f6fd6"
+					},
+					{
+						"key": "yellow",
+						"name_ko": "노란 띠·부리",
+						"color": "#ffd23a"
+					},
+					{
+						"key": "branch",
+						"name_ko": "가지",
+						"color": "#8a5a3c"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/rio_de_janeiro_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "rio_de_janeiro_02",
+				"album": "rio_de_janeiro_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					6,
+					4
+				]
+			],
+			"blocks": [
+				{
+					"id": "bg0",
+					"color": "bg",
+					"shape": "I2v",
+					"pos": [
+						2,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "re1",
+					"color": "red",
+					"shape": "Lr",
+					"pos": [
+						5,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bl2",
+					"color": "blue",
+					"shape": "dot",
+					"pos": [
+						4,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ye3",
+					"color": "yellow",
+					"shape": "I3h",
+					"pos": [
+						1,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "br4",
+					"color": "branch",
+					"shape": "I3h",
+					"pos": [
+						1,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bg5",
+					"color": "bg",
+					"shape": "I3h",
+					"pos": [
+						5,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "re6",
+					"color": "red",
+					"shape": "I3v",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "rio_de_janeiro_02_c08",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "rio_de_janeiro_03",
+			"destination": "rio_de_janeiro",
+			"name_ko": "리우데자네이루 3 · 케이블카",
+			"puzzle_subject_ko": "케이블카",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/rio_de_janeiro/rio_de_janeiro_03_64.png",
+					"128": "res://assets/expansion/puzzles/rio_de_janeiro/rio_de_janeiro_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "car",
+						"name_ko": "케이블카",
+						"color": "#ffb34a"
+					},
+					{
+						"key": "dark",
+						"name_ko": "케이블",
+						"color": "#3a3a5a"
+					},
+					{
+						"key": "hill",
+						"name_ko": "빵산",
+						"color": "#3f9f6a"
+					},
+					{
+						"key": "sea",
+						"name_ko": "바다",
+						"color": "#2f6fd6"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/rio_de_janeiro_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "rio_de_janeiro_03",
+				"album": "rio_de_janeiro_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					4,
+					4
+				],
+				[
+					7,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						6,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ca1",
+					"color": "car",
+					"shape": "O",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "da2",
+					"color": "dark",
+					"shape": "O",
+					"pos": [
+						3,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "hi3",
+					"color": "hill",
+					"shape": "I2v",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "se4",
+					"color": "sea",
+					"shape": "dot",
+					"pos": [
+						4,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "dot",
+					"pos": [
+						5,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "hi6",
+					"color": "hill",
+					"shape": "T",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ca7",
+					"color": "car",
+					"shape": "Jr",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "rio_de_janeiro_03_c04",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "machu_picchu_01",
+			"destination": "machu_picchu",
+			"name_ko": "마추픽추 1 · 라마",
+			"puzzle_subject_ko": "라마",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/machu_picchu/machu_picchu_01_64.png",
+					"128": "res://assets/expansion/puzzles/machu_picchu/machu_picchu_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "wool",
+						"name_ko": "털",
+						"color": "#f6ecdc"
+					},
+					{
+						"key": "blanket",
+						"name_ko": "담요",
+						"color": "#e04a7a"
+					},
+					{
+						"key": "mountain",
+						"name_ko": "산",
+						"color": "#4f9f6a"
+					},
+					{
+						"key": "grass",
+						"name_ko": "풀밭",
+						"color": "#a8d86a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/machu_picchu_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "machu_picchu_01",
+				"album": "machu_picchu_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I3h",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "wo1",
+					"color": "wool",
+					"shape": "I3v",
+					"pos": [
+						7,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bl2",
+					"color": "blanket",
+					"shape": "I2h",
+					"pos": [
+						1,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "mo3",
+					"color": "mountain",
+					"shape": "I3h",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr4",
+					"color": "grass",
+					"shape": "I2h",
+					"pos": [
+						0,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I3v",
+					"pos": [
+						6,
+						0
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "machu_picchu_01_c03",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "machu_picchu_02",
+			"destination": "machu_picchu",
+			"name_ko": "마추픽추 2 · 산악 유적",
+			"puzzle_subject_ko": "산악 유적",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/machu_picchu/machu_picchu_02_64.png",
+					"128": "res://assets/expansion/puzzles/machu_picchu/machu_picchu_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "peak",
+						"name_ko": "와이나픽추",
+						"color": "#3f8f5a"
+					},
+					{
+						"key": "stone",
+						"name_ko": "돌담",
+						"color": "#8f86a8"
+					},
+					{
+						"key": "terrace",
+						"name_ko": "계단식 밭",
+						"color": "#7ccf5a"
+					},
+					{
+						"key": "cloud",
+						"name_ko": "구름",
+						"color": "#ffffff"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/machu_picchu_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "machu_picchu_02",
+				"album": "machu_picchu_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					1,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "O",
+					"pos": [
+						1,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pe1",
+					"color": "peak",
+					"shape": "I2v",
+					"pos": [
+						4,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st2",
+					"color": "stone",
+					"shape": "I2v",
+					"pos": [
+						7,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "te3",
+					"color": "terrace",
+					"shape": "Jr",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "cl4",
+					"color": "cloud",
+					"shape": "I2v",
+					"pos": [
+						4,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						5,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "te6",
+					"color": "terrace",
+					"shape": "Lr",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "machu_picchu_02_c00",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "machu_picchu_03",
+			"destination": "machu_picchu",
+			"name_ko": "마추픽추 3 · 전통 직물",
+			"puzzle_subject_ko": "전통 직물",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/machu_picchu/machu_picchu_03_64.png",
+					"128": "res://assets/expansion/puzzles/machu_picchu/machu_picchu_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "red",
+						"name_ko": "빨강",
+						"color": "#d9343a"
+					},
+					{
+						"key": "orange",
+						"name_ko": "주황",
+						"color": "#ff9a3c"
+					},
+					{
+						"key": "yellow",
+						"name_ko": "노랑",
+						"color": "#ffd23a"
+					},
+					{
+						"key": "magenta",
+						"name_ko": "자홍",
+						"color": "#c8327a"
+					},
+					{
+						"key": "teal",
+						"name_ko": "청록",
+						"color": "#2fae9a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/machu_picchu_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "machu_picchu_03",
+				"album": "machu_picchu_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					1,
+					3
+				],
+				[
+					2,
+					4
+				]
+			],
+			"blocks": [
+				{
+					"id": "re0",
+					"color": "red",
+					"shape": "I2h",
+					"pos": [
+						2,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "or1",
+					"color": "orange",
+					"shape": "I2v",
+					"pos": [
+						6,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ye2",
+					"color": "yellow",
+					"shape": "dot",
+					"pos": [
+						1,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ma3",
+					"color": "magenta",
+					"shape": "I2v",
+					"pos": [
+						5,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "te4",
+					"color": "teal",
+					"shape": "dot",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "re5",
+					"color": "red",
+					"shape": "I2v",
+					"pos": [
+						4,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "te6",
+					"color": "teal",
+					"shape": "I2v",
+					"pos": [
+						7,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ye7",
+					"color": "yellow",
+					"shape": "T",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "machu_picchu_03_c00",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "giza_01",
+			"destination": "giza",
+			"name_ko": "기자 1 · 피라미드",
+			"puzzle_subject_ko": "피라미드",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/giza/giza_01_64.png",
+					"128": "res://assets/expansion/puzzles/giza/giza_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#8fd0ff"
+					},
+					{
+						"key": "light",
+						"name_ko": "피라미드",
+						"color": "#e8b04a"
+					},
+					{
+						"key": "shadow",
+						"name_ko": "그늘면",
+						"color": "#b0703a"
+					},
+					{
+						"key": "desert",
+						"name_ko": "사막",
+						"color": "#f6dca0"
+					},
+					{
+						"key": "sun",
+						"name_ko": "해",
+						"color": "#ff6a3c"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/giza_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "giza_01",
+				"album": "giza_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I3v",
+					"pos": [
+						2,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "li1",
+					"color": "light",
+					"shape": "Jr",
+					"pos": [
+						3,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sh2",
+					"color": "shadow",
+					"shape": "I2h",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "de3",
+					"color": "desert",
+					"shape": "Jr",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "su4",
+					"color": "sun",
+					"shape": "I3h",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "O",
+					"pos": [
+						6,
+						0
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "giza_01_c09",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "giza_02",
+			"destination": "giza",
+			"name_ko": "기자 2 · 스핑크스",
+			"puzzle_subject_ko": "스핑크스",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/giza/giza_02_64.png",
+					"128": "res://assets/expansion/puzzles/giza/giza_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "stone",
+						"name_ko": "석상",
+						"color": "#d9a35a"
+					},
+					{
+						"key": "shade",
+						"name_ko": "줄무늬·그늘",
+						"color": "#6a3f2a"
+					},
+					{
+						"key": "desert",
+						"name_ko": "사막·얼굴",
+						"color": "#fff1c8"
+					},
+					{
+						"key": "palm",
+						"name_ko": "오아시스",
+						"color": "#4fa85a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/giza_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "giza_02",
+				"album": "giza_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					1,
+					2
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						7,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st1",
+					"color": "stone",
+					"shape": "I2h",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sh2",
+					"color": "shade",
+					"shape": "I2h",
+					"pos": [
+						2,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "de3",
+					"color": "desert",
+					"shape": "dot",
+					"pos": [
+						7,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "pa4",
+					"color": "palm",
+					"shape": "Jr",
+					"pos": [
+						4,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "st5",
+					"color": "stone",
+					"shape": "O",
+					"pos": [
+						2,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk6",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "giza_02_c08",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "giza_03",
+			"destination": "giza",
+			"name_ko": "기자 3 · 낙타",
+			"puzzle_subject_ko": "낙타",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/giza/giza_03_64.png",
+					"128": "res://assets/expansion/puzzles/giza/giza_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "노을",
+						"color": "#ffc3c8"
+					},
+					{
+						"key": "camel",
+						"name_ko": "낙타",
+						"color": "#c9874a"
+					},
+					{
+						"key": "saddle",
+						"name_ko": "안장",
+						"color": "#2f5fd6"
+					},
+					{
+						"key": "desert",
+						"name_ko": "사막",
+						"color": "#f2d38a"
+					},
+					{
+						"key": "sun",
+						"name_ko": "해",
+						"color": "#ff6a3c"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/giza_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "giza_03",
+				"album": "giza_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					4,
+					2
+				],
+				[
+					5,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						6,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ca1",
+					"color": "camel",
+					"shape": "O",
+					"pos": [
+						0,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sa2",
+					"color": "saddle",
+					"shape": "T",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "de3",
+					"color": "desert",
+					"shape": "Lr",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "su4",
+					"color": "sun",
+					"shape": "dot",
+					"pos": [
+						1,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I2v",
+					"pos": [
+						5,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "de6",
+					"color": "desert",
+					"shape": "I3h",
+					"pos": [
+						3,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ca7",
+					"color": "camel",
+					"shape": "O",
+					"pos": [
+						6,
+						3
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "giza_03_c07",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "maasai_mara_01",
+			"destination": "maasai_mara",
+			"name_ko": "마사이마라 1 · 기린",
+			"puzzle_subject_ko": "기린",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/maasai_mara/maasai_mara_01_64.png",
+					"128": "res://assets/expansion/puzzles/maasai_mara/maasai_mara_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "coat",
+						"name_ko": "기린",
+						"color": "#f2b84a"
+					},
+					{
+						"key": "spot",
+						"name_ko": "무늬·나무줄기",
+						"color": "#a8582a"
+					},
+					{
+						"key": "tree",
+						"name_ko": "아카시아",
+						"color": "#3f8f4a"
+					},
+					{
+						"key": "grass",
+						"name_ko": "초원",
+						"color": "#c9d86a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/maasai_mara_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "maasai_mara_01",
+				"album": "maasai_mara_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						1,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "co1",
+					"color": "coat",
+					"shape": "I2v",
+					"pos": [
+						3,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sp2",
+					"color": "spot",
+					"shape": "I3h",
+					"pos": [
+						4,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "tr3",
+					"color": "tree",
+					"shape": "I3h",
+					"pos": [
+						5,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr4",
+					"color": "grass",
+					"shape": "I3h",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "dot",
+					"pos": [
+						1,
+						3
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "maasai_mara_01_c06",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "maasai_mara_02",
+			"destination": "maasai_mara",
+			"name_ko": "마사이마라 2 · 사자",
+			"puzzle_subject_ko": "사자",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/maasai_mara/maasai_mara_02_64.png",
+					"128": "res://assets/expansion/puzzles/maasai_mara/maasai_mara_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#9fd3ff"
+					},
+					{
+						"key": "body",
+						"name_ko": "사자",
+						"color": "#e8a54a"
+					},
+					{
+						"key": "mane",
+						"name_ko": "갈기",
+						"color": "#b5582a"
+					},
+					{
+						"key": "grass",
+						"name_ko": "초원",
+						"color": "#6cbf5a"
+					},
+					{
+						"key": "rock",
+						"name_ko": "바위",
+						"color": "#8a7ab8"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/maasai_mara_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "maasai_mara_02",
+				"album": "maasai_mara_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					0,
+					3
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I3v",
+					"pos": [
+						1,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bo1",
+					"color": "body",
+					"shape": "O",
+					"pos": [
+						3,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ma2",
+					"color": "mane",
+					"shape": "O",
+					"pos": [
+						6,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr3",
+					"color": "grass",
+					"shape": "Lr",
+					"pos": [
+						4,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro4",
+					"color": "rock",
+					"shape": "Lr",
+					"pos": [
+						2,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I3h",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr6",
+					"color": "grass",
+					"shape": "Jr",
+					"pos": [
+						6,
+						3
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "maasai_mara_02_c06",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "maasai_mara_03",
+			"destination": "maasai_mara",
+			"name_ko": "마사이마라 3 · 아카시아 나무",
+			"puzzle_subject_ko": "아카시아 나무",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/maasai_mara/maasai_mara_03_64.png",
+					"128": "res://assets/expansion/puzzles/maasai_mara/maasai_mara_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "노을",
+						"color": "#ff7a6a"
+					},
+					{
+						"key": "sun",
+						"name_ko": "해",
+						"color": "#ffe85a"
+					},
+					{
+						"key": "tree",
+						"name_ko": "아카시아",
+						"color": "#3a2f4a"
+					},
+					{
+						"key": "savanna",
+						"name_ko": "사바나",
+						"color": "#b8862a"
+					},
+					{
+						"key": "hill",
+						"name_ko": "먼 언덕",
+						"color": "#9a6ab8"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/maasai_mara_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "maasai_mara_03",
+				"album": "maasai_mara_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					6,
+					3
+				],
+				[
+					7,
+					4
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "O",
+					"pos": [
+						2,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "su1",
+					"color": "sun",
+					"shape": "Lr",
+					"pos": [
+						2,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "tr2",
+					"color": "tree",
+					"shape": "I2h",
+					"pos": [
+						4,
+						4
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sa3",
+					"color": "savanna",
+					"shape": "O",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "hi4",
+					"color": "hill",
+					"shape": "I3h",
+					"pos": [
+						5,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						6,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sa6",
+					"color": "savanna",
+					"shape": "dot",
+					"pos": [
+						7,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "hi7",
+					"color": "hill",
+					"shape": "Jr",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "maasai_mara_03_c08",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "sydney_01",
+			"destination": "sydney",
+			"name_ko": "시드니 1 · 오페라하우스",
+			"puzzle_subject_ko": "오페라하우스",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/sydney/sydney_01_64.png",
+					"128": "res://assets/expansion/puzzles/sydney/sydney_01_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "하늘",
+						"color": "#7cc0f0"
+					},
+					{
+						"key": "shell",
+						"name_ko": "조개 지붕",
+						"color": "#f8f5ff"
+					},
+					{
+						"key": "shade",
+						"name_ko": "지붕 그늘",
+						"color": "#8a76d0"
+					},
+					{
+						"key": "sea",
+						"name_ko": "항구",
+						"color": "#2f8f9a"
+					},
+					{
+						"key": "base",
+						"name_ko": "기단",
+						"color": "#e8b97a"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/sydney_01_postcard.png"
+			},
+			"reward": {
+				"postcard": "sydney_01",
+				"album": "sydney_01_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 4
+			},
+			"walls": [],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "I2h",
+					"pos": [
+						0,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sh1",
+					"color": "shell",
+					"shape": "O",
+					"pos": [
+						0,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sh2",
+					"color": "shade",
+					"shape": "Lr",
+					"pos": [
+						5,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "se3",
+					"color": "sea",
+					"shape": "Lr",
+					"pos": [
+						4,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ba4",
+					"color": "base",
+					"shape": "dot",
+					"pos": [
+						6,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "Lr",
+					"pos": [
+						2,
+						2
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "sydney_01_c04",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "sydney_02",
+			"destination": "sydney",
+			"name_ko": "시드니 2 · 코알라",
+			"puzzle_subject_ko": "코알라",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/sydney/sydney_02_64.png",
+					"128": "res://assets/expansion/puzzles/sydney/sydney_02_128.png"
+				},
+				"palette": [
+					{
+						"key": "bg",
+						"name_ko": "배경",
+						"color": "#a8dcb4"
+					},
+					{
+						"key": "fur",
+						"name_ko": "털",
+						"color": "#9a9fb8"
+					},
+					{
+						"key": "light",
+						"name_ko": "귀·배",
+						"color": "#ffffff"
+					},
+					{
+						"key": "nose",
+						"name_ko": "코·나무",
+						"color": "#3a3a4a"
+					},
+					{
+						"key": "leaf",
+						"name_ko": "유칼립투스",
+						"color": "#4caf50"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/sydney_02_postcard.png"
+			},
+			"reward": {
+				"postcard": "sydney_02",
+				"album": "sydney_02_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					0,
+					4
+				]
+			],
+			"blocks": [
+				{
+					"id": "bg0",
+					"color": "bg",
+					"shape": "Lr",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "fu1",
+					"color": "fur",
+					"shape": "Jr",
+					"pos": [
+						5,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "li2",
+					"color": "light",
+					"shape": "Jr",
+					"pos": [
+						2,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "no3",
+					"color": "nose",
+					"shape": "I3h",
+					"pos": [
+						2,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "le4",
+					"color": "leaf",
+					"shape": "I2v",
+					"pos": [
+						1,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "bg5",
+					"color": "bg",
+					"shape": "O",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "fu6",
+					"color": "fur",
+					"shape": "T",
+					"pos": [
+						5,
+						3
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "sydney_02_c01",
+			"_status": "verified (dev candidate, not released)"
+		},
+		{
+			"id": "sydney_03",
+			"destination": "sydney",
+			"name_ko": "시드니 3 · 캥거루",
+			"puzzle_subject_ko": "캥거루",
+			"physics": "gravity",
+			"collect": "suction",
+			"diagonal_needs_side_gap": false,
+			"column_wake": true,
+			"landscape": {
+				"puzzle": {
+					"64": "res://assets/expansion/puzzles/sydney/sydney_03_64.png",
+					"128": "res://assets/expansion/puzzles/sydney/sydney_03_128.png"
+				},
+				"palette": [
+					{
+						"key": "sky",
+						"name_ko": "노을",
+						"color": "#ff9a5a"
+					},
+					{
+						"key": "roo",
+						"name_ko": "캥거루",
+						"color": "#8a4a2a"
+					},
+					{
+						"key": "ground",
+						"name_ko": "땅",
+						"color": "#f6e6a8"
+					},
+					{
+						"key": "rock",
+						"name_ko": "울루루",
+						"color": "#c84a5a"
+					},
+					{
+						"key": "sun",
+						"name_ko": "해",
+						"color": "#ffffff"
+					}
+				],
+				"album": "res://assets/expansion/placeholder/sydney_03_postcard.png"
+			},
+			"reward": {
+				"postcard": "sydney_03",
+				"album": "sydney_03_album_1024.png"
+			},
+			"board": {
+				"cols": 8,
+				"rows": 5
+			},
+			"walls": [
+				[
+					4,
+					4
+				],
+				[
+					7,
+					2
+				]
+			],
+			"blocks": [
+				{
+					"id": "sk0",
+					"color": "sky",
+					"shape": "O",
+					"pos": [
+						3,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro1",
+					"color": "roo",
+					"shape": "I2h",
+					"pos": [
+						4,
+						2
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr2",
+					"color": "ground",
+					"shape": "dot",
+					"pos": [
+						5,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro3",
+					"color": "rock",
+					"shape": "Lr",
+					"pos": [
+						3,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "su4",
+					"color": "sun",
+					"shape": "dot",
+					"pos": [
+						0,
+						0
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "sk5",
+					"color": "sky",
+					"shape": "I3h",
+					"pos": [
+						5,
+						3
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "gr6",
+					"color": "ground",
+					"shape": "I2h",
+					"pos": [
+						0,
+						1
+					],
+					"capacity": "auto"
+				},
+				{
+					"id": "ro7",
+					"color": "roo",
+					"shape": "I3h",
+					"pos": [
+						0,
+						4
+					],
+					"capacity": "auto"
+				}
+			],
+			"_layout": "sydney_03_c05",
+			"_status": "verified (dev candidate, not released)"
+		}
+	]
+}

@@ -1,0 +1,94 @@
+{
+ "stage": "new_york_02",
+ "destination": "new_york",
+ "subject": "taxi",
+ "subject_ko": "노란 택시",
+ "subject_en": "Yellow Taxi",
+ "palette": {
+  "bg": "#e0d6ff",
+  "taxi": "#ffd23a",
+  "dark": "#2b2b3a",
+  "glass": "#5fd8f0",
+  "road": "#7a7f99"
+ },
+ "names_ko": {
+  "bg": "하늘",
+  "taxi": "택시",
+  "dark": "체커·바퀴",
+  "glass": "유리창",
+  "road": "도로·빌딩"
+ },
+ "note": "체커 무늬 띠와 지붕 표시등의 노란 택시, 빌딩 숲",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 23,
+  "thin_share": 0.003,
+  "small_region_share": 0.0,
+  "min_delta_e": 35.0,
+  "min_pair": "bg/road",
+  "largest_color_share": 0.409,
+  "bottom_row_colors": [
+   "road"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "bg": {
+    "color": "#e0d6ff",
+    "px64": 1048,
+    "grains128": 4192,
+    "share": 0.256,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   },
+   "taxi": {
+    "color": "#ffd23a",
+    "px64": 962,
+    "grains128": 3848,
+    "share": 0.235,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 8,
+    "pale": false
+   },
+   "dark": {
+    "color": "#2b2b3a",
+    "px64": 208,
+    "grains128": 832,
+    "share": 0.051,
+    "regions": 16,
+    "largest_region_share": 0.236,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "glass": {
+    "color": "#5fd8f0",
+    "px64": 203,
+    "grains128": 812,
+    "share": 0.05,
+    "regions": 4,
+    "largest_region_share": 0.483,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "road": {
+    "color": "#7a7f99",
+    "px64": 1675,
+    "grains128": 6700,
+    "share": 0.409,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

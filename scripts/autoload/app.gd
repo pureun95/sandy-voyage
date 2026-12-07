@@ -7,6 +7,9 @@ var thumbs: ThumbLoader
 ## Store purchases. Not saved locally: a store integration (not implemented yet) will fill these
 ## from the platform's purchase records. Separate from content readiness (TravelCatalog).
 var entitlements := {"travel_pass": false, "no_ads": false}
+## Purchase service (Phase 4): fills `entitlements` from the platform store. Release builds have no
+## billing backend yet (Store.NoneBackend): nothing is sold and nothing unlocks.
+var store: Store
 
 
 func _ready() -> void:
@@ -15,6 +18,11 @@ func _ready() -> void:
 	if OS.is_debug_build() and "--debug-travel-pass" in OS.get_cmdline_user_args():
 		entitlements.travel_pass = true
 	save.load_data()
+	Loc.setup(str(save.get_setting("language", "")))
+	store = Store.for_build(entitlements, OS.is_debug_build(), OS.get_cmdline_user_args())
+	if store.available():
+		store.restore()
+	StageLoader.set_expansion(expansion_enabled())
 	thumbs = ThumbLoader.new()
 	thumbs.name = "Thumbs"
 	add_child(thumbs)
@@ -42,6 +50,19 @@ func cycle_puzzle_variant(stage_id: String) -> String:
 	return next
 
 
+## Debug comparison (Phase 2.5): whole puzzle set release <-> candidate (game_config
+## puzzle_art.candidate). Clears the per-stage switches so the set applies to every stage.
+func puzzle_set() -> String:
+	var saved: Variant = save.get_setting("puzzle_art", {})
+	return str(saved.get("_set", "release")) if saved is Dictionary else "release"
+
+
+func toggle_puzzle_set() -> String:
+	var next := "release" if puzzle_set() == "candidate" else "candidate"
+	save.set_setting("puzzle_art", {"_set": next})
+	return next
+
+
 ## Sand resolution used to build stages (see effective_resolution). Reads the save, never writes it.
 func resolution() -> int:
 	return effective_resolution(save.get_setting("resolution", StageLoader.config().get("default_resolution", 128)),
@@ -59,3 +80,25 @@ static func effective_resolution(saved: Variant, debug_build: bool) -> int:
 		return RELEASE_RESOLUTION
 	var r := int(saved) if (saved is int or saved is float or saved is String) else 0
 	return r if r in [64, 128] else RELEASE_RESOLUTION
+
+
+## Language: "" follows the device (Korean devices ko, others en); "ko" / "en" fixed. Saved.
+func set_language(code: String) -> void:
+	save.set_setting("language", code)
+	Loc.set_language(Loc.resolve(code))
+
+
+## Phase 5 content expansion (16 destinations, 48 stages in data/expansion/). Debug builds only:
+## `-- --expansion` or the settings switch. Release builds never load it (and the export filter
+## leaves data/expansion and assets/expansion out of the package).
+func expansion_enabled() -> bool:
+	if not OS.is_debug_build():
+		return false
+	return "--expansion" in OS.get_cmdline_user_args() or bool(save.get_setting("expansion", false))
+
+
+func toggle_expansion() -> bool:
+	save.set_setting("expansion", not bool(save.get_setting("expansion", false)))
+	StageLoader.set_expansion(expansion_enabled())
+	TravelCatalog.reload()
+	return expansion_enabled()

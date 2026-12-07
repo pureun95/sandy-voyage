@@ -1,0 +1,9 @@
+C:/Users/Blue/Desktop/Reun/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . -s res://tests/validate_levels.gd -- --extra=res://tests/art_staging/hawaii_01__surf_v2/hawaii_01__surf_v2.json --stage=hawaii_01__surf_v2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+extra stages: ["hawaii_01__surf_v2"]
+[hawaii_01__surf_v2 @128] OK  status=solvable  blocks=5 free=18  drags=30 unit_moves=42 collections=18 states_max=0  4953ms
+[hawaii_01__surf_v2 @64] OK  status=solvable  blocks=5 free=18  drags=37 unit_moves=48 collections=20 states_max=0  934ms
+STAGES FAILED: 0
+
+--- stderr

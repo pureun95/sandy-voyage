@@ -105,4 +105,4 @@ func _draw() -> void:
 	var src := Rect2((ts - size / k) * 0.5, size / k)
 	draw_texture_rect_region(_tex, r, src, Color(1, 1, 1, 0.42) if dim else Color.WHITE)
 	if dim:
-		draw_rect(r, Color(UiKit.PIP_OFF, 0.35))
+		draw_rect(r, Color(UiKit.PIP_OFF, 0.35) if not UiKit.GLASS else Color(1, 1, 1, 0.30))

@@ -1,0 +1,293 @@
+{
+ "tag": "fuji_01__blossom_v2",
+ "stage": "fuji_01",
+ "base_variant": "pop_blossom",
+ "name": "blossom_v2",
+ "subject_ko": "벚꽃나무",
+ "destination": "fuji",
+ "palette": {
+  "sky": "#7cc6fc",
+  "blossom": "#ff9cc8",
+  "trunk": "#8a573a",
+  "grass": "#5fc85c",
+  "path": "#f8dc8e"
+ },
+ "palette_ref": {
+  "sky": "#74c0fc",
+  "blossom": "#ff9cc6",
+  "trunk": "#8a5a3c",
+  "grass": "#5cc95a",
+  "path": "#f6d98b"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "blossom": "벚꽃",
+  "trunk": "줄기",
+  "grass": "잔디",
+  "path": "꽃길"
+ },
+ "layout_from": "pop_blossom (release layout)",
+ "layout": {
+  "physics": "gravity",
+  "collect": "suction",
+  "diagonal_needs_side_gap": false,
+  "column_wake": true,
+  "board": {
+   "cols": 8,
+   "rows": 5
+  },
+  "walls": [
+   [
+    0,
+    4
+   ]
+  ],
+  "blocks": [
+   {
+    "id": "sk0",
+    "color": "sky",
+    "shape": "I2v",
+    "pos": [
+     1,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "bl1",
+    "color": "blossom",
+    "shape": "T",
+    "pos": [
+     2,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "tr2",
+    "color": "trunk",
+    "shape": "O",
+    "pos": [
+     6,
+     3
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "gr3",
+    "color": "grass",
+    "shape": "I3v",
+    "pos": [
+     5,
+     2
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "pa4",
+    "color": "path",
+    "shape": "dot",
+    "pos": [
+     7,
+     1
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "sk5",
+    "color": "sky",
+    "shape": "dot",
+    "pos": [
+     4,
+     1
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "bl6",
+    "color": "blossom",
+    "shape": "dot",
+    "pos": [
+     1,
+     3
+    ],
+    "capacity": "auto"
+   }
+  ]
+ },
+ "final": "auto (03_clean_64.png)",
+ "source": "art_src\\pop\\work\\fuji_01__blossom_v2\\00_source.png",
+ "source_size": [
+  64,
+  64
+ ],
+ "source_distinct_colors": 5,
+ "min_region": 3,
+ "cleanup_changed_px": 0,
+ "source_share": {
+  "sky": 0.287,
+  "blossom": 0.421,
+  "trunk": 0.042,
+  "grass": 0.187,
+  "path": 0.063
+ },
+ "share_drift": {
+  "sky": 0.0,
+  "blossom": 0.0,
+  "trunk": 0.0,
+  "grass": 0.0,
+  "path": 0.0
+ },
+ "notes": [],
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 11,
+  "thin_share": 0.007,
+  "small_region_share": 0.0,
+  "min_delta_e": 52.6,
+  "min_pair": "blossom/trunk",
+  "largest_color_share": 0.421,
+  "bottom_row_colors": [
+   "grass",
+   "path"
+  ],
+  "bottom_row_runs": 3,
+  "per_color": {
+   "sky": {
+    "color": "#7cc6fc",
+    "px64": 1174,
+    "grains128": 4696,
+    "share": 0.287,
+    "regions": 2,
+    "largest_region_share": 0.534,
+    "small_region_px": 0,
+    "thin_px": 19,
+    "pale": false
+   },
+   "blossom": {
+    "color": "#ff9cc8",
+    "px64": 1724,
+    "grains128": 6896,
+    "share": 0.421,
+    "regions": 5,
+    "largest_region_share": 0.94,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "trunk": {
+    "color": "#8a573a",
+    "px64": 172,
+    "grains128": 688,
+    "share": 0.042,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "grass": {
+    "color": "#5fc85c",
+    "px64": 766,
+    "grains128": 3064,
+    "share": 0.187,
+    "regions": 2,
+    "largest_region_share": 0.512,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "path": {
+    "color": "#f8dc8e",
+    "px64": 260,
+    "grains128": 1040,
+    "share": 0.063,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   }
+  },
+  "block_capacity_128": {
+   "sk0": 3131,
+   "sk5": 1565,
+   "bl1": 5517,
+   "bl6": 1379,
+   "tr2": 688,
+   "gr3": 3064,
+   "pa4": 1040
+  },
+  "block_capacity_64": {
+   "sk0": 783,
+   "sk5": 391,
+   "bl1": 1380,
+   "bl6": 344,
+   "tr2": 172,
+   "gr3": 766,
+   "pa4": 260
+  },
+  "min_block_capacity_128": 688,
+  "warnings": []
+ },
+ "verify": {
+  "tag": "fuji_01__blossom_v2",
+  "release": "fuji_01:pop_blossom",
+  "layout_from": "pop_blossom (release layout)",
+  "static_rule": "ok",
+  "validator_ok": true,
+  "new": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    20,
+    31,
+    51
+   ],
+   "seconds_med": 29.5333333333333,
+   "components_start": 11.0,
+   "speckle_30_50_80": [
+    0.085,
+    0.124,
+    0.165
+   ],
+   "small_share_30_50_80": [
+    0.035,
+    0.05,
+    0.088
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 52.6,
+   "capacity_equals_sand": true
+  },
+  "current": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    24,
+    34,
+    40
+   ],
+   "seconds_med": 30.2333333333333,
+   "components_start": 6.0,
+   "speckle_30_50_80": [
+    0.076,
+    0.092,
+    0.08
+   ],
+   "small_share_30_50_80": [
+    0.024,
+    0.032,
+    0.037
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 50.5,
+   "capacity_equals_sand": true
+  },
+  "layout_reusable": true,
+  "verdict": "release layout fits this art (still needs a person to play it)"
+ }
+}

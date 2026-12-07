@@ -86,7 +86,7 @@ func test_settings_panel() -> void:
 	check(hidden.find_child("ResolutionSwitch", true, false) == null, "release UI: no resolution switch")
 	var sound: Button = null
 	for b in hidden.find_children("*", "Button", true, false):
-		if str(b.text).begins_with("소리"):
+		if str(b.text).begins_with(Loc.t("settings.sound", "").split(":")[0]):
 			sound = b
 	check(sound != null, "release UI: sound switch still shown")
 	if sound != null:

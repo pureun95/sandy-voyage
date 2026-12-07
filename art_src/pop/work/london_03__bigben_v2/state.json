@@ -1,0 +1,312 @@
+{
+ "tag": "london_03__bigben_v2",
+ "stage": "london_03",
+ "base_variant": "pop_bigben",
+ "name": "bigben_v2",
+ "subject_ko": "빅벤",
+ "destination": "london",
+ "palette": {
+  "night": "#5b4bb3",
+  "tower": "#e8a64e",
+  "clock": "#fff6dc",
+  "roof": "#252a55",
+  "river": "#2a9d8f"
+ },
+ "palette_ref": {
+  "night": "#5b4bb3",
+  "tower": "#e9b86a",
+  "clock": "#fff1c2",
+  "roof": "#252a55",
+  "river": "#2a9d8f"
+ },
+ "names_ko": {
+  "night": "밤하늘",
+  "tower": "시계탑",
+  "clock": "시계판·달",
+  "roof": "첨탑·의사당",
+  "river": "템스강"
+ },
+ "layout_from": "tests/art_staging/london_03__bigben_v2/london_03__bigben_v2_search_s15.json#london_03__bigben_v2_c07",
+ "layout": {
+  "physics": "gravity",
+  "collect": "suction",
+  "diagonal_needs_side_gap": false,
+  "column_wake": true,
+  "board": {
+   "cols": 8,
+   "rows": 5
+  },
+  "walls": [
+   [
+    0,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    7,
+    4
+   ]
+  ],
+  "blocks": [
+   {
+    "id": "ni0",
+    "color": "night",
+    "shape": "T",
+    "pos": [
+     4,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "to1",
+    "color": "tower",
+    "shape": "I2h",
+    "pos": [
+     5,
+     4
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "cl2",
+    "color": "clock",
+    "shape": "I2v",
+    "pos": [
+     0,
+     2
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "ro3",
+    "color": "roof",
+    "shape": "I3v",
+    "pos": [
+     2,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "ri4",
+    "color": "river",
+    "shape": "I2h",
+    "pos": [
+     4,
+     3
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "ni5",
+    "color": "night",
+    "shape": "I2h",
+    "pos": [
+     6,
+     3
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "ro6",
+    "color": "roof",
+    "shape": "I2h",
+    "pos": [
+     5,
+     2
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "ri7",
+    "color": "river",
+    "shape": "I3v",
+    "pos": [
+     7,
+     0
+    ],
+    "capacity": "auto"
+   }
+  ]
+ },
+ "final": "auto (03_clean_64.png)",
+ "source": "art_src\\pop\\work\\london_03__bigben_v2\\00_source.png",
+ "source_size": [
+  64,
+  64
+ ],
+ "source_distinct_colors": 5,
+ "min_region": 3,
+ "cleanup_changed_px": 0,
+ "source_share": {
+  "night": 0.389,
+  "tower": 0.14,
+  "clock": 0.081,
+  "roof": 0.233,
+  "river": 0.157
+ },
+ "share_drift": {
+  "night": 0.0,
+  "tower": 0.0,
+  "clock": 0.0,
+  "roof": 0.0,
+  "river": 0.0
+ },
+ "notes": [],
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 28,
+  "thin_share": 0.005,
+  "small_region_share": 0.0,
+  "min_delta_e": 39.8,
+  "min_pair": "night/roof",
+  "largest_color_share": 0.389,
+  "bottom_row_colors": [
+   "river"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "night": {
+    "color": "#5b4bb3",
+    "px64": 1594,
+    "grains128": 6376,
+    "share": 0.389,
+    "regions": 2,
+    "largest_region_share": 0.514,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "tower": {
+    "color": "#e8a64e",
+    "px64": 574,
+    "grains128": 2296,
+    "share": 0.14,
+    "regions": 8,
+    "largest_region_share": 0.885,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "clock": {
+    "color": "#fff6dc",
+    "px64": 330,
+    "grains128": 1320,
+    "share": 0.081,
+    "regions": 10,
+    "largest_region_share": 0.479,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": true
+   },
+   "roof": {
+    "color": "#252a55",
+    "px64": 954,
+    "grains128": 3816,
+    "share": 0.233,
+    "regions": 7,
+    "largest_region_share": 0.348,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": false
+   },
+   "river": {
+    "color": "#2a9d8f",
+    "px64": 644,
+    "grains128": 2576,
+    "share": 0.157,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "block_capacity_128": {
+   "ni0": 3188,
+   "ni5": 3188,
+   "to1": 1148,
+   "to7": 1148,
+   "cl2": 1320,
+   "ro3": 3816,
+   "ri4": 644,
+   "ri6": 1932
+  },
+  "block_capacity_64": {
+   "ni0": 797,
+   "ni5": 797,
+   "to1": 287,
+   "to7": 287,
+   "cl2": 330,
+   "ro3": 954,
+   "ri4": 161,
+   "ri6": 483
+  },
+  "min_block_capacity_128": 644,
+  "warnings": []
+ },
+ "verify": {
+  "tag": "london_03__bigben_v2",
+  "release": "london_03:pop_bigben",
+  "layout_from": "tests/art_staging/london_03__bigben_v2/london_03__bigben_v2_search_s15.json#london_03__bigben_v2_c07",
+  "static_rule": "ok",
+  "validator_ok": true,
+  "new": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    34,
+    40,
+    55
+   ],
+   "seconds_med": 28.1666666666667,
+   "components_start": 28.0,
+   "speckle_30_50_80": [
+    0.231,
+    0.298,
+    0.245
+   ],
+   "small_share_30_50_80": [
+    0.104,
+    0.176,
+    0.166
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 39.8,
+   "capacity_equals_sand": true
+  },
+  "current": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    32,
+    41,
+    52
+   ],
+   "seconds_med": 31.55,
+   "components_start": 10.0,
+   "speckle_30_50_80": [
+    0.139,
+    0.201,
+    0.18
+   ],
+   "small_share_30_50_80": [
+    0.059,
+    0.109,
+    0.111
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 29.9,
+   "capacity_equals_sand": true
+  },
+  "layout_reusable": true,
+  "verdict": "release layout fits this art (still needs a person to play it)"
+ }
+}

@@ -90,6 +90,8 @@ func _ready() -> void:
 			probe_every = int(a.substr(14))
 		elif a.begins_with("--frame-every="):
 			frame_every = int(a.substr(14))
+		elif a.begins_with("--lang="):
+			Loc.set_language(a.substr(7))  # this run only (not saved)
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	if probe and shots_dir == "":
 		push_error("autoplay: --probe needs --shots=DIR (frames, diffs and probe.json go there)")
@@ -113,6 +115,8 @@ func _ready() -> void:
 		_run_compare.call_deferred()
 	elif stage_id == "starts":
 		_run_starts.call_deferred()
+	elif stage_id == "back-test":
+		_run_back_test.call_deferred()
 	else:
 		_run_one.call_deferred()
 
@@ -307,7 +311,7 @@ func _run_all() -> void:
 	main.show_home()
 	await _frames_wait(20)
 	await _shot("00_home")
-	if not await _click_button(main, "여행 시작하기"):
+	if not await _click_button(main, Loc.t("home.start")):
 		_fail("home start button not found")
 	for i in stages.size():
 		await _frames_wait(20)
@@ -335,22 +339,22 @@ func _run_all() -> void:
 		if i + 1 >= stages.size():
 			break
 		if stages[i + 1].destination == stages[i].destination:
-			if not await _click_button(_gs, "다음 스테이지"):
+			if not await _click_button(_gs, Loc.t("game.next")):
 				_fail("'다음 스테이지' not found after %s" % stages[i].id)
 				break
 			continue
 		# Last stage of a destination: no cross-destination "next"; go back to the sheet,
 		# then open the next destination and start it from its sheet.
-		if _find_button(_gs, "다음 스테이지") != null:
+		if _find_button(_gs, Loc.t("game.next")) != null:
 			_fail("'다음 스테이지' offered across destinations after %s" % stages[i].id)
-		if not await _click_button(_gs, "여행지로 돌아가기"):
+		if not await _click_button(_gs, Loc.t("game.back_to_dest")):
 			_fail("'여행지로 돌아가기' not found after %s" % stages[i].id)
 			break
 		await _frames_wait(20)
 		await _shot("%02d_%s_sheet" % [i + 1, stages[i].destination])
 		main.show_destination(str(stages[i + 1].destination))
 		await _frames_wait(20)
-		if not await _click_button(main, "출발!"):
+		if not await _click_button(main, Loc.t("sheet.go")):
 			_fail("'출발!' not found on %s sheet" % stages[i + 1].destination)
 			break
 	await _frames_wait(20)
@@ -365,13 +369,13 @@ func _run_all() -> void:
 		built_dests[st.destination] = true
 	if stamps != built_dests.size() or cards != stages.size():
 		_fail("expected %d stamps / %d postcards, got %d / %d" % [built_dests.size(), stages.size(), stamps, cards])
-	if not await _click_button(main, "세계 지도"):
+	if not await _click_button(main, Loc.t("home.map")):
 		_fail("world map button not found")
 	await _frames_wait(30)
 	await _shot("21_world_map")
 	main.show_home()
 	await _frames_wait(20)
-	if not await _click_button(main, "여행 앨범"):
+	if not await _click_button(main, Loc.t("home.album", 0).trim_suffix("0").strip_edges()):
 		_fail("album button not found")
 	await _frames_wait(40)
 	await _shot("22_album")
@@ -425,7 +429,7 @@ func _run_ui_shots() -> void:
 		await _frames_wait(45)
 		await _shot(st[0])
 		if st[0] == "07_sheet_edinburgh_premium" and not App.entitlements.travel_pass:
-			if not await _click_button(main, "여행 패스 안내"):
+			if not await _click_button(main, Loc.t("sheet.pass_info")):
 				_fail("pass info button not found")
 			await _frames_wait(10)
 			await _shot("08_pass_info")
@@ -438,7 +442,153 @@ func _run_ui_shots() -> void:
 			_gs = main.show_game("london_02")
 			await _frames_wait(30)
 			await _shot("05b_game_london_02")
+	# Phase 3 inventory: popups, the puzzle screen per destination theme, clear (first / replay).
+	main.show_home()
+	await _frames_wait(20)
+	main._screen.add_child(SettingsPanel.create())
+	await _frames_wait(20)
+	await _shot("19_home_settings")
+	for sid in ["hawaii_01", "fuji_02", "gyeongju_01"]:
+		_gs = main.show_game(sid)
+		await _frames_wait(30)
+		await _shot("20_game_" + sid)
+	_gs._toggle_settings()
+	await _frames_wait(20)
+	await _shot("21_game_settings")
+	_gs._toggle_settings()
+	_gs._first_clear = true
+	_gs._show_clear()
+	await _frames_wait(40)
+	await _shot("22_clear_first_puzzle")
+	await _frames_wait(170)
+	await _shot("23_clear_first_postcard")
+	_gs = main.show_game("hawaii_02")
+	await _frames_wait(20)
+	_gs._first_clear = false
+	_gs._show_clear()
+	await _frames_wait(210)
+	await _shot("24_clear_replay")
+	# Phase 4: help, store restore message (with --debug-store), expansion screens (with --expansion)
+	main.show_home()
+	await _frames_wait(20)
+	HelpPanel.open(main._screen)
+	await _frames_wait(20)
+	await _shot("25_help")
+	main.show_home()
+	await _frames_wait(20)
+	var sp := SettingsPanel.create()
+	main._screen.add_child(sp)
+	await _frames_wait(20)
+	if App.store.available():
+		var rb := sp.find_child("RestoreButton", true, false) as Button
+		if rb != null:
+			rb.pressed.emit()
+	await _frames_wait(12)
+	await _shot("26_settings_restore")
+	if StageLoader.expansion():
+		for spec in [["27_x_map", func(): main.show_world_map()], ["28_x_continent_europe", func(): main.show_continent("europe")],
+				["29_x_sheet_paris", func(): main.show_destination("paris")], ["30_x_sheet_beijing", func(): main.show_destination("beijing")],
+				["31_x_continent_africa", func(): main.show_continent("africa")]]:
+			spec[1].call()
+			await _frames_wait(40)
+			await _shot(spec[0])
 	print("UI SHOTS: thumbs cached=%d failures=%d" % [App.thumbs.cached_count(), _failures.size()])
+	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+## Phase 4: Android back / confirmation rules in the real UI (main.handle_back = what the back key
+## does). Prints BACK lines and AUTOPLAY BACK RESULT; exit code 1 on any failure.
+func _expect(what: String, got: Variant, want: Variant) -> void:
+	var ok: bool = got == want
+	print("BACK %s %s: got=%s want=%s" % ["PASS" if ok else "FAIL", what, got, want])
+	if not ok:
+		_fail("back-test: %s" % what)
+
+
+func _back() -> String:
+	await _frames_wait(25)  # past the navigation guard (350 ms)
+	var r: String = main.handle_back()
+	await _frames_wait(20)
+	return r
+
+
+func _popup_name() -> String:
+	var p := UiKit.top_popup(get_tree())
+	return str(p.name) if p != null else ""
+
+
+func _run_back_test() -> void:
+	main.show_home()
+	await _frames_wait(30)
+	_expect("home: no screen back handler (platform quit)", main._screen.has_method("go_back"), false)
+	main._screen.add_child(SettingsPanel.create())
+	await _frames_wait(10)
+	_expect("settings open is top popup", _popup_name(), "SettingsPanel")
+	_expect("back closes settings", await _back(), "popup")
+	_expect("settings gone", _popup_name(), "")
+	await _shot("b01_home")
+	main.show_world_map()
+	_expect("map: back -> home", await _back(), "screen")
+	_expect("map: now home", main._screen is HomeScreen, true)
+	main.show_destination("london")
+	await _frames_wait(30)
+	_expect("sheet over continent is top popup", main._screen is ContinentScreen and _popup_name() != "", true)
+	await _shot("b02_sheet")
+	_expect("back closes the sheet first", await _back(), "popup")
+	_expect("still on the continent", main._screen is ContinentScreen, true)
+	_expect("continent: back -> world map", await _back(), "screen")
+	_expect("now world map", main._screen is WorldMapScreen, true)
+	main.show_album("europe")
+	await _frames_wait(20)
+	(main._screen as AlbumScreen)._full(TravelCatalog.destination("london"), 1)
+	await _frames_wait(10)
+	_expect("postcard view is top popup", _popup_name(), "PostcardView")
+	_expect("back closes postcard view", await _back(), "popup")
+	_expect("album: back -> home", await _back(), "screen")
+	_expect("now home", main._screen is HomeScreen, true)
+	# game: untouched puzzle leaves at once
+	_gs = main.show_game("hawaii_02")
+	await _frames_wait(30)
+	_expect("untouched game: back leaves", await _back(), "screen")
+	_expect("now destination sheet", main._screen is ContinentScreen, true)
+	# game: in progress -> confirmation, back closes it, buttons confirm
+	_gs = main.show_game("hawaii_02")
+	await _frames_wait(30)
+	var r := LevelSolver.find_next_tiered(_gs.game.board, _gs.game.collector)
+	await _drag(r.moves[0])
+	await _frames_wait(10)
+	_expect("moved block -> in progress", _gs.in_progress(), true)
+	_expect("in progress: back asks", await _back(), "confirm")
+	_expect("confirm dialog open", _popup_name(), "ConfirmDialog")
+	await _shot("b03_leave_confirm")
+	_expect("back closes the confirmation", await _back(), "popup")
+	_expect("still playing", main._screen == _gs and _gs.in_progress(), true)
+	var restart := _find_button(_gs, Loc.t("game.btn_restart"))
+	restart.pressed.emit()
+	await _frames_wait(15)
+	_expect("restart in progress asks", _popup_name(), "ConfirmDialog")
+	await _shot("b04_restart_confirm")
+	var cancel := get_tree().root.find_child("ConfirmCancel", true, false) as Button
+	cancel.pressed.emit()
+	await _frames_wait(10)
+	_expect("cancel keeps the puzzle", _gs.in_progress(), true)
+	restart.pressed.emit()
+	await _frames_wait(10)
+	(get_tree().root.find_child("ConfirmOk", true, false) as Button).pressed.emit()
+	await _frames_wait(20)
+	_expect("restart ok -> fresh puzzle", _gs.in_progress(), false)
+	# double back inside the guard window
+	await _frames_wait(25)
+	main.show_world_map()
+	var first: String = main.handle_back()
+	var _second: String = main.handle_back()
+	_expect("back right after a screen change is ignored", first, "busy")
+	await _frames_wait(25)
+	var a1: String = main.handle_back()
+	var a2: String = main.handle_back()
+	_expect("double back: first goes back", a1, "screen")
+	_expect("double back: second ignored", a2, "busy")
+	print("AUTOPLAY BACK RESULT failures=%d" % _failures.size())
 	get_tree().quit(0 if _failures.is_empty() else 1)
 
 

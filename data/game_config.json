@@ -12,7 +12,14 @@
 			"london_01": "pop_booth", "london_02": "pop_bus", "london_03": "pop_bigben",
 			"gyeongju_01": "pop_gate", "gyeongju_02": "pop_cheomseongdae", "gyeongju_03": "pop_crown"
 		},
-		"debug_default": {}
+		"debug_default": {},
+		"_comment_candidate": "Phase 2.5 release candidates: the 12 redrawn puzzles (art_src/pop/make_pop_v2.py -> puzzle_art_pipeline.py, each verified 24/24). Debug builds only: --puzzle-art=candidate or the settings switch '퍼즐 세트'. Release builds never read this map; switching a stage to its candidate is a manual edit of release above after review.",
+		"candidate": {
+			"hawaii_01": "pop_surf_v2", "hawaii_02": "pop_palm_v2", "hawaii_03": "pop_hibiscus_v2",
+			"fuji_01": "pop_blossom_v2", "fuji_02": "pop_pagoda_v2", "fuji_03": "pop_fuji_v2",
+			"london_01": "pop_eye_v2", "london_02": "pop_bus_v2", "london_03": "pop_bigben_v2",
+			"gyeongju_01": "pop_bulguksa_v2", "gyeongju_02": "pop_cheomseongdae_v2", "gyeongju_03": "pop_pavilion_v2"
+		}
 	},
 	"ui_style": {
 		"_comment": "Rendering only (never changes rules or saves). look: \"crystal_glass\" = Crystal Sand design (Soft Glass UI, Crystal Glass sand vessels; Phase 2: puzzle screen) or \"classic\" = previous pixel crate look. A --ui-look=classic|crystal_glass command-line argument overrides it. glass_quality: \"high\" or \"low\" (low: cheaper vessel normals, no corner glints, for weak GPUs; --glass-quality=). glass_variant: A (Phase 2) | B | C | D (Phase 2.1: clear crystal + glass tray), presets in scripts/ui/glass/glass.gd VARIANTS (--glass-variant=).",

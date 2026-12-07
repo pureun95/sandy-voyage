@@ -1,0 +1,94 @@
+{
+ "stage": "rome_01",
+ "destination": "rome",
+ "subject": "colosseum",
+ "subject_ko": "콜로세움",
+ "subject_en": "Colosseum",
+ "palette": {
+  "sky": "#9fd3ff",
+  "stone": "#e0a868",
+  "arch": "#8a5a3c",
+  "grass": "#6cbf5a",
+  "light": "#fff8e0"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "stone": "석회암",
+  "arch": "아치",
+  "grass": "잔디",
+  "light": "층 띠"
+ },
+ "note": "3층 아치가 반복되는 타원 경기장, 한쪽이 무너진 윗단",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 33,
+  "thin_share": 0.024,
+  "small_region_share": 0.0,
+  "min_delta_e": 33.9,
+  "min_pair": "stone/arch",
+  "largest_color_share": 0.312,
+  "bottom_row_colors": [
+   "grass"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1279,
+    "grains128": 5116,
+    "share": 0.312,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 9,
+    "pale": true
+   },
+   "stone": {
+    "color": "#e0a868",
+    "px64": 1253,
+    "grains128": 5012,
+    "share": 0.306,
+    "regions": 4,
+    "largest_region_share": 0.512,
+    "small_region_px": 0,
+    "thin_px": 89,
+    "pale": false
+   },
+   "arch": {
+    "color": "#8a5a3c",
+    "px64": 480,
+    "grains128": 1920,
+    "share": 0.117,
+    "regions": 24,
+    "largest_region_share": 0.042,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "grass": {
+    "color": "#6cbf5a",
+    "px64": 724,
+    "grains128": 2896,
+    "share": 0.177,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "light": {
+    "color": "#fff8e0",
+    "px64": 360,
+    "grains128": 1440,
+    "share": 0.088,
+    "regions": 3,
+    "largest_region_share": 0.333,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   }
+  },
+  "warnings": []
+ }
+}

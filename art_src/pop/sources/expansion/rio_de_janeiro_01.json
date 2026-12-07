@@ -1,0 +1,95 @@
+{
+ "stage": "rio_de_janeiro_01",
+ "destination": "rio_de_janeiro",
+ "subject": "christ",
+ "subject_ko": "예수상",
+ "subject_en": "Christ the Redeemer",
+ "palette": {
+  "sky": "#ff9fb0",
+  "statue": "#ffffff",
+  "hill": "#3f9f6a",
+  "sea": "#2f6fd6",
+  "sun": "#ffb34a"
+ },
+ "names_ko": {
+  "sky": "노을",
+  "statue": "그리스도상",
+  "hill": "산",
+  "sea": "바다",
+  "sun": "해"
+ },
+ "note": "두 팔 벌린 그리스도상과 코르코바도·빵산, 노을 바다",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 6,
+  "thin_share": 0.001,
+  "small_region_share": 0.0,
+  "min_delta_e": 45.4,
+  "min_pair": "sky/statue",
+  "largest_color_share": 0.428,
+  "bottom_row_colors": [
+   "hill",
+   "sea"
+  ],
+  "bottom_row_runs": 2,
+  "per_color": {
+   "sky": {
+    "color": "#ff9fb0",
+    "px64": 1752,
+    "grains128": 7008,
+    "share": 0.428,
+    "regions": 2,
+    "largest_region_share": 0.97,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": false
+   },
+   "statue": {
+    "color": "#ffffff",
+    "px64": 341,
+    "grains128": 1364,
+    "share": 0.083,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   },
+   "hill": {
+    "color": "#3f9f6a",
+    "px64": 1544,
+    "grains128": 6176,
+    "share": 0.377,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "sea": {
+    "color": "#2f6fd6",
+    "px64": 251,
+    "grains128": 1004,
+    "share": 0.061,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "sun": {
+    "color": "#ffb34a",
+    "px64": 208,
+    "grains128": 832,
+    "share": 0.051,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

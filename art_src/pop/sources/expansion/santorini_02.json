@@ -1,0 +1,94 @@
+{
+ "stage": "santorini_02",
+ "destination": "santorini",
+ "subject": "windmill_gr",
+ "subject_ko": "풍차",
+ "subject_en": "Windmill",
+ "palette": {
+  "sky": "#7cc0f0",
+  "white": "#f8f5ff",
+  "thatch": "#8a4a2a",
+  "sail": "#e8c27a",
+  "cliff": "#e8885a"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "white": "흰 탑",
+  "thatch": "지붕·문",
+  "sail": "돛천",
+  "cliff": "절벽"
+ },
+ "note": "흰 원통 풍차와 원뿔 지붕, 삼각 돛천 6장, 절벽",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 13,
+  "thin_share": 0.012,
+  "small_region_share": 0.0,
+  "min_delta_e": 30.2,
+  "min_pair": "thatch/cliff",
+  "largest_color_share": 0.401,
+  "bottom_row_colors": [
+   "cliff"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#7cc0f0",
+    "px64": 1644,
+    "grains128": 6576,
+    "share": 0.401,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 21,
+    "pale": false
+   },
+   "white": {
+    "color": "#f8f5ff",
+    "px64": 1013,
+    "grains128": 4052,
+    "share": 0.247,
+    "regions": 3,
+    "largest_region_share": 0.705,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": true
+   },
+   "thatch": {
+    "color": "#8a4a2a",
+    "px64": 215,
+    "grains128": 860,
+    "share": 0.052,
+    "regions": 2,
+    "largest_region_share": 0.535,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": false
+   },
+   "sail": {
+    "color": "#e8c27a",
+    "px64": 464,
+    "grains128": 1856,
+    "share": 0.113,
+    "regions": 6,
+    "largest_region_share": 0.175,
+    "small_region_px": 0,
+    "thin_px": 10,
+    "pale": false
+   },
+   "cliff": {
+    "color": "#e8885a",
+    "px64": 760,
+    "grains128": 3040,
+    "share": 0.186,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

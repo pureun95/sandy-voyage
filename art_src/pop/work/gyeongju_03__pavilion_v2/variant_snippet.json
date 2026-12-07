@@ -1,0 +1,145 @@
+{
+	"pop_pavilion_v2": {
+		"subject_ko": "동궁과 월지 누각",
+		"_layout": "tests/art_staging/gyeongju_03__pavilion_v2/gyeongju_03__pavilion_v2_search_s13.json#gyeongju_03__pavilion_v2_c23 (Phase 2.4 pipeline, gyeongju_03__pavilion_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/gyeongju/gyeongju_03_pop_pavilion_v2_64.png",
+			"128": "res://assets/puzzles/gyeongju/gyeongju_03_pop_pavilion_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "sky",
+				"name_ko": "노을 하늘",
+				"color": "#f7b9c4"
+			},
+			{
+				"key": "roof",
+				"name_ko": "기와지붕",
+				"color": "#323a72"
+			},
+			{
+				"key": "wood",
+				"name_ko": "기둥·난간",
+				"color": "#d3443f"
+			},
+			{
+				"key": "light",
+				"name_ko": "불빛·석축",
+				"color": "#ffe08a"
+			},
+			{
+				"key": "pond",
+				"name_ko": "월지",
+				"color": "#2fa79c"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 5
+		},
+		"walls": [
+			[
+				0,
+				2
+			],
+			[
+				1,
+				3
+			],
+			[
+				2,
+				2
+			],
+			[
+				2,
+				3
+			]
+		],
+		"blocks": [
+			{
+				"id": "sk0",
+				"color": "sky",
+				"shape": "Lr",
+				"pos": [
+					3,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ro1",
+				"color": "roof",
+				"shape": "I2v",
+				"pos": [
+					5,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "wo2",
+				"color": "wood",
+				"shape": "Jr",
+				"pos": [
+					3,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "li3",
+				"color": "light",
+				"shape": "I3h",
+				"pos": [
+					0,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "po4",
+				"color": "pond",
+				"shape": "dot",
+				"pos": [
+					3,
+					4
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ro5",
+				"color": "roof",
+				"shape": "Jr",
+				"pos": [
+					5,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "po6",
+				"color": "pond",
+				"shape": "T",
+				"pos": [
+					0,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sk7",
+				"color": "sky",
+				"shape": "Lr",
+				"pos": [
+					6,
+					1
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

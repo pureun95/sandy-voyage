@@ -1,0 +1,95 @@
+{
+ "stage": "sydney_02",
+ "destination": "sydney",
+ "subject": "koala",
+ "subject_ko": "코알라",
+ "subject_en": "Koala",
+ "palette": {
+  "bg": "#a8dcb4",
+  "fur": "#9a9fb8",
+  "light": "#ffffff",
+  "nose": "#3a3a4a",
+  "leaf": "#4caf50"
+ },
+ "names_ko": {
+  "bg": "배경",
+  "fur": "털",
+  "light": "귀·배",
+  "nose": "코·나무",
+  "leaf": "유칼립투스"
+ },
+ "note": "나무를 안은 코알라, 큰 둥근 귀와 검은 코, 유칼립투스 잎",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 21,
+  "thin_share": 0.011,
+  "small_region_share": 0.0,
+  "min_delta_e": 33.0,
+  "min_pair": "bg/light",
+  "largest_color_share": 0.379,
+  "bottom_row_colors": [
+   "leaf",
+   "nose"
+  ],
+  "bottom_row_runs": 3,
+  "per_color": {
+   "bg": {
+    "color": "#a8dcb4",
+    "px64": 1553,
+    "grains128": 6212,
+    "share": 0.379,
+    "regions": 6,
+    "largest_region_share": 0.676,
+    "small_region_px": 0,
+    "thin_px": 27,
+    "pale": false
+   },
+   "fur": {
+    "color": "#9a9fb8",
+    "px64": 944,
+    "grains128": 3776,
+    "share": 0.23,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   },
+   "light": {
+    "color": "#ffffff",
+    "px64": 350,
+    "grains128": 1400,
+    "share": 0.085,
+    "regions": 3,
+    "largest_region_share": 0.703,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   },
+   "nose": {
+    "color": "#3a3a4a",
+    "px64": 326,
+    "grains128": 1304,
+    "share": 0.08,
+    "regions": 5,
+    "largest_region_share": 0.589,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   },
+   "leaf": {
+    "color": "#4caf50",
+    "px64": 923,
+    "grains128": 3692,
+    "share": 0.225,
+    "regions": 6,
+    "largest_region_share": 0.29,
+    "small_region_px": 0,
+    "thin_px": 14,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

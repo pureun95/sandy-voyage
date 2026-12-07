@@ -23,16 +23,13 @@ func _ready() -> void:
 	var c := TravelCatalog.continent(continent_id)
 	var save := App.save
 	var pr := TravelCatalog.continent_progress(save, continent_id)
-	var bg := ColorRect.new()
-	bg.color = UiKit.BG
-	bg.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	add_child(bg)
-	UiKit.top_bar(self, str(c.get("name_ko", "")), func(): back_requested.emit(),
-		UiKit.chip("%d/%d" % [pr.stamps, pr.total]), "%s · %d곳" % [c.get("name_en", ""), pr.total])
+	UiKit.background(self, Glass.theme_for("", continent_id))
+	UiKit.top_bar(self, Loc.continent(continent_id), func(): back_requested.emit(),
+		UiKit.chip("%d/%d" % [pr.stamps, pr.total]), Loc.t("cont.sub", [c.get("name_en", ""), pr.total]) if Loc.is_ko() else Loc.t("cont.sub", [Loc.continent(continent_id), pr.total]))
 
 	var cur := TravelCatalog.current_destination(save)
-	var map := MapView.region(c.map, Vector2(720, MAP_H))
-	map.position = Vector2(0, MAP_Y)
+	var map := MapView.region(c.map, Vector2(664 if UiKit.GLASS else 720, MAP_H))
+	map.position = Vector2(28 if UiKit.GLASS else 0, MAP_Y)
 	var list := TravelCatalog.in_continent(continent_id)
 	# Premium first so free / playable pins are drawn on top.
 	var ordered := list.filter(func(d): return d.access != "free" and not TravelCatalog.is_built(d.id))
@@ -42,15 +39,21 @@ func _ready() -> void:
 		if d.access != "free" and style == "unbuilt":
 			style = "premium"
 		map.pins.append({"lat": d.lat, "lon": d.lon, "big": d.access == "free" or TravelCatalog.is_built(d.id), "style": style})
+	if UiKit.GLASS:
+		var fr := Glass.surface("photo", Rect2(map.position - Vector2(10, 10), map.size + Vector2(20, 20)))
+		fr.set_param("ring", 8.0)
+		add_child(fr)
+		map.clip_contents = true
 	add_child(map)
 	_labels(map, ordered, cur)
-	var shade := ColorRect.new()
-	shade.color = UiKit.SHADOW
-	shade.position = Vector2(0, MAP_Y + MAP_H)
-	shade.size = Vector2(720, 6)
-	add_child(shade)
-	var legend := UiKit.label("■ 무료 · ▫ 여행 패스", 14, UiKit.TEXT_SOFT)
-	legend.position = Vector2(560, MAP_Y + MAP_H - 26)
+	if not UiKit.GLASS:
+		var shade := ColorRect.new()
+		shade.color = UiKit.SHADOW
+		shade.position = Vector2(0, MAP_Y + MAP_H)
+		shade.size = Vector2(720, 6)
+		add_child(shade)
+	var legend := UiKit.label(Loc.t("cont.legend") if UiKit.GLASS else Loc.t("cont.legend_classic"), 14, UiKit.TEXT_SOFT)
+	legend.position = Vector2(548 if UiKit.GLASS else 560, MAP_Y + MAP_H - 26)
 	add_child(legend)
 
 	_chips = HBoxContainer.new()
@@ -74,6 +77,7 @@ func _ready() -> void:
 	_grid.add_theme_constant_override("v_separation", 22)
 	pad.add_child(_grid)
 	_rebuild()
+	UiKit.fit_screen(self, "top")
 	if open_destination != "":
 		open_sheet(open_destination)
 
@@ -83,9 +87,7 @@ func _labels(map: MapView, list: Array, cur: String) -> void:
 	var shown := list.filter(func(d): return d.access == "free" or TravelCatalog.is_built(d.id))
 	for d in shown:
 		var p := map.point(d.lat, d.lon)
-		var l := UiKit.title(str(d.name_ko), 16, Color.WHITE if d.id == cur else UiKit.TEXT)
-		var sb := PixelBox.make(UiKit.ACCENT if d.id == cur else UiKit.PAPER, UiKit.RIM, Color.TRANSPARENT, Color.TRANSPARENT, 0.0, 2.0)
-		l.add_theme_stylebox_override("normal", sb)
+		var l := UiKit.map_label(Loc.dest(d.id), d.id == cur)
 		var sz := l.get_combined_minimum_size()
 		var r := Rect2(p + Vector2(16, -sz.y * 0.5), sz)
 		if r.end.x > map.size.x - 4:
@@ -108,15 +110,12 @@ func _rebuild() -> void:
 		"free": list.filter(func(d): return d.access == "free").size(),
 		"playable": list.filter(func(d): return _playable(d.id)).size(),
 	}
-	for spec in [["all", "전체"], ["free", "무료"], ["playable", "플레이 가능"]]:
+	for spec in [["all", Loc.t("cont.all")], ["free", Loc.t("cont.free")], ["playable", Loc.t("cont.playable")]]:
 		var key: String = spec[0]
 		var b := UiKit.px_button("%s %d" % [spec[1], counts[key]], func():
 			_filter = key
 			_rebuild(), "chip", 18)
-		if key == _filter:
-			b.add_theme_stylebox_override("normal", PixelBox.make(UiKit.TEXT, UiKit.TEXT, Color.TRANSPARENT, Color.TRANSPARENT, 0.0, 6.0))
-			for k in ["font_color", "font_hover_color", "font_pressed_color"]:
-				b.add_theme_color_override(k, Color.WHITE)
+		UiKit.select_chip(b, key == _filter)
 		_chips.add_child(b)
 	for ch in _grid.get_children():
 		ch.queue_free()
@@ -126,7 +125,7 @@ func _rebuild() -> void:
 	elif _filter == "playable":
 		shown = list.filter(func(d): return _playable(d.id))
 	if shown.is_empty():
-		_grid.add_child(UiKit.label("아직 떠날 수 있는 여행지가 없어요", 20, UiKit.TEXT_SOFT))
+		_grid.add_child(UiKit.label(Loc.t("cont.empty"), 20, UiKit.TEXT_SOFT))
 	for d in shown:
 		_grid.add_child(_card(d))
 
@@ -143,7 +142,7 @@ func _card(d: Dictionary) -> Control:
 	var card := UiKit.card_button(Vector2(212, 204), func(): open_sheet(d.id), d.id == cur)
 	# Premium cards show only the lock; free cards still to be made show their landmark.
 	var img := PostcardImage.create(TravelCatalog.cover_path(d.id), Vector2(188, 118),
-		str(d.subject_ko) if access else "", not (built and access))
+		Loc.landmark(d.id) if access else "", not (built and access))
 	img.position = Vector2(12, 12)
 	card.add_child(img)
 	if not access:
@@ -151,14 +150,14 @@ func _card(d: Dictionary) -> Control:
 		lock.position = Vector2(86, 50)
 		card.add_child(lock)
 	if d.id == cur:
-		var tag := UiKit.tag("여행 중", 14)
+		var tag := UiKit.tag(Loc.t("common.traveling"), 14)
 		tag.position = Vector2(18, 18)
 		card.add_child(tag)
 	if TravelCatalog.is_visited(save, d.id):
 		var st := StampMark.create("VISITED", 64, -14.0)
 		st.position = Vector2(136, 68)
 		card.add_child(st)
-	var nm := UiKit.title(str(d.name_ko), 20, UiKit.TEXT if built and access else UiKit.TEXT_SOFT)
+	var nm := UiKit.title(Loc.dest(d.id), 20, UiKit.TEXT if built and access else UiKit.TEXT_SOFT)
 	nm.position = Vector2(14, 136)
 	nm.size = Vector2(184, 30)
 	nm.clip_text = true
@@ -166,12 +165,12 @@ func _card(d: Dictionary) -> Control:
 	card.add_child(nm)
 	var status: Control
 	if not access:
-		status = UiKit.title("여행 패스", 13, Color("#b48a76"))
+		status = UiKit.title(Loc.t("common.travel_pass"), 13, UiKit.LOCKED.darkened(0.15))
 	elif not built:
-		status = UiKit.title("준비 중", 13, UiKit.TEXT_SOFT)
+		status = UiKit.title(Loc.t("common.coming_soon"), 13, UiKit.TEXT_SOFT)
 	else:
 		status = UiKit.pips(TravelCatalog.cleared_count(save, d.id))
-	var country := UiKit.label(str(d.country_ko), 14, UiKit.TEXT_SOFT)
+	var country := UiKit.label(Loc.country(d.id), 14, UiKit.TEXT_SOFT)
 	country.clip_text = true
 	country.custom_minimum_size = Vector2(10, 0)
 	country.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -191,3 +190,9 @@ func open_sheet(dest_id: String) -> void:
 	_sheet.stage_chosen.connect(func(sid): stage_chosen.emit(sid))
 	_sheet.album_requested.connect(func(): album_requested.emit(continent_id))
 	add_child(_sheet)
+
+
+## Android back (main.handle_back, after popups): previous screen.
+func go_back() -> String:
+	back_requested.emit()
+	return "screen"

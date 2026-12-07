@@ -1,0 +1,94 @@
+{
+ "stage": "giza_01",
+ "destination": "giza",
+ "subject": "pyramids",
+ "subject_ko": "피라미드",
+ "subject_en": "Pyramids",
+ "palette": {
+  "sky": "#8fd0ff",
+  "light": "#e8b04a",
+  "shadow": "#b0703a",
+  "desert": "#f6dca0",
+  "sun": "#ff6a3c"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "light": "피라미드",
+  "shadow": "그늘면",
+  "desert": "사막",
+  "sun": "해"
+ },
+ "note": "빛과 그늘 두 면으로 나뉜 피라미드 세 개, 사막과 해",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 8,
+  "thin_share": 0.006,
+  "small_region_share": 0.0,
+  "min_delta_e": 30.4,
+  "min_pair": "light/desert",
+  "largest_color_share": 0.415,
+  "bottom_row_colors": [
+   "desert"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#8fd0ff",
+    "px64": 1698,
+    "grains128": 6792,
+    "share": 0.415,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": true
+   },
+   "light": {
+    "color": "#e8b04a",
+    "px64": 863,
+    "grains128": 3452,
+    "share": 0.211,
+    "regions": 2,
+    "largest_region_share": 0.632,
+    "small_region_px": 0,
+    "thin_px": 8,
+    "pale": false
+   },
+   "shadow": {
+    "color": "#b0703a",
+    "px64": 415,
+    "grains128": 1660,
+    "share": 0.101,
+    "regions": 3,
+    "largest_region_share": 0.467,
+    "small_region_px": 0,
+    "thin_px": 13,
+    "pale": false
+   },
+   "desert": {
+    "color": "#f6dca0",
+    "px64": 912,
+    "grains128": 3648,
+    "share": 0.223,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "sun": {
+    "color": "#ff6a3c",
+    "px64": 208,
+    "grains128": 832,
+    "share": 0.051,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

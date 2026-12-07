@@ -1,0 +1,61 @@
+random plays ...
+sand mixing metrics ...
+{
+ "tag": "hawaii_01__surf_v2",
+ "release": "hawaii_01:pop_surf_mint",
+ "layout_from": "pop_surf_mint (release layout)",
+ "static_rule": "ok",
+ "validator_ok": true,
+ "new": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   3,
+   3,
+   5
+  ],
+  "seconds_med": 14.7166666666667,
+  "components_start": 14.0,
+  "speckle_30_50_80": [
+   0.014,
+   0.016,
+   0.011
+  ],
+  "small_share_30_50_80": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 51.0,
+  "capacity_equals_sand": true
+ },
+ "current": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   21,
+   30,
+   35
+  ],
+  "seconds_med": 28.3666666666667,
+  "components_start": 7.0,
+  "speckle_30_50_80": [
+   0.123,
+   0.123,
+   0.062
+  ],
+  "small_share_30_50_80": [
+   0.049,
+   0.054,
+   0.033
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 48.8,
+  "capacity_equals_sand": true
+ },
+ "layout_reusable": true,
+ "verdict": "release layout fits this art (still needs a person to play it)"
+}

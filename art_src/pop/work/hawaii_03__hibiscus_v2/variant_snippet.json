@@ -1,0 +1,123 @@
+{
+	"pop_hibiscus_v2": {
+		"subject_ko": "히비스커스",
+		"_layout": "pop_hibiscus (release layout) (Phase 2.4 pipeline, hawaii_03__hibiscus_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/hawaii/hawaii_03_pop_hibiscus_v2_64.png",
+			"128": "res://assets/puzzles/hawaii/hawaii_03_pop_hibiscus_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "sky",
+				"name_ko": "하늘",
+				"color": "#74ccfb"
+			},
+			{
+				"key": "sea",
+				"name_ko": "바다",
+				"color": "#2a72dc"
+			},
+			{
+				"key": "petal",
+				"name_ko": "꽃잎",
+				"color": "#ff4f86"
+			},
+			{
+				"key": "leaf",
+				"name_ko": "잎",
+				"color": "#33c25e"
+			},
+			{
+				"key": "center",
+				"name_ko": "꽃술",
+				"color": "#ffd45a"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 5
+		},
+		"walls": [
+			[
+				5,
+				3
+			]
+		],
+		"blocks": [
+			{
+				"id": "sk0",
+				"color": "sky",
+				"shape": "I3h",
+				"pos": [
+					4,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "se1",
+				"color": "sea",
+				"shape": "I2v",
+				"pos": [
+					1,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "pe2",
+				"color": "petal",
+				"shape": "dot",
+				"pos": [
+					1,
+					4
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "le3",
+				"color": "leaf",
+				"shape": "I2h",
+				"pos": [
+					0,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ce4",
+				"color": "center",
+				"shape": "I2h",
+				"pos": [
+					6,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "pe5",
+				"color": "petal",
+				"shape": "T",
+				"pos": [
+					2,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sk6",
+				"color": "sky",
+				"shape": "I3h",
+				"pos": [
+					5,
+					1
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

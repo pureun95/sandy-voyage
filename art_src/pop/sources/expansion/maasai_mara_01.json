@@ -1,0 +1,94 @@
+{
+ "stage": "maasai_mara_01",
+ "destination": "maasai_mara",
+ "subject": "giraffe",
+ "subject_ko": "기린",
+ "subject_en": "Giraffe",
+ "palette": {
+  "sky": "#9fd3ff",
+  "coat": "#f2b84a",
+  "spot": "#a8582a",
+  "tree": "#3f8f4a",
+  "grass": "#c9d86a"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "coat": "기린",
+  "spot": "무늬·나무줄기",
+  "tree": "아카시아",
+  "grass": "초원"
+ },
+ "note": "긴 목에 사각 무늬 기린, 아카시아, 노란 초원",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 17,
+  "thin_share": 0.009,
+  "small_region_share": 0.0,
+  "min_delta_e": 32.9,
+  "min_pair": "coat/grass",
+  "largest_color_share": 0.445,
+  "bottom_row_colors": [
+   "grass"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1824,
+    "grains128": 7296,
+    "share": 0.445,
+    "regions": 3,
+    "largest_region_share": 0.754,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": true
+   },
+   "coat": {
+    "color": "#f2b84a",
+    "px64": 609,
+    "grains128": 2436,
+    "share": 0.149,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": false
+   },
+   "spot": {
+    "color": "#a8582a",
+    "px64": 220,
+    "grains128": 880,
+    "share": 0.054,
+    "regions": 10,
+    "largest_region_share": 0.382,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "tree": {
+    "color": "#3f8f4a",
+    "px64": 476,
+    "grains128": 1904,
+    "share": 0.116,
+    "regions": 2,
+    "largest_region_share": 0.607,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "grass": {
+    "color": "#c9d86a",
+    "px64": 967,
+    "grains128": 3868,
+    "share": 0.236,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 16,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

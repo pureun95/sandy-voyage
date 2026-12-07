@@ -1,0 +1,123 @@
+{
+	"pop_blossom_v2": {
+		"subject_ko": "벚꽃나무",
+		"_layout": "pop_blossom (release layout) (Phase 2.4 pipeline, fuji_01__blossom_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/fuji/fuji_01_pop_blossom_v2_64.png",
+			"128": "res://assets/puzzles/fuji/fuji_01_pop_blossom_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "sky",
+				"name_ko": "하늘",
+				"color": "#7cc6fc"
+			},
+			{
+				"key": "blossom",
+				"name_ko": "벚꽃",
+				"color": "#ff9cc8"
+			},
+			{
+				"key": "trunk",
+				"name_ko": "줄기",
+				"color": "#8a573a"
+			},
+			{
+				"key": "grass",
+				"name_ko": "잔디",
+				"color": "#5fc85c"
+			},
+			{
+				"key": "path",
+				"name_ko": "꽃길",
+				"color": "#f8dc8e"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 5
+		},
+		"walls": [
+			[
+				0,
+				4
+			]
+		],
+		"blocks": [
+			{
+				"id": "sk0",
+				"color": "sky",
+				"shape": "I2v",
+				"pos": [
+					1,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "bl1",
+				"color": "blossom",
+				"shape": "T",
+				"pos": [
+					2,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "tr2",
+				"color": "trunk",
+				"shape": "O",
+				"pos": [
+					6,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "gr3",
+				"color": "grass",
+				"shape": "I3v",
+				"pos": [
+					5,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "pa4",
+				"color": "path",
+				"shape": "dot",
+				"pos": [
+					7,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sk5",
+				"color": "sky",
+				"shape": "dot",
+				"pos": [
+					4,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "bl6",
+				"color": "blossom",
+				"shape": "dot",
+				"pos": [
+					1,
+					3
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

@@ -1,0 +1,127 @@
+{
+	"pop_bus_v2": {
+		"subject_ko": "이층버스",
+		"_layout": "tests/art_staging/london_02__bus_v2/london_02__bus_v2_search_s14.json#london_02__bus_v2_c06 (Phase 2.4 pipeline, london_02__bus_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/london/london_02_pop_bus_v2_64.png",
+			"128": "res://assets/puzzles/london/london_02_pop_bus_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "sky",
+				"name_ko": "하늘",
+				"color": "#8ccaff"
+			},
+			{
+				"key": "bus",
+				"name_ko": "버스",
+				"color": "#e53935"
+			},
+			{
+				"key": "window",
+				"name_ko": "창·불빛",
+				"color": "#fff1b0"
+			},
+			{
+				"key": "dark",
+				"name_ko": "바퀴",
+				"color": "#262a3f"
+			},
+			{
+				"key": "road",
+				"name_ko": "도로·건물",
+				"color": "#6f7590"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 5
+		},
+		"walls": [
+			[
+				4,
+				4
+			],
+			[
+				7,
+				2
+			]
+		],
+		"blocks": [
+			{
+				"id": "sk0",
+				"color": "sky",
+				"shape": "I2v",
+				"pos": [
+					1,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "bu1",
+				"color": "bus",
+				"shape": "O",
+				"pos": [
+					1,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "wi2",
+				"color": "window",
+				"shape": "Lr",
+				"pos": [
+					3,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "da3",
+				"color": "dark",
+				"shape": "Lr",
+				"pos": [
+					4,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ro4",
+				"color": "road",
+				"shape": "Jr",
+				"pos": [
+					1,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "bu5",
+				"color": "bus",
+				"shape": "Lr",
+				"pos": [
+					6,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "wi6",
+				"color": "window",
+				"shape": "Jr",
+				"pos": [
+					5,
+					3
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

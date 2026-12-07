@@ -1,0 +1,94 @@
+{
+ "stage": "machu_picchu_03",
+ "destination": "machu_picchu",
+ "subject": "textile",
+ "subject_ko": "전통 직물",
+ "subject_en": "Andean Textile",
+ "palette": {
+  "red": "#d9343a",
+  "orange": "#ff9a3c",
+  "yellow": "#ffd23a",
+  "magenta": "#c8327a",
+  "teal": "#2fae9a"
+ },
+ "names_ko": {
+  "red": "빨강",
+  "orange": "주황",
+  "yellow": "노랑",
+  "magenta": "자홍",
+  "teal": "청록"
+ },
+ "note": "안데스 직물의 다이아몬드와 지그재그 띠, 굵은 5색 면",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 16,
+  "thin_share": 0.023,
+  "small_region_share": 0.0,
+  "min_delta_e": 34.5,
+  "min_pair": "orange/yellow",
+  "largest_color_share": 0.414,
+  "bottom_row_colors": [
+   "teal"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "red": {
+    "color": "#d9343a",
+    "px64": 1696,
+    "grains128": 6784,
+    "share": 0.414,
+    "regions": 4,
+    "largest_region_share": 0.481,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": false
+   },
+   "orange": {
+    "color": "#ff9a3c",
+    "px64": 576,
+    "grains128": 2304,
+    "share": 0.141,
+    "regions": 2,
+    "largest_region_share": 0.667,
+    "small_region_px": 0,
+    "thin_px": 18,
+    "pale": false
+   },
+   "yellow": {
+    "color": "#ffd23a",
+    "px64": 696,
+    "grains128": 2784,
+    "share": 0.17,
+    "regions": 2,
+    "largest_region_share": 0.701,
+    "small_region_px": 0,
+    "thin_px": 39,
+    "pale": false
+   },
+   "magenta": {
+    "color": "#c8327a",
+    "px64": 360,
+    "grains128": 1440,
+    "share": 0.088,
+    "regions": 6,
+    "largest_region_share": 0.533,
+    "small_region_px": 0,
+    "thin_px": 31,
+    "pale": false
+   },
+   "teal": {
+    "color": "#2fae9a",
+    "px64": 768,
+    "grains128": 3072,
+    "share": 0.188,
+    "regions": 2,
+    "largest_region_share": 0.5,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

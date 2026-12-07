@@ -1,0 +1,61 @@
+random plays ...
+sand mixing metrics ...
+{
+ "tag": "london_03__bigben_v2",
+ "release": "london_03:pop_bigben",
+ "layout_from": "pop_bigben (release layout)",
+ "static_rule": "ok",
+ "validator_ok": true,
+ "new": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   45,
+   59,
+   79
+  ],
+  "seconds_med": 32.1333333333333,
+  "components_start": 28.0,
+  "speckle_30_50_80": [
+   0.231,
+   0.258,
+   0.193
+  ],
+  "small_share_30_50_80": [
+   0.105,
+   0.156,
+   0.1
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 39.8,
+  "capacity_equals_sand": true
+ },
+ "current": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   32,
+   41,
+   52
+  ],
+  "seconds_med": 31.55,
+  "components_start": 10.0,
+  "speckle_30_50_80": [
+   0.139,
+   0.201,
+   0.18
+  ],
+  "small_share_30_50_80": [
+   0.059,
+   0.109,
+   0.111
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 29.9,
+  "capacity_equals_sand": true
+ },
+ "layout_reusable": true,
+ "verdict": "release layout fits this art (still needs a person to play it)"
+}

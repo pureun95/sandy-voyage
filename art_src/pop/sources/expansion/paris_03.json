@@ -1,0 +1,94 @@
+{
+ "stage": "paris_03",
+ "destination": "paris",
+ "subject": "arc_triomphe",
+ "subject_ko": "개선문",
+ "subject_en": "Arc de Triomphe",
+ "palette": {
+  "sky": "#ff9a6a",
+  "stone": "#f2e2c0",
+  "shade": "#4a3a6a",
+  "road": "#8d93b0",
+  "tree": "#5fbf6a"
+ },
+ "names_ko": {
+  "sky": "노을",
+  "stone": "석조",
+  "shade": "아치 그늘",
+  "road": "광장",
+  "tree": "가로수"
+ },
+ "note": "굵은 사각 석조와 큰 아치, 처마 띠, 부조 자리",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 10,
+  "thin_share": 0.002,
+  "small_region_share": 0.0,
+  "min_delta_e": 37.5,
+  "min_pair": "shade/road",
+  "largest_color_share": 0.309,
+  "bottom_row_colors": [
+   "road"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#ff9a6a",
+    "px64": 1266,
+    "grains128": 5064,
+    "share": 0.309,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "stone": {
+    "color": "#f2e2c0",
+    "px64": 1180,
+    "grains128": 4720,
+    "share": 0.288,
+    "regions": 2,
+    "largest_region_share": 0.78,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": true
+   },
+   "shade": {
+    "color": "#4a3a6a",
+    "px64": 520,
+    "grains128": 2080,
+    "share": 0.127,
+    "regions": 4,
+    "largest_region_share": 0.708,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "road": {
+    "color": "#8d93b0",
+    "px64": 688,
+    "grains128": 2752,
+    "share": 0.168,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "tree": {
+    "color": "#5fbf6a",
+    "px64": 442,
+    "grains128": 1768,
+    "share": 0.108,
+    "regions": 2,
+    "largest_region_share": 0.5,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

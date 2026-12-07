@@ -1,0 +1,94 @@
+{
+ "stage": "maasai_mara_02",
+ "destination": "maasai_mara",
+ "subject": "lion",
+ "subject_ko": "사자",
+ "subject_en": "Lion",
+ "palette": {
+  "sky": "#9fd3ff",
+  "body": "#e8a54a",
+  "mane": "#b5582a",
+  "grass": "#6cbf5a",
+  "rock": "#8a7ab8"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "body": "사자",
+  "mane": "갈기",
+  "grass": "초원",
+  "rock": "바위"
+ },
+ "note": "바위 위의 사자, 둥근 갈기와 얼굴, 꼬리털",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 11,
+  "thin_share": 0.002,
+  "small_region_share": 0.0,
+  "min_delta_e": 33.0,
+  "min_pair": "body/mane",
+  "largest_color_share": 0.436,
+  "bottom_row_colors": [
+   "grass"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1785,
+    "grains128": 7140,
+    "share": 0.436,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": true
+   },
+   "body": {
+    "color": "#e8a54a",
+    "px64": 777,
+    "grains128": 3108,
+    "share": 0.19,
+    "regions": 3,
+    "largest_region_share": 0.58,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "mane": {
+    "color": "#b5582a",
+    "px64": 422,
+    "grains128": 1688,
+    "share": 0.103,
+    "regions": 3,
+    "largest_region_share": 0.929,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "grass": {
+    "color": "#6cbf5a",
+    "px64": 895,
+    "grains128": 3580,
+    "share": 0.219,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "rock": {
+    "color": "#8a7ab8",
+    "px64": 217,
+    "grains128": 868,
+    "share": 0.053,
+    "regions": 3,
+    "largest_region_share": 0.673,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

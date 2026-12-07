@@ -1,0 +1,6 @@
+C:/Users/Blue/Desktop/Reun/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . -s res://tests/check_layout_static.gd -- --extra=res://tests/art_staging/hawaii_03__hibiscus_v2/hawaii_03__hibiscus_v2.json
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+STATIC hawaii_03__hibiscus_v2 ok
+
+--- stderr

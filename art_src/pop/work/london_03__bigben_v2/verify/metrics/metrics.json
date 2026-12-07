@@ -1,0 +1,872 @@
+{
+	"london_03:pop_bigben": {
+		"id": "london_03:pop_bigben",
+		"runs": [
+			{
+				"drags": 43,
+				"seconds": 32.4,
+				"seed": -1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 10,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.872,
+						"original": 1.0,
+						"ready_blocks": 2,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.009
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 347,
+						"drags": 13,
+						"grains": 11462,
+						"intake_colors": 3,
+						"intake_runs": 16,
+						"largest": 0.724,
+						"original": 0.59,
+						"ready_blocks": 0,
+						"seconds": 9.2,
+						"small_share": 0.054,
+						"speckle": 0.135
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 575,
+						"drags": 20,
+						"grains": 8190,
+						"intake_colors": 5,
+						"intake_runs": 21,
+						"largest": 0.563,
+						"original": 0.59,
+						"ready_blocks": 0,
+						"seconds": 16.1,
+						"small_share": 0.135,
+						"speckle": 0.227
+					},
+					"80": {
+						"collected": 0.801,
+						"components": 39,
+						"drags": 33,
+						"grains": 3268,
+						"intake_colors": 3,
+						"intake_runs": 18,
+						"largest": 0.851,
+						"original": 0.696,
+						"ready_blocks": 0,
+						"seconds": 27.6,
+						"small_share": 0.013,
+						"speckle": 0.047
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.939,
+				"wall_ms": 6225
+			},
+			{
+				"drags": 48,
+				"seconds": 31.5,
+				"seed": 0,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 10,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.872,
+						"original": 1.0,
+						"ready_blocks": 2,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.009
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 406,
+						"drags": 4,
+						"grains": 11464,
+						"intake_colors": 3,
+						"intake_runs": 20,
+						"largest": 0.737,
+						"original": 0.584,
+						"ready_blocks": 0,
+						"seconds": 8.9,
+						"small_share": 0.066,
+						"speckle": 0.146
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 428,
+						"drags": 23,
+						"grains": 8187,
+						"intake_colors": 3,
+						"intake_runs": 7,
+						"largest": 0.589,
+						"original": 0.546,
+						"ready_blocks": 0,
+						"seconds": 17.3,
+						"small_share": 0.09,
+						"speckle": 0.183
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 457,
+						"drags": 32,
+						"grains": 3276,
+						"intake_colors": 4,
+						"intake_runs": 22,
+						"largest": 0.573,
+						"original": 0.076,
+						"ready_blocks": 2,
+						"seconds": 26.3,
+						"small_share": 0.247,
+						"speckle": 0.367
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.85,
+				"wall_ms": 5749
+			},
+			{
+				"drags": 45,
+				"seconds": 31.6,
+				"seed": 1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 10,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.872,
+						"original": 1.0,
+						"ready_blocks": 2,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.009
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 406,
+						"drags": 4,
+						"grains": 11464,
+						"intake_colors": 3,
+						"intake_runs": 20,
+						"largest": 0.737,
+						"original": 0.584,
+						"ready_blocks": 0,
+						"seconds": 8.9,
+						"small_share": 0.066,
+						"speckle": 0.146
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 428,
+						"drags": 23,
+						"grains": 8187,
+						"intake_colors": 3,
+						"intake_runs": 7,
+						"largest": 0.589,
+						"original": 0.546,
+						"ready_blocks": 0,
+						"seconds": 17.3,
+						"small_share": 0.09,
+						"speckle": 0.183
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 457,
+						"drags": 32,
+						"grains": 3276,
+						"intake_colors": 4,
+						"intake_runs": 22,
+						"largest": 0.573,
+						"original": 0.076,
+						"ready_blocks": 2,
+						"seconds": 26.3,
+						"small_share": 0.247,
+						"speckle": 0.367
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.813,
+				"wall_ms": 5667
+			},
+			{
+				"drags": 38,
+				"seconds": 31.9,
+				"seed": 2,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 10,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.872,
+						"original": 1.0,
+						"ready_blocks": 2,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.009
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 347,
+						"drags": 13,
+						"grains": 11462,
+						"intake_colors": 3,
+						"intake_runs": 16,
+						"largest": 0.724,
+						"original": 0.59,
+						"ready_blocks": 0,
+						"seconds": 9.2,
+						"small_share": 0.054,
+						"speckle": 0.135
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 575,
+						"drags": 20,
+						"grains": 8190,
+						"intake_colors": 5,
+						"intake_runs": 21,
+						"largest": 0.563,
+						"original": 0.59,
+						"ready_blocks": 0,
+						"seconds": 16.1,
+						"small_share": 0.135,
+						"speckle": 0.227
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 40,
+						"drags": 31,
+						"grains": 3273,
+						"intake_colors": 3,
+						"intake_runs": 23,
+						"largest": 0.844,
+						"original": 0.672,
+						"ready_blocks": 0,
+						"seconds": 26.7,
+						"small_share": 0.015,
+						"speckle": 0.053
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.914,
+				"wall_ms": 5986
+			},
+			{
+				"drags": 39,
+				"seconds": 30.3,
+				"seed": 3,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 10,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.872,
+						"original": 1.0,
+						"ready_blocks": 2,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.009
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 347,
+						"drags": 13,
+						"grains": 11462,
+						"intake_colors": 3,
+						"intake_runs": 16,
+						"largest": 0.724,
+						"original": 0.59,
+						"ready_blocks": 0,
+						"seconds": 9.2,
+						"small_share": 0.054,
+						"speckle": 0.135
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 432,
+						"drags": 20,
+						"grains": 8190,
+						"intake_colors": 5,
+						"intake_runs": 21,
+						"largest": 0.563,
+						"original": 0.579,
+						"ready_blocks": 0,
+						"seconds": 16.1,
+						"small_share": 0.097,
+						"speckle": 0.185
+					},
+					"80": {
+						"collected": 0.801,
+						"components": 61,
+						"drags": 30,
+						"grains": 3268,
+						"intake_colors": 3,
+						"intake_runs": 18,
+						"largest": 0.941,
+						"original": 0.688,
+						"ready_blocks": 0,
+						"seconds": 26.1,
+						"small_share": 0.034,
+						"speckle": 0.066
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.069,
+				"wall_ms": 5950
+			}
+		],
+		"static": {
+			"album": "res://assets/destinations/Sandy_Voyage_Assets_v2/london_album_1024.png",
+			"capacity": {
+				"clock": 1168,
+				"night": 8880,
+				"river": 2820,
+				"roof": 1244,
+				"tower": 2272
+			},
+			"capacity_equals_sand": true,
+			"colors": 5,
+			"errors": [],
+			"min_delta_e": 29.9,
+			"min_pair": "tower/clock",
+			"puzzle": "res://assets/puzzles/london/london_03_pop_bigben_128.png",
+			"sand": {
+				"clock": 1168,
+				"night": 8880,
+				"river": 2820,
+				"roof": 1244,
+				"tower": 2272
+			},
+			"total": 16384
+		},
+		"summary": {
+			"at": {
+				"0": {
+					"collected": 0.0,
+					"components": 10.0,
+					"drags": 0.0,
+					"grains": 16384.0,
+					"intake_colors": 1.0,
+					"intake_runs": 1.0,
+					"largest": 0.872,
+					"original": 1.0,
+					"ready_blocks": 2.0,
+					"seconds": 0.0,
+					"small_share": 0.0,
+					"speckle": 0.009
+				},
+				"30": {
+					"collected": 0.3,
+					"components": 370.6,
+					"drags": 9.4,
+					"grains": 11462.8,
+					"intake_colors": 3.0,
+					"intake_runs": 17.6,
+					"largest": 0.729,
+					"original": 0.588,
+					"ready_blocks": 0.0,
+					"seconds": 9.08,
+					"small_share": 0.059,
+					"speckle": 0.139
+				},
+				"50": {
+					"collected": 0.5,
+					"components": 487.6,
+					"drags": 21.2,
+					"grains": 8188.8,
+					"intake_colors": 4.2,
+					"intake_runs": 15.4,
+					"largest": 0.573,
+					"original": 0.57,
+					"ready_blocks": 0.0,
+					"seconds": 16.58,
+					"small_share": 0.109,
+					"speckle": 0.201
+				},
+				"80": {
+					"collected": 0.8,
+					"components": 210.8,
+					"drags": 31.6,
+					"grains": 3272.2,
+					"intake_colors": 3.4,
+					"intake_runs": 20.6,
+					"largest": 0.756,
+					"original": 0.442,
+					"ready_blocks": 0.8,
+					"seconds": 26.6,
+					"small_share": 0.111,
+					"speckle": 0.18
+				}
+			},
+			"cleared": 5,
+			"drags": [
+				43,
+				48,
+				45,
+				38,
+				39
+			],
+			"runs": 5,
+			"seconds": [
+				32.4,
+				31.5,
+				31.6,
+				31.9,
+				30.3
+			]
+		}
+	},
+	"london_03__bigben_v2": {
+		"id": "london_03__bigben_v2",
+		"runs": [
+			{
+				"drags": 48,
+				"seconds": 30.2,
+				"seed": -1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 28,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.645,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.017
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 649,
+						"drags": 16,
+						"grains": 11468,
+						"intake_colors": 4,
+						"intake_runs": 13,
+						"largest": 0.427,
+						"original": 0.292,
+						"ready_blocks": 3,
+						"seconds": 8.8,
+						"small_share": 0.104,
+						"speckle": 0.231
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 788,
+						"drags": 20,
+						"grains": 8191,
+						"intake_colors": 4,
+						"intake_runs": 9,
+						"largest": 0.531,
+						"original": 0.182,
+						"ready_blocks": 0,
+						"seconds": 15.1,
+						"small_share": 0.194,
+						"speckle": 0.322
+					},
+					"80": {
+						"collected": 0.801,
+						"components": 147,
+						"drags": 38,
+						"grains": 3268,
+						"intake_colors": 2,
+						"intake_runs": 16,
+						"largest": 0.702,
+						"original": 0.047,
+						"ready_blocks": 2,
+						"seconds": 24.6,
+						"small_share": 0.088,
+						"speckle": 0.137
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.078,
+				"wall_ms": 6158
+			},
+			{
+				"drags": 35,
+				"seconds": 28.7,
+				"seed": 0,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 28,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.645,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.017
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 649,
+						"drags": 16,
+						"grains": 11468,
+						"intake_colors": 4,
+						"intake_runs": 13,
+						"largest": 0.427,
+						"original": 0.292,
+						"ready_blocks": 3,
+						"seconds": 8.8,
+						"small_share": 0.104,
+						"speckle": 0.231
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 770,
+						"drags": 19,
+						"grains": 8192,
+						"intake_colors": 3,
+						"intake_runs": 10,
+						"largest": 0.492,
+						"original": 0.178,
+						"ready_blocks": 1,
+						"seconds": 14.8,
+						"small_share": 0.185,
+						"speckle": 0.314
+					},
+					"80": {
+						"collected": 0.801,
+						"components": 283,
+						"drags": 27,
+						"grains": 3267,
+						"intake_colors": 3,
+						"intake_runs": 21,
+						"largest": 0.606,
+						"original": 0.039,
+						"ready_blocks": 0,
+						"seconds": 24.1,
+						"small_share": 0.16,
+						"speckle": 0.259
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.103,
+				"wall_ms": 5709
+			},
+			{
+				"drags": 40,
+				"seconds": 27.7,
+				"seed": 1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 28,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.645,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.017
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 649,
+						"drags": 16,
+						"grains": 11468,
+						"intake_colors": 4,
+						"intake_runs": 13,
+						"largest": 0.427,
+						"original": 0.292,
+						"ready_blocks": 3,
+						"seconds": 8.8,
+						"small_share": 0.104,
+						"speckle": 0.231
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 710,
+						"drags": 26,
+						"grains": 8186,
+						"intake_colors": 4,
+						"intake_runs": 19,
+						"largest": 0.344,
+						"original": 0.159,
+						"ready_blocks": 1,
+						"seconds": 14.8,
+						"small_share": 0.152,
+						"speckle": 0.264
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 316,
+						"drags": 30,
+						"grains": 3274,
+						"intake_colors": 3,
+						"intake_runs": 23,
+						"largest": 0.547,
+						"original": 0.034,
+						"ready_blocks": 0,
+						"seconds": 23.1,
+						"small_share": 0.205,
+						"speckle": 0.271
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.277,
+				"wall_ms": 5821
+			},
+			{
+				"drags": 38,
+				"seconds": 27.9,
+				"seed": 2,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 28,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.645,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.017
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 649,
+						"drags": 16,
+						"grains": 11468,
+						"intake_colors": 4,
+						"intake_runs": 13,
+						"largest": 0.427,
+						"original": 0.292,
+						"ready_blocks": 3,
+						"seconds": 8.8,
+						"small_share": 0.104,
+						"speckle": 0.231
+					},
+					"50": {
+						"collected": 0.501,
+						"components": 735,
+						"drags": 26,
+						"grains": 8173,
+						"intake_colors": 3,
+						"intake_runs": 8,
+						"largest": 0.503,
+						"original": 0.179,
+						"ready_blocks": 0,
+						"seconds": 15.2,
+						"small_share": 0.179,
+						"speckle": 0.3
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 182,
+						"drags": 30,
+						"grains": 3271,
+						"intake_colors": 2,
+						"intake_runs": 10,
+						"largest": 0.535,
+						"original": 0.036,
+						"ready_blocks": 1,
+						"seconds": 22.8,
+						"small_share": 0.11,
+						"speckle": 0.157
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.206,
+				"wall_ms": 5694
+			},
+			{
+				"drags": 41,
+				"seconds": 27.6,
+				"seed": 3,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 28,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.645,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.017
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 649,
+						"drags": 16,
+						"grains": 11468,
+						"intake_colors": 4,
+						"intake_runs": 13,
+						"largest": 0.427,
+						"original": 0.292,
+						"ready_blocks": 3,
+						"seconds": 8.8,
+						"small_share": 0.104,
+						"speckle": 0.231
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 712,
+						"drags": 22,
+						"grains": 8190,
+						"intake_colors": 3,
+						"intake_runs": 8,
+						"largest": 0.506,
+						"original": 0.169,
+						"ready_blocks": 1,
+						"seconds": 14.9,
+						"small_share": 0.169,
+						"speckle": 0.292
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 504,
+						"drags": 28,
+						"grains": 3273,
+						"intake_colors": 4,
+						"intake_runs": 34,
+						"largest": 0.41,
+						"original": 0.047,
+						"ready_blocks": 2,
+						"seconds": 23.1,
+						"small_share": 0.269,
+						"speckle": 0.399
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.227,
+				"wall_ms": 5661
+			}
+		],
+		"static": {
+			"album": "res://assets/destinations/Sandy_Voyage_Assets_v2/london_album_1024.png",
+			"capacity": {
+				"clock": 1320,
+				"night": 6376,
+				"river": 2576,
+				"roof": 3816,
+				"tower": 2296
+			},
+			"capacity_equals_sand": true,
+			"colors": 5,
+			"errors": [],
+			"min_delta_e": 39.8,
+			"min_pair": "night/roof",
+			"puzzle": "res://tests/art_staging/london_03__bigben_v2/london_03__bigben_v2_128.png",
+			"sand": {
+				"clock": 1320,
+				"night": 6376,
+				"river": 2576,
+				"roof": 3816,
+				"tower": 2296
+			},
+			"total": 16384
+		},
+		"summary": {
+			"at": {
+				"0": {
+					"collected": 0.0,
+					"components": 28.0,
+					"drags": 0.0,
+					"grains": 16384.0,
+					"intake_colors": 1.0,
+					"intake_runs": 1.0,
+					"largest": 0.645,
+					"original": 1.0,
+					"ready_blocks": 0.0,
+					"seconds": 0.0,
+					"small_share": 0.0,
+					"speckle": 0.017
+				},
+				"30": {
+					"collected": 0.3,
+					"components": 649.0,
+					"drags": 16.0,
+					"grains": 11468.0,
+					"intake_colors": 4.0,
+					"intake_runs": 13.0,
+					"largest": 0.427,
+					"original": 0.292,
+					"ready_blocks": 3.0,
+					"seconds": 8.8,
+					"small_share": 0.104,
+					"speckle": 0.231
+				},
+				"50": {
+					"collected": 0.5,
+					"components": 743.0,
+					"drags": 22.6,
+					"grains": 8186.4,
+					"intake_colors": 3.4,
+					"intake_runs": 10.8,
+					"largest": 0.475,
+					"original": 0.173,
+					"ready_blocks": 0.6,
+					"seconds": 14.96,
+					"small_share": 0.176,
+					"speckle": 0.298
+				},
+				"80": {
+					"collected": 0.8,
+					"components": 286.4,
+					"drags": 30.6,
+					"grains": 3270.6,
+					"intake_colors": 2.8,
+					"intake_runs": 20.8,
+					"largest": 0.56,
+					"original": 0.041,
+					"ready_blocks": 1.0,
+					"seconds": 23.54,
+					"small_share": 0.166,
+					"speckle": 0.245
+				}
+			},
+			"cleared": 5,
+			"drags": [
+				48,
+				35,
+				40,
+				38,
+				41
+			],
+			"runs": 5,
+			"seconds": [
+				30.2,
+				28.7,
+				27.7,
+				27.9,
+				27.6
+			]
+		}
+	}
+}

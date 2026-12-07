@@ -1,0 +1,7 @@
+C:/Users/Blue/Desktop/Reun/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . -s res://tests/compare_layouts.gd -- --extra=res://tests/art_staging/london_03__bigben_v2/london_03__bigben_v2.json --stages=london_03__bigben_v2,london_03:pop_bigben --runs=24 --cap=400
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LAYOUT london_03__bigben_v2 {"avg_choices_per_decision":1.48,"avg_isolated_blocks":0.36,"avg_mobility":6.6,"blocked_decision_ratio":0.207,"board":"8x5","free_cells":17,"max_isolated_blocks":3,"min_mobility":2,"not_cleared":{},"policy":{"blocked":7,"choices":38,"decisions":28,"drags":48,"isolated":8,"isolated_max":3,"min_mobility":2,"mobility":191,"seconds":30.1666666666667,"status":"cleared"},"random_cleared":24,"random_drags_min_med_max":[34,40,55],"random_runs":24,"random_seconds_med":28.1666666666667}
+LAYOUT london_03:pop_bigben {"avg_choices_per_decision":0.89,"avg_isolated_blocks":0.85,"avg_mobility":7.0,"blocked_decision_ratio":0.424,"board":"8x5","free_cells":16,"max_isolated_blocks":3,"min_mobility":1,"not_cleared":{},"policy":{"blocked":10,"choices":15,"decisions":19,"drags":43,"isolated":24,"isolated_max":3,"min_mobility":2,"mobility":116,"seconds":32.35,"status":"cleared"},"random_cleared":24,"random_drags_min_med_max":[32,41,52],"random_runs":24,"random_seconds_med":31.55}
+
+--- stderr

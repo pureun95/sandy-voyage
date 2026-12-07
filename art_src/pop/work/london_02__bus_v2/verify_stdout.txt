@@ -1,0 +1,61 @@
+random plays ...
+sand mixing metrics ...
+{
+ "tag": "london_02__bus_v2",
+ "release": "london_02:pop_bus",
+ "layout_from": "pop_bus (release layout)",
+ "static_rule": "ok",
+ "validator_ok": true,
+ "new": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   38,
+   46,
+   55
+  ],
+  "seconds_med": 28.85,
+  "components_start": 32.0,
+  "speckle_30_50_80": [
+   0.318,
+   0.276,
+   0.22
+  ],
+  "small_share_30_50_80": [
+   0.163,
+   0.15,
+   0.136
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 32.1,
+  "capacity_equals_sand": true
+ },
+ "current": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   21,
+   33,
+   43
+  ],
+  "seconds_med": 28.6833333333333,
+  "components_start": 8.0,
+  "speckle_30_50_80": [
+   0.169,
+   0.24,
+   0.094
+  ],
+  "small_share_30_50_80": [
+   0.065,
+   0.119,
+   0.044
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 32.1,
+  "capacity_equals_sand": true
+ },
+ "layout_reusable": true,
+ "verdict": "release layout fits this art (still needs a person to play it)"
+}

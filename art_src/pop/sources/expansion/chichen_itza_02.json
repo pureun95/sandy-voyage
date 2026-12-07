@@ -1,0 +1,94 @@
+{
+ "stage": "chichen_itza_02",
+ "destination": "chichen_itza",
+ "subject": "cactus",
+ "subject_ko": "선인장",
+ "subject_en": "Cactus",
+ "palette": {
+  "sky": "#ff9a5a",
+  "cactus": "#3fae6a",
+  "flower": "#ff6fa0",
+  "sand": "#f6e6a8",
+  "mesa": "#8a5ab8"
+ },
+ "names_ko": {
+  "sky": "노을",
+  "cactus": "선인장",
+  "flower": "꽃",
+  "sand": "사막",
+  "mesa": "메사"
+ },
+ "note": "팔 벌린 사와로 선인장과 분홍 꽃, 붉은 메사",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 12,
+  "thin_share": 0.002,
+  "small_region_share": 0.0,
+  "min_delta_e": 43.6,
+  "min_pair": "sky/sand",
+  "largest_color_share": 0.344,
+  "bottom_row_colors": [
+   "sand"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#ff9a5a",
+    "px64": 1409,
+    "grains128": 5636,
+    "share": 0.344,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 6,
+    "pale": false
+   },
+   "cactus": {
+    "color": "#3fae6a",
+    "px64": 780,
+    "grains128": 3120,
+    "share": 0.19,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "flower": {
+    "color": "#ff6fa0",
+    "px64": 234,
+    "grains128": 936,
+    "share": 0.057,
+    "regions": 3,
+    "largest_region_share": 0.333,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "sand": {
+    "color": "#f6e6a8",
+    "px64": 1347,
+    "grains128": 5388,
+    "share": 0.329,
+    "regions": 4,
+    "largest_region_share": 0.973,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "mesa": {
+    "color": "#8a5ab8",
+    "px64": 326,
+    "grains128": 1304,
+    "share": 0.08,
+    "regions": 3,
+    "largest_region_share": 0.613,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

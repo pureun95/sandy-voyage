@@ -1,0 +1,6 @@
+C:/Users/Blue/Desktop/Reun/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . -s res://tests/check_layout_static.gd -- --extra=res://tests/art_staging/fuji_01__blossom_v2/fuji_01__blossom_v2.json
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+STATIC fuji_01__blossom_v2 ok
+
+--- stderr

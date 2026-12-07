@@ -1,0 +1,117 @@
+{
+	"pop_eye_v2": {
+		"subject_ko": "런던아이",
+		"_layout": "pop_booth (release layout, colors renamed booth:wheel,hedge:bridge,window:pod,street:river) (Phase 2.4 pipeline, london_01__eye_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/london/london_01_pop_eye_v2_64.png",
+			"128": "res://assets/puzzles/london/london_01_pop_eye_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "sky",
+				"name_ko": "노을 하늘",
+				"color": "#ffb38f"
+			},
+			{
+				"key": "wheel",
+				"name_ko": "관람차",
+				"color": "#f6f0ff"
+			},
+			{
+				"key": "pod",
+				"name_ko": "캡슐·도시",
+				"color": "#4a3d9c"
+			},
+			{
+				"key": "river",
+				"name_ko": "템스강",
+				"color": "#4fb6e8"
+			},
+			{
+				"key": "bridge",
+				"name_ko": "다리",
+				"color": "#3fae7f"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 5
+		},
+		"walls": [
+			[
+				6,
+				3
+			],
+			[
+				2,
+				2
+			]
+		],
+		"blocks": [
+			{
+				"id": "sk0",
+				"color": "sky",
+				"shape": "Lr",
+				"pos": [
+					3,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "bo1",
+				"color": "wheel",
+				"shape": "T",
+				"pos": [
+					3,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "wi2",
+				"color": "pod",
+				"shape": "O",
+				"pos": [
+					1,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "st3",
+				"color": "river",
+				"shape": "I2h",
+				"pos": [
+					5,
+					4
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "he4",
+				"color": "bridge",
+				"shape": "I2v",
+				"pos": [
+					6,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sk5",
+				"color": "sky",
+				"shape": "T",
+				"pos": [
+					0,
+					3
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

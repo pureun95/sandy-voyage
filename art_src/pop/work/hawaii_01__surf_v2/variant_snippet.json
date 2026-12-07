@@ -1,0 +1,98 @@
+{
+	"pop_surf_v2": {
+		"subject_ko": "서핑보드",
+		"_layout": "pop_surf_mint (release layout) (Phase 2.4 pipeline, hawaii_01__surf_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/hawaii/hawaii_01_pop_surf_v2_64.png",
+			"128": "res://assets/puzzles/hawaii/hawaii_01_pop_surf_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "sky",
+				"name_ko": "하늘",
+				"color": "#74ccfb"
+			},
+			{
+				"key": "sea",
+				"name_ko": "바다",
+				"color": "#2a72dc"
+			},
+			{
+				"key": "sand",
+				"name_ko": "모래·해",
+				"color": "#ffd45a"
+			},
+			{
+				"key": "board",
+				"name_ko": "서핑보드",
+				"color": "#ff5a72"
+			},
+			{
+				"key": "stripe",
+				"name_ko": "줄무늬·물보라",
+				"color": "#4fe3b5"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 4
+		},
+		"walls": [],
+		"blocks": [
+			{
+				"id": "se",
+				"color": "sea",
+				"shape": "I2h",
+				"pos": [
+					3,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sk",
+				"color": "sky",
+				"shape": "O",
+				"pos": [
+					5,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sa",
+				"color": "sand",
+				"shape": "Lr",
+				"pos": [
+					0,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "bo",
+				"color": "board",
+				"shape": "I2v",
+				"pos": [
+					4,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "st",
+				"color": "stripe",
+				"shape": "I3h",
+				"pos": [
+					5,
+					2
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

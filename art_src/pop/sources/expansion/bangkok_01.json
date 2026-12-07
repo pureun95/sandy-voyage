@@ -1,0 +1,94 @@
+{
+ "stage": "bangkok_01",
+ "destination": "bangkok",
+ "subject": "tuktuk",
+ "subject_ko": "툭툭",
+ "subject_en": "Tuk-tuk",
+ "palette": {
+  "sky": "#8fd6ff",
+  "body": "#ffc93c",
+  "roof": "#e8453c",
+  "dark": "#2b2b3a",
+  "road": "#7a7f99"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "body": "차체",
+  "roof": "지붕·줄무늬",
+  "dark": "바퀴",
+  "road": "도로"
+ },
+ "note": "빨간 차양의 노란 툭툭, 큰 바퀴, 도로",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 18,
+  "thin_share": 0.003,
+  "small_region_share": 0.0,
+  "min_delta_e": 35.1,
+  "min_pair": "sky/road",
+  "largest_color_share": 0.379,
+  "bottom_row_colors": [
+   "road"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#8fd6ff",
+    "px64": 1552,
+    "grains128": 6208,
+    "share": 0.379,
+    "regions": 2,
+    "largest_region_share": 0.749,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": true
+   },
+   "body": {
+    "color": "#ffc93c",
+    "px64": 840,
+    "grains128": 3360,
+    "share": 0.205,
+    "regions": 11,
+    "largest_region_share": 0.515,
+    "small_region_px": 0,
+    "thin_px": 8,
+    "pale": false
+   },
+   "roof": {
+    "color": "#e8453c",
+    "px64": 541,
+    "grains128": 2164,
+    "share": 0.132,
+    "regions": 2,
+    "largest_region_share": 0.686,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "dark": {
+    "color": "#2b2b3a",
+    "px64": 203,
+    "grains128": 812,
+    "share": 0.05,
+    "regions": 2,
+    "largest_region_share": 0.502,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "road": {
+    "color": "#7a7f99",
+    "px64": 960,
+    "grains128": 3840,
+    "share": 0.234,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

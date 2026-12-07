@@ -1,0 +1,59 @@
+{
+ "tag": "fuji_01__blossom_v2",
+ "release": "fuji_01:pop_blossom",
+ "layout_from": "pop_blossom (release layout)",
+ "static_rule": "ok",
+ "validator_ok": true,
+ "new": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   20,
+   31,
+   51
+  ],
+  "seconds_med": 29.5333333333333,
+  "components_start": 11.0,
+  "speckle_30_50_80": [
+   0.085,
+   0.124,
+   0.165
+  ],
+  "small_share_30_50_80": [
+   0.035,
+   0.05,
+   0.088
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 52.6,
+  "capacity_equals_sand": true
+ },
+ "current": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   24,
+   34,
+   40
+  ],
+  "seconds_med": 30.2333333333333,
+  "components_start": 6.0,
+  "speckle_30_50_80": [
+   0.076,
+   0.092,
+   0.08
+  ],
+  "small_share_30_50_80": [
+   0.024,
+   0.032,
+   0.037
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 50.5,
+  "capacity_equals_sand": true
+ },
+ "layout_reusable": true,
+ "verdict": "release layout fits this art (still needs a person to play it)"
+}

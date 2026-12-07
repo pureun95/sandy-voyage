@@ -1,0 +1,94 @@
+{
+ "stage": "agra_02",
+ "destination": "agra",
+ "subject": "peacock",
+ "subject_ko": "공작새",
+ "subject_en": "Peacock",
+ "palette": {
+  "bg": "#f6e3b0",
+  "tail": "#2fae7a",
+  "body": "#2f6fd6",
+  "eye": "#ffc93c",
+  "dark": "#2b2f5a"
+ },
+ "names_ko": {
+  "bg": "배경",
+  "tail": "꽁지깃",
+  "body": "몸",
+  "eye": "눈 무늬",
+  "dark": "깃 중심·다리"
+ },
+ "note": "부채처럼 펼친 꽁지깃과 눈 무늬, 파란 몸과 볏",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 14,
+  "thin_share": 0.01,
+  "small_region_share": 0.0,
+  "min_delta_e": 42.2,
+  "min_pair": "body/dark",
+  "largest_color_share": 0.449,
+  "bottom_row_colors": [
+   "dark"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "bg": {
+    "color": "#f6e3b0",
+    "px64": 1244,
+    "grains128": 4976,
+    "share": 0.304,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "tail": {
+    "color": "#2fae7a",
+    "px64": 1838,
+    "grains128": 7352,
+    "share": 0.449,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": false
+   },
+   "body": {
+    "color": "#2f6fd6",
+    "px64": 260,
+    "grains128": 1040,
+    "share": 0.063,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": false
+   },
+   "eye": {
+    "color": "#ffc93c",
+    "px64": 268,
+    "grains128": 1072,
+    "share": 0.065,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 24,
+    "pale": false
+   },
+   "dark": {
+    "color": "#2b2f5a",
+    "px64": 486,
+    "grains128": 1944,
+    "share": 0.119,
+    "regions": 10,
+    "largest_region_share": 0.823,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

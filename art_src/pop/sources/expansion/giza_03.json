@@ -1,0 +1,94 @@
+{
+ "stage": "giza_03",
+ "destination": "giza",
+ "subject": "camel",
+ "subject_ko": "낙타",
+ "subject_en": "Camel",
+ "palette": {
+  "sky": "#ffc3c8",
+  "camel": "#c9874a",
+  "saddle": "#2f5fd6",
+  "desert": "#f2d38a",
+  "sun": "#ff6a3c"
+ },
+ "names_ko": {
+  "sky": "노을",
+  "camel": "낙타",
+  "saddle": "안장",
+  "desert": "사막",
+  "sun": "해"
+ },
+ "note": "쌍봉 낙타와 파란 안장, 노을 속 큰 해와 모래 언덕",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 7,
+  "thin_share": 0.002,
+  "small_region_share": 0.0,
+  "min_delta_e": 30.0,
+  "min_pair": "camel/desert",
+  "largest_color_share": 0.441,
+  "bottom_row_colors": [
+   "desert"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#ffc3c8",
+    "px64": 1808,
+    "grains128": 7232,
+    "share": 0.441,
+    "regions": 3,
+    "largest_region_share": 0.98,
+    "small_region_px": 0,
+    "thin_px": 6,
+    "pale": true
+   },
+   "camel": {
+    "color": "#c9874a",
+    "px64": 568,
+    "grains128": 2272,
+    "share": 0.139,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "saddle": {
+    "color": "#2f5fd6",
+    "px64": 208,
+    "grains128": 832,
+    "share": 0.051,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "desert": {
+    "color": "#f2d38a",
+    "px64": 1196,
+    "grains128": 4784,
+    "share": 0.292,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "sun": {
+    "color": "#ff6a3c",
+    "px64": 316,
+    "grains128": 1264,
+    "share": 0.077,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

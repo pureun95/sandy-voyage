@@ -1,0 +1,94 @@
+{
+ "stage": "bangkok_03",
+ "destination": "bangkok",
+ "subject": "golden_temple",
+ "subject_ko": "황금 사원",
+ "subject_en": "Golden Temple",
+ "palette": {
+  "sky": "#9fd3ff",
+  "gold": "#ffc93c",
+  "white": "#f6f0e6",
+  "tile": "#e8643c",
+  "tree": "#3faa52"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "gold": "금빛",
+  "white": "흰 벽",
+  "tile": "주황 기와",
+  "tree": "나무"
+ },
+ "note": "주황 기와 3단 지붕과 금빛 처마 장식(초파), 뾰족한 금탑",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 16,
+  "thin_share": 0.019,
+  "small_region_share": 0.0,
+  "min_delta_e": 35.3,
+  "min_pair": "sky/white",
+  "largest_color_share": 0.293,
+  "bottom_row_colors": [
+   "white"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1202,
+    "grains128": 4808,
+    "share": 0.293,
+    "regions": 2,
+    "largest_region_share": 0.953,
+    "small_region_px": 0,
+    "thin_px": 25,
+    "pale": true
+   },
+   "gold": {
+    "color": "#ffc93c",
+    "px64": 574,
+    "grains128": 2296,
+    "share": 0.14,
+    "regions": 8,
+    "largest_region_share": 0.272,
+    "small_region_px": 0,
+    "thin_px": 26,
+    "pale": false
+   },
+   "white": {
+    "color": "#f6f0e6",
+    "px64": 828,
+    "grains128": 3312,
+    "share": 0.202,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 16,
+    "pale": true
+   },
+   "tile": {
+    "color": "#e8643c",
+    "px64": 365,
+    "grains128": 1460,
+    "share": 0.089,
+    "regions": 3,
+    "largest_region_share": 0.463,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": false
+   },
+   "tree": {
+    "color": "#3faa52",
+    "px64": 1127,
+    "grains128": 4508,
+    "share": 0.275,
+    "regions": 2,
+    "largest_region_share": 0.526,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

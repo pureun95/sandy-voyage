@@ -1,0 +1,95 @@
+{
+ "stage": "paris_01",
+ "destination": "paris",
+ "subject": "eiffel",
+ "subject_ko": "에펠탑",
+ "subject_en": "Eiffel Tower",
+ "palette": {
+  "sky": "#9fd3ff",
+  "tower": "#8a5a3c",
+  "gold": "#e8b04a",
+  "grass": "#6cbf5a",
+  "cloud": "#ffffff"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "tower": "탑",
+  "gold": "전망대",
+  "grass": "샹드마르스",
+  "cloud": "구름"
+ },
+ "note": "곡선으로 넓어지는 탑과 아치형 다리, 금빛 전망대 2층, 구름",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 19,
+  "thin_share": 0.005,
+  "small_region_share": 0.0,
+  "min_delta_e": 32.7,
+  "min_pair": "sky/cloud",
+  "largest_color_share": 0.423,
+  "bottom_row_colors": [
+   "grass",
+   "sky"
+  ],
+  "bottom_row_runs": 3,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1733,
+    "grains128": 6932,
+    "share": 0.423,
+    "regions": 4,
+    "largest_region_share": 0.495,
+    "small_region_px": 0,
+    "thin_px": 12,
+    "pale": true
+   },
+   "tower": {
+    "color": "#8a5a3c",
+    "px64": 575,
+    "grains128": 2300,
+    "share": 0.14,
+    "regions": 3,
+    "largest_region_share": 0.602,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "gold": {
+    "color": "#e8b04a",
+    "px64": 196,
+    "grains128": 784,
+    "share": 0.048,
+    "regions": 3,
+    "largest_region_share": 0.653,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "grass": {
+    "color": "#6cbf5a",
+    "px64": 904,
+    "grains128": 3616,
+    "share": 0.221,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "cloud": {
+    "color": "#ffffff",
+    "px64": 688,
+    "grains128": 2752,
+    "share": 0.168,
+    "regions": 8,
+    "largest_region_share": 0.254,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": true
+   }
+  },
+  "warnings": []
+ }
+}

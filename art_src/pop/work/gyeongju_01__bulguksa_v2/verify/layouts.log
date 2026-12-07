@@ -1,0 +1,7 @@
+C:/Users/Blue/Desktop/Reun/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . -s res://tests/compare_layouts.gd -- --extra=res://tests/art_staging/gyeongju_01__bulguksa_v2/gyeongju_01__bulguksa_v2.json --stages=gyeongju_01__bulguksa_v2,gyeongju_01:pop_gate --runs=24 --cap=400
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LAYOUT gyeongju_01__bulguksa_v2 {"avg_choices_per_decision":0.8,"avg_isolated_blocks":1.09,"avg_mobility":4.7,"blocked_decision_ratio":0.432,"board":"8x5","free_cells":15,"max_isolated_blocks":4,"min_mobility":2,"not_cleared":{},"policy":{"blocked":9,"choices":16,"decisions":21,"drags":62,"isolated":24,"isolated_max":4,"min_mobility":2,"mobility":103,"seconds":26.7666666666667,"status":"cleared"},"random_cleared":24,"random_drags_min_med_max":[57,67,69],"random_runs":24,"random_seconds_med":26.7}
+LAYOUT gyeongju_01:pop_gate {"avg_choices_per_decision":0.65,"avg_isolated_blocks":0.94,"avg_mobility":5.5,"blocked_decision_ratio":0.491,"board":"8x5","free_cells":15,"max_isolated_blocks":3,"min_mobility":2,"not_cleared":{},"policy":{"blocked":16,"choices":16,"decisions":29,"drags":81,"isolated":25,"isolated_max":2,"min_mobility":2,"mobility":157,"seconds":32.7333333333333,"status":"cleared"},"random_cleared":24,"random_drags_min_med_max":[56,79,81],"random_runs":24,"random_seconds_med":32.4833333333333}
+
+--- stderr

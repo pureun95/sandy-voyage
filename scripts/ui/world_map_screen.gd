@@ -13,37 +13,41 @@ const MAP_Y := 110.0
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var save := App.save
-	var bg := ColorRect.new()
-	bg.color = UiKit.BG
-	bg.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	add_child(bg)
-	UiKit.top_bar(self, "세계 지도", func(): back_requested.emit(),
+	UiKit.background(self, {})
+	UiKit.top_bar(self, Loc.t("map.title"), func(): back_requested.emit(),
 		UiKit.chip("%d/%d" % [TravelCatalog.total_stamps(save), TravelCatalog.destinations().size()]))
 
 	var cur := TravelCatalog.current_destination(save)
-	var map := MapView.world(720.0)
-	map.position = Vector2(0, MAP_Y)
+	# Glass: the map sits in a glass frame inset from the screen edges.
+	var map := MapView.world(664.0 if UiKit.GLASS else 720.0)
+	map.position = Vector2(28 if UiKit.GLASS else 0, MAP_Y)
 	for d in TravelCatalog.destinations():
 		if d.access == "free":
 			map.pins.append({"lat": d.lat, "lon": d.lon, "big": true, "style": _pin_style(d.id, cur)})
 	for id in TravelCatalog.visit_route(save):
 		var d := TravelCatalog.destination(id)
 		map.route.append(Vector2(d.lat, d.lon))
+	if UiKit.GLASS:
+		var fr := Glass.surface("photo", Rect2(map.position - Vector2(10, 10), map.size + Vector2(20, 20)))
+		fr.set_param("ring", 8.0)
+		add_child(fr)
+		map.clip_contents = true
 	add_child(map)
-	var shade := ColorRect.new()
-	shade.color = UiKit.SHADOW
-	shade.position = Vector2(0, MAP_Y + map.size.y)
-	shade.size = Vector2(720, 6)
-	add_child(shade)
+	if not UiKit.GLASS:
+		var shade := ColorRect.new()
+		shade.color = UiKit.SHADOW
+		shade.position = Vector2(0, MAP_Y + map.size.y)
+		shade.size = Vector2(720, 6)
+		add_child(shade)
 	var cur_cont := str(TravelCatalog.destination(cur).get("continent", ""))
 	for c in TravelCatalog.continents():
 		var badge := _badge(c, map, c.id == cur_cont)
 		add_child(badge)
 
-	var hint := UiKit.title("대륙을 골라 여행지를 펼쳐 보세요", 22)
+	var hint := UiKit.title(Loc.t("map.hint"), 22)
 	hint.position = Vector2(30, MAP_Y + map.size.y + 24)
 	add_child(hint)
-	var hint2 := UiKit.label("지도에는 무료 여행지만 표시돼요", 16, UiKit.TEXT_SOFT)
+	var hint2 := UiKit.label(Loc.t("map.hint2"), 16, UiKit.TEXT_SOFT)
 	hint2.position = Vector2(30, MAP_Y + map.size.y + 56)
 	add_child(hint2)
 
@@ -64,6 +68,7 @@ func _ready() -> void:
 	pad.add_child(list)
 	for c in TravelCatalog.continents():
 		list.add_child(_card(c, c.id == cur_cont, cur))
+	UiKit.fit_screen(self, "top")
 
 
 static func _pin_style(dest_id: String, cur: String) -> String:
@@ -81,14 +86,22 @@ func _badge(c: Dictionary, map: MapView, highlight: bool) -> Button:
 	for d in list:
 		sum += map.point(d.lat, d.lon)
 	var ce := sum / maxf(1.0, list.size())
-	var b := UiKit.px_button("%s %d/%d" % [c.name_ko, pr.stamps, pr.total], func(): continent_chosen.emit(c.id), "chip", 17)
-	if highlight:
+	var b := UiKit.px_button("%s %d/%d" % [Loc.continent(c.id), pr.stamps, pr.total], func(): continent_chosen.emit(c.id), "chip", 17)
+	if highlight and UiKit.GLASS:
+		for ch in b.get_children():
+			if ch is GlassSurface:
+				(ch as GlassSurface).apply_kind("primary")
+		for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			b.add_theme_color_override(k, Color.WHITE)
+	elif highlight:
 		b.add_theme_stylebox_override("normal", PixelBox.make(UiKit.ACCENT, UiKit.ACCENT_DARK, Color.TRANSPARENT, Color.TRANSPARENT, 0.0, 6.0))
 		for k in ["font_color", "font_hover_color", "font_pressed_color"]:
 			b.add_theme_color_override(k, Color.WHITE)
+	if UiKit.GLASS:
+		b.custom_minimum_size = Vector2(0, 44)
 	var w := b.get_combined_minimum_size().x
 	var y := ce.y - 46.0 if c.id == "europe" else ce.y + 14.0
-	b.position = Vector2(clampf(ce.x - w * 0.5, 4.0, 716.0 - w), MAP_Y + clampf(y, 4.0, map.size.y - 40.0))
+	b.position = Vector2(map.position.x + clampf(ce.x - w * 0.5, 4.0, map.size.x - 4.0 - w), MAP_Y + clampf(y, 4.0, map.size.y - 40.0))
 	return b
 
 
@@ -104,9 +117,12 @@ func _card(c: Dictionary, highlight: bool, cur: String) -> Control:
 		art = UiKit.postcard(TravelCatalog.cover_path(built[0].id), Vector2(196, 144), "", "", false, 6.0)
 	else:
 		var holder := Panel.new()
-		var fr := PixelBox.make(Color.WHITE, Color.TRANSPARENT, Color("#e2c3a8"))
-		fr.step = 2.0
-		holder.add_theme_stylebox_override("panel", fr)
+		if UiKit.GLASS:
+			UiKit.skin(holder, "photo")
+		else:
+			var fr := PixelBox.make(Color.WHITE, Color.TRANSPARENT, Color("#e2c3a8"))
+			fr.step = 2.0
+			holder.add_theme_stylebox_override("panel", fr)
 		holder.size = Vector2(208, 156)
 		var spec: Dictionary = c.map.duplicate()
 		spec.scale = maxf(1.0, floorf(float(spec.scale) * 0.5))
@@ -120,23 +136,23 @@ func _card(c: Dictionary, highlight: bool, cur: String) -> Control:
 	art.rotation_degrees = -1.5
 	card.add_child(art)
 
-	var head := [UiKit.title(c.name_ko, 28)]
+	var head := [UiKit.title(Loc.continent(c.id), 28)]
 	if highlight:
-		head.append(UiKit.tag("여행 중"))
+		head.append(UiKit.tag(Loc.t("common.traveling")))
 	var head_row := UiKit.row(head, 12)
 	head_row.position = Vector2(244, 14)
 	card.add_child(head_row)
-	var en := UiKit.label(str(c.name_en), 14, UiKit.TEXT_SOFT)
+	var en := UiKit.label(str(c.name_en) if Loc.is_ko() else "", 14, UiKit.TEXT_SOFT)
 	en.position = Vector2(246, 56)
 	card.add_child(en)
-	var info := UiKit.label("%d곳 · 무료 %d · 플레이 가능 %d · 스탬프 %d" % [pr.total, pr.free, pr.built, pr.stamps], 17, UiKit.TEXT_SOFT)
+	var info := UiKit.label(Loc.t("map.card_info", [pr.total, pr.free, pr.built, pr.stamps]), 17, UiKit.TEXT_SOFT)
 	info.position = Vector2(246, 78)
 	card.add_child(info)
 	var progress := UiKit.bar(370, float(pr.stamps) / maxf(1.0, pr.total))
 	progress.position = Vector2(246, 108)
 	card.add_child(progress)
 	if built.is_empty():
-		var soon := UiKit.label("새 여행지 엽서를 준비하고 있어요", 16, UiKit.TEXT_SOFT)
+		var soon := UiKit.label(Loc.t("map.card_soon"), 16, UiKit.TEXT_SOFT)
 		soon.position = Vector2(246, 134)
 		card.add_child(soon)
 	else:
@@ -146,11 +162,17 @@ func _card(c: Dictionary, highlight: bool, cur: String) -> Control:
 			th.position = Vector2(x, 128)
 			card.add_child(th)
 			x += 80.0
-		var names := UiKit.label(", ".join(built.slice(0, 3).map(func(d): return d.name_ko)), 16, UiKit.TEXT)
+		var names := UiKit.label(", ".join(built.slice(0, 3).map(func(d): return Loc.dest(d.id))), 16, UiKit.TEXT)
 		names.position = Vector2(x + 4, 144)
 		card.add_child(names)
-	var chev := UiKit.title("›", 40, Color("#c9a48f"))
+	var chev := UiKit.title("›", 40, UiKit.LOCKED)
 	chev.position = Vector2(628, 64)
 	card.add_child(chev)
 	UiKit.pass_mouse(card)
 	return card
+
+
+## Android back (main.handle_back, after popups): previous screen.
+func go_back() -> String:
+	back_requested.emit()
+	return "screen"

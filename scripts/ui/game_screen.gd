@@ -25,6 +25,8 @@ var _clear_pending := -1.0
 var _first_clear := false
 var _settings: Control
 var last_tick_usec := 0
+var _touched := false     # Phase 4: the player changed something in this attempt
+var _fit := Vector2.ZERO   # Phase 3: offset of the 720x1280 layout on taller / wider screens
 
 
 func start(p_stage_id: String) -> void:
@@ -36,9 +38,10 @@ func start(p_stage_id: String) -> void:
 	var built := StageLoader.build(stage, App.resolution())
 	if built.game == null:
 		push_error("GameScreen: %s" % [built.errors])
-		add_child(UiKit.label("스테이지를 불러오지 못했어요\n%s" % "\n".join(built.errors)))
+		_load_error(built.errors)
 		return
 	game = built.game
+	_touched = false
 	_clear_pending = -1.0
 	App.save.set_last_played(stage_id)
 	_build()
@@ -57,6 +60,32 @@ func _build() -> void:
 		_build_glass_controls()
 	else:
 		_build_classic_controls()
+	fx.set_meta("bg", true)  # full-screen layer in screen coordinates: never shifted
+	_fit = UiKit.fit_screen(self, "center")
+	if TutorialCoach.should_show(stage_id):
+		TutorialCoach.attach(self)
+
+
+## Stage data could not be built (should never ship): a readable notice instead of raw text.
+func _load_error(errors: PackedStringArray) -> void:
+	UiKit.background(self, {})
+	var d := UiKit.dialog(self, Vector2(600, 420), 0.2)
+	var panel: Control = d[1]
+	var t := UiKit.title(Loc.t("game.load_error"), 30, UiKit.TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+	t.position = Vector2(0, 40)
+	t.size = Vector2(600, 44)
+	panel.add_child(t)
+	var e := UiKit.label("
+".join(errors), 16, UiKit.TEXT_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
+	e.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	e.position = Vector2(30, 100)
+	e.size = Vector2(540, 180)
+	e.clip_text = true
+	panel.add_child(e)
+	var b := UiKit.px_button(Loc.t("game.back_to_dest"), func(): exit_requested.emit(), "primary", 24, "back")
+	b.position = Vector2(110, 300)
+	b.size = Vector2(380, 88)
+	panel.add_child(b)
 
 
 func _build_classic_chrome() -> void:
@@ -64,14 +93,15 @@ func _build_classic_chrome() -> void:
 	bg.color = UiKit.BG
 	bg.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	bg.mouse_filter = MOUSE_FILTER_IGNORE
+	bg.set_meta("bg", true)
 	add_child(bg)
 
 	# Top info
-	_title = UiKit.label(str(game.stage.get("name_ko", stage_id)), 30)
+	_title = UiKit.label(Loc.stage_name(stage_id), 30)
 	_title.position = Vector2(40, 18)
 	_title.size = Vector2(520, 40)
 	add_child(_title)
-	var res := UiKit.label("%s · %d×%d" % [game.destination.get("name_ko", ""), game.map.width, game.map.height], 20, UiKit.TEXT_SOFT)
+	var res := UiKit.label("%s · %d×%d" % [Loc.dest(str(game.destination.id)), game.map.width, game.map.height], 20, UiKit.TEXT_SOFT)
 	res.position = Vector2(40, 60)
 	add_child(res)
 	_progress = ProgressBar.new()
@@ -107,16 +137,18 @@ func _build_glass_chrome() -> void:
 	var theme := {}
 	if Glass.variant_spec().get("chrome", "") != "p2":
 		theme = Glass.destination_theme(str(game.destination.get("id", "")))
-	add_child(Glass.background(theme))
+	var bgr := Glass.background(theme)
+	bgr.set_meta("bg", true)
+	add_child(bgr)
 	var head := Glass.surface("panel", Rect2(24, 12, 672, 84))
 	add_child(head)
-	_title = Glass.label(str(game.stage.get("name_ko", stage_id)), 28, Glass.INK, true)
+	_title = Glass.label(Loc.stage_name(stage_id), 28, Glass.INK, true)
 	_title.position = Vector2(48, 20)
 	_title.size = Vector2(380, 38)
 	_title.clip_text = true
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	add_child(_title)
-	var res := Glass.label("%s · %d×%d" % [game.destination.get("name_ko", ""), game.map.width, game.map.height], 18, Glass.INK_SOFT)
+	var res := Glass.label("%s · %d×%d" % [Loc.dest(str(game.destination.id)), game.map.width, game.map.height], 18, Glass.INK_SOFT)
 	res.position = Vector2(48, 58)
 	add_child(res)
 	_glass_progress = Glass.surface("capsule", Rect2(440, 54, 176, 28))
@@ -159,12 +191,46 @@ func _build_play_area() -> void:
 	board_view.fx = fx
 
 	game.grains_collected.connect(_on_grains)
+	game.grains_collected.connect(func(_b, _i): _touched = true)
+	board_view.block_moved.connect(func(_b): _touched = true)
 	game.stage_cleared.connect(_on_cleared)
 
 
 func _controls() -> Array:
-	return [["여행지", func(): exit_requested.emit(), "back"], ["다시 하기", func(): start(stage_id), "retry"],
-		["설정", func(): _toggle_settings(), "gear"]]
+	return [[Loc.t("game.btn_leave"), func(): _ask_leave(), "back"], [Loc.t("game.btn_restart"), func(): _ask_restart(), "retry"],
+		[Loc.t("game.btn_settings"), func(): _toggle_settings(), "gear"]]
+
+
+## Phase 4: a puzzle in progress (a block moved or sand collected, not cleared) is never thrown
+## away by one tap: leaving or restarting asks first. An untouched puzzle leaves / restarts at once.
+func in_progress() -> bool:
+	return _touched and game != null and not game.cleared and not is_instance_valid(_overlay)
+
+
+func _ask_leave() -> void:
+	if in_progress():
+		UiKit.confirm(self, Loc.t("game.leave_title"), Loc.t("game.leave_body"), Loc.t("game.leave_ok"),
+			func(): exit_requested.emit(), Loc.t("common.keep_playing"))
+	else:
+		exit_requested.emit()
+
+
+func _ask_restart() -> void:
+	if in_progress():
+		UiKit.confirm(self, Loc.t("game.restart_title"), Loc.t("game.restart_body"), Loc.t("game.restart_ok"),
+			func(): start(stage_id), Loc.t("common.keep_playing"))
+	else:
+		start(stage_id)
+
+
+## Android back (main.handle_back, after popups): the clear screen goes back to the destination,
+## a puzzle in progress asks first, an untouched puzzle leaves.
+func go_back() -> String:
+	if is_instance_valid(_overlay) or not in_progress():
+		exit_requested.emit()
+		return "screen"
+	_ask_leave()
+	return "confirm"
 
 
 func _build_glass_controls() -> void:
@@ -289,7 +355,7 @@ func _show_clear() -> void:
 	panel.add_child(v)
 	var dest_id := str(game.destination.id)
 	var visited := TravelCatalog.is_visited(App.save, dest_id)
-	v.add_child(UiKit.label("%s 도착!" % game.destination.get("name_ko", ""), 40, UiKit.TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(UiKit.label(Loc.t("game.arrived", Loc.dest(str(game.destination.id))), 40, UiKit.TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	var holder := Control.new()
 	holder.custom_minimum_size = Vector2(580, 560)
 	v.add_child(holder)
@@ -303,18 +369,18 @@ func _show_clear() -> void:
 	holder.add_child(img)
 	if visited:
 		var st := StampMark.create("VISITED
-%s" % game.destination.get("name_ko", ""), 150, -12.0)
+%s" % Loc.dest(str(game.destination.id)), 150, -12.0)
 		st.position = Vector2(420, 400)
 		holder.add_child(st)
 	var n := int(TravelCatalog.split_stage_id(stage_id).get("n", 0))
-	var msg := "%s 엽서를 얻었어요" % TravelCatalog.stage_title(stage_id) if n > 0 else "여행 앨범에 기록되었어요"
+	var msg := Loc.t("game.got_postcard", TravelCatalog.stage_title(stage_id)) if n > 0 else Loc.t("game.recorded")
 	if visited:
-		msg = "엽서 3장을 모두 모았어요! 방문 완료 스탬프"
+		msg = Loc.t("game.all_three")
 	v.add_child(UiKit.label(msg, 24, UiKit.TEXT_SOFT, HORIZONTAL_ALIGNMENT_CENTER))
 	var next_id := _next_stage_id()
 	if next_id != "":
-		v.add_child(UiKit.button("다음 스테이지", func(): next_requested.emit(next_id)))
-	v.add_child(UiKit.button("여행지로 돌아가기", func(): exit_requested.emit()))
+		v.add_child(UiKit.button(Loc.t("game.next"), func(): next_requested.emit(next_id)))
+	v.add_child(UiKit.button(Loc.t("game.back_to_dest"), func(): exit_requested.emit()))
 
 
 ## Reward image of this clear: the stage's postcard (album art), never the puzzle art of a variant.
@@ -343,19 +409,20 @@ func _show_clear_glass() -> void:
 	bg.modulate.a = 0.0
 	_overlay.add_child(bg)
 	var visited := TravelCatalog.is_visited(App.save, dest_id)
-	var subject := str(game.stage.get("puzzle_subject_ko", ""))
+	var subject := Loc.subject(str(game.stage.get("puzzle_subject_ko", "")))
 	var reveal := subject != "" and puzzle_path() != "" and puzzle_path() != reward_path()
-	var body := Control.new()
-	body.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	var body := Control.new()  # the 720x1280 design column, placed like the play layout
+	body.position = _fit
+	body.size = Vector2(720, 1280)
 	body.mouse_filter = MOUSE_FILTER_IGNORE
 	body.modulate.a = 0.0
 	_overlay.add_child(body)
 	body.add_child(Glass.surface("panel", Rect2(32, 92, 656, 1092)))
-	var head := Glass.label("새 여행 엽서 발견!" if _first_clear else "여행 엽서", 40, Glass.INK, true, HORIZONTAL_ALIGNMENT_CENTER)
+	var head := Glass.label(Loc.t("game.new_postcard") if _first_clear else Loc.t("game.postcard"), 40, Glass.INK, true, HORIZONTAL_ALIGNMENT_CENTER)
 	head.position = Vector2(32, 122)
 	head.size = Vector2(656, 56)
 	body.add_child(head)
-	var sub := Glass.label("%s · %s" % [game.destination.get("name_ko", ""), TravelCatalog.stage_title(stage_id)], 24,
+	var sub := Glass.label("%s · %s" % [Loc.dest(str(game.destination.id)), TravelCatalog.stage_title(stage_id)], 24,
 		Glass.INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER)
 	sub.position = Vector2(32, 182)
 	sub.size = Vector2(656, 34)
@@ -412,16 +479,16 @@ func _show_clear_glass() -> void:
 	shine.mouse_filter = MOUSE_FILTER_IGNORE
 	clip.add_child(shine)
 
-	var cap := Glass.label("완성한 퍼즐 · %s" % subject if reveal else "", 26, Glass.INK, true, HORIZONTAL_ALIGNMENT_CENTER)
+	var cap := Glass.label(Loc.t("game.solved", subject) if reveal else "", 26, Glass.INK, true, HORIZONTAL_ALIGNMENT_CENTER)
 	cap.position = Vector2(32, 818)
 	cap.size = Vector2(656, 40)
 	body.add_child(cap)
 	var n := int(TravelCatalog.split_stage_id(stage_id).get("n", 0))
-	var msg := "%s 엽서를 얻었어요" % TravelCatalog.stage_title(stage_id) if n > 0 else "여행 앨범에 기록되었어요"
+	var msg := Loc.t("game.got_postcard", TravelCatalog.stage_title(stage_id)) if n > 0 else Loc.t("game.recorded")
 	if not _first_clear:
-		msg = "이미 앨범에 있는 엽서예요"
+		msg = Loc.t("game.already")
 	elif visited:
-		msg = "엽서 3장을 모두 모았어요! 방문 완료 스탬프"
+		msg = Loc.t("game.all_three")
 	var note := Glass.label("" if reveal else msg, 22, Glass.INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER)
 	note.position = Vector2(32, 862)
 	note.size = Vector2(656, 32)
@@ -438,7 +505,7 @@ func _show_clear_glass() -> void:
 		body.add_child(badge)
 	var stamp: Control = null
 	if visited:
-		stamp = StampMark.create("VISITED\n%s" % game.destination.get("name_ko", ""), 150, -12.0)
+		stamp = StampMark.create("VISITED\n%s" % Loc.dest(str(game.destination.id)), 150, -12.0)
 		stamp.position = Vector2(470, 640)
 		stamp.modulate.a = 0.0
 		body.add_child(stamp)
@@ -450,8 +517,8 @@ func _show_clear_glass() -> void:
 	body.add_child(col)
 	var next_id := _next_stage_id()
 	if next_id != "":
-		col.add_child(Glass.button("다음 스테이지", func(): next_requested.emit(next_id), "primary", "", 26))
-	col.add_child(Glass.button("여행지로 돌아가기", func(): exit_requested.emit(), "button", "back", 24))
+		col.add_child(Glass.button(Loc.t("game.next"), func(): next_requested.emit(next_id), "primary", "", 26))
+	col.add_child(Glass.button(Loc.t("game.back_to_dest"), func(): exit_requested.emit(), "button", "back", 24))
 
 	var tw := _overlay.create_tween()
 	tw.tween_property(bg, "modulate:a", 1.0, 0.3)
@@ -462,7 +529,7 @@ func _show_clear_glass() -> void:
 		tw.tween_callback(func():
 			img.texture = post_tex
 			img.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-			cap.text = "%s 엽서" % game.destination.get("name_ko", "")
+			cap.text = Loc.t("game.dest_postcard", Loc.dest(str(game.destination.id)))
 			note.text = msg
 			Sfx.play("collect_grain", -2.0))
 		tw.tween_property(card, "scale:x", 1.0, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -474,6 +541,15 @@ func _show_clear_glass() -> void:
 		tw.parallel().tween_property(badge, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if stamp != null:
 		tw.tween_property(stamp, "modulate:a", 1.0, 0.25)
+	if _first_clear:  # first grant only: a few glints pop around the postcard (replay stays calm)
+		var spots := [Vector2(96, 260), Vector2(610, 300), Vector2(80, 700), Vector2(624, 760), Vector2(350, 226)]
+		for i in spots.size():
+			var g := UiKit.icon("sparkle", Color("#FFE7A3") if i % 2 == 0 else Color.WHITE, 5)
+			g.position = spots[i]
+			g.pivot_offset = g.size * 0.5
+			g.scale = Vector2.ZERO
+			body.add_child(g)
+			tw.parallel().tween_property(g, "scale", Vector2.ONE * (1.0 - 0.15 * (i % 3)), 0.35) 				.set_delay(0.08 * i).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## Next stage of the same destination, if it is built and now playable ("" otherwise).

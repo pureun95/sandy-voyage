@@ -1,0 +1,92 @@
+{
+ "stage": "fuji_02",
+ "subject": "pagoda",
+ "subject_ko": "오층탑",
+ "palette": {
+  "sky": "#7cc6fc",
+  "roof": "#3a4178",
+  "body": "#e8463c",
+  "gold": "#ffc93c",
+  "blossom": "#ff9cc8"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "roof": "지붕",
+  "body": "탑 몸체",
+  "gold": "금장식",
+  "blossom": "벚꽃"
+ },
+ "note": "위로 갈수록 줄어드는 5층 지붕과 들린 처마, 층마다 금색 난간, 금색 문, 상륜(기둥·고리·보주), 벚꽃 액자",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 27,
+  "thin_share": 0.018,
+  "small_region_share": 0.0,
+  "min_delta_e": 52.5,
+  "min_pair": "sky/roof",
+  "largest_color_share": 0.382,
+  "bottom_row_colors": [
+   "blossom"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#7cc6fc",
+    "px64": 1565,
+    "grains128": 6260,
+    "share": 0.382,
+    "regions": 6,
+    "largest_region_share": 0.452,
+    "small_region_px": 0,
+    "thin_px": 15,
+    "pale": false
+   },
+   "roof": {
+    "color": "#3a4178",
+    "px64": 632,
+    "grains128": 2528,
+    "share": 0.154,
+    "regions": 9,
+    "largest_region_share": 0.226,
+    "small_region_px": 0,
+    "thin_px": 10,
+    "pale": false
+   },
+   "body": {
+    "color": "#e8463c",
+    "px64": 355,
+    "grains128": 1420,
+    "share": 0.087,
+    "regions": 5,
+    "largest_region_share": 0.237,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "gold": {
+    "color": "#ffc93c",
+    "px64": 206,
+    "grains128": 824,
+    "share": 0.05,
+    "regions": 6,
+    "largest_region_share": 0.262,
+    "small_region_px": 0,
+    "thin_px": 44,
+    "pale": false
+   },
+   "blossom": {
+    "color": "#ff9cc8",
+    "px64": 1338,
+    "grains128": 5352,
+    "share": 0.327,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

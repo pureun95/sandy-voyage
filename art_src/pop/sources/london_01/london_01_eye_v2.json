@@ -1,0 +1,92 @@
+{
+ "stage": "london_01",
+ "subject": "eye",
+ "subject_ko": "런던아이",
+ "palette": {
+  "sky": "#ffb38f",
+  "wheel": "#f6f0ff",
+  "pod": "#4a3d9c",
+  "river": "#4fb6e8",
+  "bridge": "#3fae7f"
+ },
+ "names_ko": {
+  "sky": "노을 하늘",
+  "wheel": "관람차",
+  "pod": "캡슐·도시",
+  "river": "템스강",
+  "bridge": "다리"
+ },
+ "note": "굵은 림 + 바퀴살 8개 + A자 다리, 캡슐 12개, 웨스트민스터 스카이라인, 초록 다리 아치와 가로등",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 32,
+  "thin_share": 0.017,
+  "small_region_share": 0.0,
+  "min_delta_e": 42.0,
+  "min_pair": "wheel/river",
+  "largest_color_share": 0.381,
+  "bottom_row_colors": [
+   "river"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#ffb38f",
+    "px64": 1561,
+    "grains128": 6244,
+    "share": 0.381,
+    "regions": 11,
+    "largest_region_share": 0.311,
+    "small_region_px": 0,
+    "thin_px": 41,
+    "pale": false
+   },
+   "wheel": {
+    "color": "#f6f0ff",
+    "px64": 844,
+    "grains128": 3376,
+    "share": 0.206,
+    "regions": 3,
+    "largest_region_share": 0.981,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": true
+   },
+   "pod": {
+    "color": "#4a3d9c",
+    "px64": 565,
+    "grains128": 2260,
+    "share": 0.138,
+    "regions": 16,
+    "largest_region_share": 0.352,
+    "small_region_px": 0,
+    "thin_px": 15,
+    "pale": false
+   },
+   "river": {
+    "color": "#4fb6e8",
+    "px64": 512,
+    "grains128": 2048,
+    "share": 0.125,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "bridge": {
+    "color": "#3fae7f",
+    "px64": 614,
+    "grains128": 2456,
+    "share": 0.15,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

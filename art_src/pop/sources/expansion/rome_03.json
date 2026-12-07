@@ -1,0 +1,94 @@
+{
+ "stage": "rome_03",
+ "destination": "rome",
+ "subject": "vespa",
+ "subject_ko": "스쿠터",
+ "subject_en": "Scooter",
+ "palette": {
+  "sky": "#ffd98a",
+  "body": "#4fc6b0",
+  "dark": "#2b2b3a",
+  "seat": "#8a5a3c",
+  "road": "#8d93b0"
+ },
+ "names_ko": {
+  "sky": "배경",
+  "body": "스쿠터",
+  "dark": "바퀴·핸들",
+  "seat": "안장",
+  "road": "도로"
+ },
+ "note": "둥근 민트 차체의 클래식 스쿠터, 갈색 안장",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 13,
+  "thin_share": 0.004,
+  "small_region_share": 0.0,
+  "min_delta_e": 43.7,
+  "min_pair": "dark/road",
+  "largest_color_share": 0.448,
+  "bottom_row_colors": [
+   "road"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#ffd98a",
+    "px64": 1837,
+    "grains128": 7348,
+    "share": 0.448,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 6,
+    "pale": false
+   },
+   "body": {
+    "color": "#4fc6b0",
+    "px64": 805,
+    "grains128": 3220,
+    "share": 0.197,
+    "regions": 4,
+    "largest_region_share": 0.821,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": false
+   },
+   "dark": {
+    "color": "#2b2b3a",
+    "px64": 264,
+    "grains128": 1056,
+    "share": 0.064,
+    "regions": 3,
+    "largest_region_share": 0.432,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "seat": {
+    "color": "#8a5a3c",
+    "px64": 398,
+    "grains128": 1592,
+    "share": 0.097,
+    "regions": 4,
+    "largest_region_share": 0.367,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   },
+   "road": {
+    "color": "#8d93b0",
+    "px64": 792,
+    "grains128": 3168,
+    "share": 0.193,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

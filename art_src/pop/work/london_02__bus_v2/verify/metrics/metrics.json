@@ -1,0 +1,872 @@
+{
+	"london_02:pop_bus": {
+		"id": "london_02:pop_bus",
+		"runs": [
+			{
+				"drags": 34,
+				"seconds": 28.6,
+				"seed": -1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 8,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.799,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.008
+					},
+					"30": {
+						"collected": 0.301,
+						"components": 425,
+						"drags": 5,
+						"grains": 11460,
+						"intake_colors": 4,
+						"intake_runs": 21,
+						"largest": 0.741,
+						"original": 0.343,
+						"ready_blocks": 0,
+						"seconds": 9.2,
+						"small_share": 0.069,
+						"speckle": 0.169
+					},
+					"50": {
+						"collected": 0.501,
+						"components": 493,
+						"drags": 10,
+						"grains": 8183,
+						"intake_colors": 3,
+						"intake_runs": 8,
+						"largest": 0.56,
+						"original": 0.293,
+						"ready_blocks": 0,
+						"seconds": 15.1,
+						"small_share": 0.117,
+						"speckle": 0.236
+					},
+					"80": {
+						"collected": 0.801,
+						"components": 182,
+						"drags": 19,
+						"grains": 3267,
+						"intake_colors": 2,
+						"intake_runs": 5,
+						"largest": 0.612,
+						"original": 0.062,
+						"ready_blocks": 1,
+						"seconds": 23.2,
+						"small_share": 0.096,
+						"speckle": 0.215
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.178,
+				"wall_ms": 5813
+			},
+			{
+				"drags": 33,
+				"seconds": 28.7,
+				"seed": 0,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 8,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.799,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.008
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 424,
+						"drags": 4,
+						"grains": 11462,
+						"intake_colors": 4,
+						"intake_runs": 15,
+						"largest": 0.716,
+						"original": 0.402,
+						"ready_blocks": 0,
+						"seconds": 9.1,
+						"small_share": 0.062,
+						"speckle": 0.169
+					},
+					"50": {
+						"collected": 0.501,
+						"components": 554,
+						"drags": 9,
+						"grains": 8183,
+						"intake_colors": 4,
+						"intake_runs": 12,
+						"largest": 0.633,
+						"original": 0.299,
+						"ready_blocks": 1,
+						"seconds": 15.2,
+						"small_share": 0.127,
+						"speckle": 0.254
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 4,
+						"drags": 31,
+						"grains": 3275,
+						"intake_colors": 2,
+						"intake_runs": 7,
+						"largest": 0.998,
+						"original": 0.024,
+						"ready_blocks": 1,
+						"seconds": 23.4,
+						"small_share": 0.001,
+						"speckle": 0.018
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.107,
+				"wall_ms": 5676
+			},
+			{
+				"drags": 33,
+				"seconds": 28.7,
+				"seed": 1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 8,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.799,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.008
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 424,
+						"drags": 4,
+						"grains": 11462,
+						"intake_colors": 4,
+						"intake_runs": 15,
+						"largest": 0.716,
+						"original": 0.402,
+						"ready_blocks": 0,
+						"seconds": 9.1,
+						"small_share": 0.062,
+						"speckle": 0.169
+					},
+					"50": {
+						"collected": 0.501,
+						"components": 554,
+						"drags": 9,
+						"grains": 8183,
+						"intake_colors": 4,
+						"intake_runs": 12,
+						"largest": 0.633,
+						"original": 0.299,
+						"ready_blocks": 1,
+						"seconds": 15.2,
+						"small_share": 0.127,
+						"speckle": 0.254
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 4,
+						"drags": 31,
+						"grains": 3275,
+						"intake_colors": 2,
+						"intake_runs": 7,
+						"largest": 0.998,
+						"original": 0.024,
+						"ready_blocks": 1,
+						"seconds": 23.4,
+						"small_share": 0.001,
+						"speckle": 0.018
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.129,
+				"wall_ms": 5711
+			},
+			{
+				"drags": 29,
+				"seconds": 27.6,
+				"seed": 2,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 8,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.799,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.008
+					},
+					"30": {
+						"collected": 0.301,
+						"components": 425,
+						"drags": 5,
+						"grains": 11460,
+						"intake_colors": 4,
+						"intake_runs": 21,
+						"largest": 0.741,
+						"original": 0.343,
+						"ready_blocks": 0,
+						"seconds": 9.2,
+						"small_share": 0.069,
+						"speckle": 0.169
+					},
+					"50": {
+						"collected": 0.501,
+						"components": 493,
+						"drags": 10,
+						"grains": 8183,
+						"intake_colors": 3,
+						"intake_runs": 8,
+						"largest": 0.56,
+						"original": 0.293,
+						"ready_blocks": 0,
+						"seconds": 15.1,
+						"small_share": 0.117,
+						"speckle": 0.236
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 124,
+						"drags": 25,
+						"grains": 3274,
+						"intake_colors": 3,
+						"intake_runs": 17,
+						"largest": 0.719,
+						"original": 0.071,
+						"ready_blocks": 2,
+						"seconds": 22.3,
+						"small_share": 0.072,
+						"speckle": 0.12
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.274,
+				"wall_ms": 5668
+			},
+			{
+				"drags": 33,
+				"seconds": 26.7,
+				"seed": 3,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 8,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.799,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.008
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 398,
+						"drags": 7,
+						"grains": 11465,
+						"intake_colors": 4,
+						"intake_runs": 15,
+						"largest": 0.745,
+						"original": 0.35,
+						"ready_blocks": 0,
+						"seconds": 9.3,
+						"small_share": 0.064,
+						"speckle": 0.167
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 480,
+						"drags": 7,
+						"grains": 8192,
+						"intake_colors": 4,
+						"intake_runs": 17,
+						"largest": 0.673,
+						"original": 0.306,
+						"ready_blocks": 0,
+						"seconds": 14.8,
+						"small_share": 0.105,
+						"speckle": 0.219
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 84,
+						"drags": 20,
+						"grains": 3273,
+						"intake_colors": 4,
+						"intake_runs": 5,
+						"largest": 0.813,
+						"original": 0.207,
+						"ready_blocks": 0,
+						"seconds": 21.7,
+						"small_share": 0.049,
+						"speckle": 0.1
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.139,
+				"wall_ms": 5324
+			}
+		],
+		"static": {
+			"album": "res://assets/destinations/Sandy_Voyage_Assets_v2/london_album_1024.png",
+			"capacity": {
+				"bus": 4736,
+				"dark": 1032,
+				"road": 2484,
+				"sky": 4184,
+				"window": 3948
+			},
+			"capacity_equals_sand": true,
+			"colors": 5,
+			"errors": [],
+			"min_delta_e": 32.1,
+			"min_pair": "dark/road",
+			"puzzle": "res://assets/puzzles/london/london_02_pop_bus_128.png",
+			"sand": {
+				"bus": 4736,
+				"dark": 1032,
+				"road": 2484,
+				"sky": 4184,
+				"window": 3948
+			},
+			"total": 16384
+		},
+		"summary": {
+			"at": {
+				"0": {
+					"collected": 0.0,
+					"components": 8.0,
+					"drags": 0.0,
+					"grains": 16384.0,
+					"intake_colors": 1.0,
+					"intake_runs": 1.0,
+					"largest": 0.799,
+					"original": 1.0,
+					"ready_blocks": 0.0,
+					"seconds": 0.0,
+					"small_share": 0.0,
+					"speckle": 0.008
+				},
+				"30": {
+					"collected": 0.3,
+					"components": 419.2,
+					"drags": 5.0,
+					"grains": 11461.8,
+					"intake_colors": 4.0,
+					"intake_runs": 17.4,
+					"largest": 0.732,
+					"original": 0.368,
+					"ready_blocks": 0.0,
+					"seconds": 9.18,
+					"small_share": 0.065,
+					"speckle": 0.169
+				},
+				"50": {
+					"collected": 0.501,
+					"components": 514.8,
+					"drags": 9.0,
+					"grains": 8184.8,
+					"intake_colors": 3.6,
+					"intake_runs": 11.4,
+					"largest": 0.612,
+					"original": 0.298,
+					"ready_blocks": 0.4,
+					"seconds": 15.08,
+					"small_share": 0.119,
+					"speckle": 0.24
+				},
+				"80": {
+					"collected": 0.8,
+					"components": 79.6,
+					"drags": 25.2,
+					"grains": 3272.8,
+					"intake_colors": 2.6,
+					"intake_runs": 8.2,
+					"largest": 0.828,
+					"original": 0.078,
+					"ready_blocks": 1.0,
+					"seconds": 22.8,
+					"small_share": 0.044,
+					"speckle": 0.094
+				}
+			},
+			"cleared": 5,
+			"drags": [
+				34,
+				33,
+				33,
+				29,
+				33
+			],
+			"runs": 5,
+			"seconds": [
+				28.6,
+				28.7,
+				28.7,
+				27.6,
+				26.7
+			]
+		}
+	},
+	"london_02__bus_v2": {
+		"id": "london_02__bus_v2",
+		"runs": [
+			{
+				"drags": 32,
+				"seconds": 27.6,
+				"seed": -1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 32,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.704,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.021
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 963,
+						"drags": 15,
+						"grains": 11465,
+						"intake_colors": 4,
+						"intake_runs": 19,
+						"largest": 0.549,
+						"original": 0.298,
+						"ready_blocks": 0,
+						"seconds": 9.6,
+						"small_share": 0.162,
+						"speckle": 0.319
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 814,
+						"drags": 17,
+						"grains": 8190,
+						"intake_colors": 3,
+						"intake_runs": 14,
+						"largest": 0.552,
+						"original": 0.218,
+						"ready_blocks": 2,
+						"seconds": 14.8,
+						"small_share": 0.189,
+						"speckle": 0.319
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 52,
+						"drags": 26,
+						"grains": 3270,
+						"intake_colors": 2,
+						"intake_runs": 4,
+						"largest": 0.97,
+						"original": 0.191,
+						"ready_blocks": 1,
+						"seconds": 22.3,
+						"small_share": 0.019,
+						"speckle": 0.047
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.593,
+				"wall_ms": 6350
+			},
+			{
+				"drags": 43,
+				"seconds": 28.8,
+				"seed": 0,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 32,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.704,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.021
+					},
+					"30": {
+						"collected": 0.301,
+						"components": 846,
+						"drags": 14,
+						"grains": 11460,
+						"intake_colors": 3,
+						"intake_runs": 8,
+						"largest": 0.474,
+						"original": 0.323,
+						"ready_blocks": 0,
+						"seconds": 9.4,
+						"small_share": 0.137,
+						"speckle": 0.291
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 688,
+						"drags": 15,
+						"grains": 8192,
+						"intake_colors": 3,
+						"intake_runs": 14,
+						"largest": 0.576,
+						"original": 0.231,
+						"ready_blocks": 1,
+						"seconds": 14.7,
+						"small_share": 0.163,
+						"speckle": 0.298
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 411,
+						"drags": 23,
+						"grains": 3275,
+						"intake_colors": 4,
+						"intake_runs": 30,
+						"largest": 0.548,
+						"original": 0.276,
+						"ready_blocks": 0,
+						"seconds": 23.1,
+						"small_share": 0.224,
+						"speckle": 0.311
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.434,
+				"wall_ms": 6321
+			},
+			{
+				"drags": 40,
+				"seconds": 28.8,
+				"seed": 1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 32,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.704,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.021
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 963,
+						"drags": 15,
+						"grains": 11465,
+						"intake_colors": 4,
+						"intake_runs": 19,
+						"largest": 0.549,
+						"original": 0.298,
+						"ready_blocks": 0,
+						"seconds": 9.6,
+						"small_share": 0.162,
+						"speckle": 0.319
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 1080,
+						"drags": 17,
+						"grains": 8191,
+						"intake_colors": 4,
+						"intake_runs": 32,
+						"largest": 0.342,
+						"original": 0.155,
+						"ready_blocks": 1,
+						"seconds": 15.1,
+						"small_share": 0.277,
+						"speckle": 0.431
+					},
+					"80": {
+						"collected": 0.801,
+						"components": 156,
+						"drags": 32,
+						"grains": 3267,
+						"intake_colors": 2,
+						"intake_runs": 28,
+						"largest": 0.533,
+						"original": 0.067,
+						"ready_blocks": 1,
+						"seconds": 23.4,
+						"small_share": 0.082,
+						"speckle": 0.133
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.441,
+				"wall_ms": 6309
+			},
+			{
+				"drags": 36,
+				"seconds": 28.6,
+				"seed": 2,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 32,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.704,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.021
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 743,
+						"drags": 12,
+						"grains": 11463,
+						"intake_colors": 4,
+						"intake_runs": 7,
+						"largest": 0.601,
+						"original": 0.368,
+						"ready_blocks": 0,
+						"seconds": 9.3,
+						"small_share": 0.119,
+						"speckle": 0.268
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 876,
+						"drags": 16,
+						"grains": 8185,
+						"intake_colors": 4,
+						"intake_runs": 19,
+						"largest": 0.486,
+						"original": 0.154,
+						"ready_blocks": 0,
+						"seconds": 15.5,
+						"small_share": 0.216,
+						"speckle": 0.345
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 284,
+						"drags": 27,
+						"grains": 3275,
+						"intake_colors": 3,
+						"intake_runs": 38,
+						"largest": 0.531,
+						"original": 0.035,
+						"ready_blocks": 2,
+						"seconds": 23.8,
+						"small_share": 0.16,
+						"speckle": 0.278
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.251,
+				"wall_ms": 5925
+			},
+			{
+				"drags": 37,
+				"seconds": 28.7,
+				"seed": 3,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 32,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.704,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.021
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 743,
+						"drags": 12,
+						"grains": 11463,
+						"intake_colors": 4,
+						"intake_runs": 7,
+						"largest": 0.601,
+						"original": 0.368,
+						"ready_blocks": 0,
+						"seconds": 9.3,
+						"small_share": 0.119,
+						"speckle": 0.268
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 876,
+						"drags": 16,
+						"grains": 8185,
+						"intake_colors": 4,
+						"intake_runs": 19,
+						"largest": 0.486,
+						"original": 0.154,
+						"ready_blocks": 0,
+						"seconds": 15.5,
+						"small_share": 0.216,
+						"speckle": 0.345
+					},
+					"80": {
+						"collected": 0.801,
+						"components": 184,
+						"drags": 27,
+						"grains": 3267,
+						"intake_colors": 3,
+						"intake_runs": 19,
+						"largest": 0.716,
+						"original": 0.104,
+						"ready_blocks": 2,
+						"seconds": 23.7,
+						"small_share": 0.11,
+						"speckle": 0.174
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.313,
+				"wall_ms": 6032
+			}
+		],
+		"static": {
+			"album": "res://assets/destinations/Sandy_Voyage_Assets_v2/london_album_1024.png",
+			"capacity": {
+				"bus": 5208,
+				"dark": 1556,
+				"road": 2828,
+				"sky": 2884,
+				"window": 3908
+			},
+			"capacity_equals_sand": true,
+			"colors": 5,
+			"errors": [],
+			"min_delta_e": 32.1,
+			"min_pair": "dark/road",
+			"puzzle": "res://tests/art_staging/london_02__bus_v2/london_02__bus_v2_128.png",
+			"sand": {
+				"bus": 5208,
+				"dark": 1556,
+				"road": 2828,
+				"sky": 2884,
+				"window": 3908
+			},
+			"total": 16384
+		},
+		"summary": {
+			"at": {
+				"0": {
+					"collected": 0.0,
+					"components": 32.0,
+					"drags": 0.0,
+					"grains": 16384.0,
+					"intake_colors": 1.0,
+					"intake_runs": 1.0,
+					"largest": 0.704,
+					"original": 1.0,
+					"ready_blocks": 0.0,
+					"seconds": 0.0,
+					"small_share": 0.0,
+					"speckle": 0.021
+				},
+				"30": {
+					"collected": 0.3,
+					"components": 851.6,
+					"drags": 13.6,
+					"grains": 11463.2,
+					"intake_colors": 3.8,
+					"intake_runs": 12.0,
+					"largest": 0.555,
+					"original": 0.331,
+					"ready_blocks": 0.0,
+					"seconds": 9.44,
+					"small_share": 0.14,
+					"speckle": 0.293
+				},
+				"50": {
+					"collected": 0.5,
+					"components": 866.8,
+					"drags": 16.2,
+					"grains": 8188.6,
+					"intake_colors": 3.6,
+					"intake_runs": 19.6,
+					"largest": 0.488,
+					"original": 0.182,
+					"ready_blocks": 0.8,
+					"seconds": 15.12,
+					"small_share": 0.212,
+					"speckle": 0.348
+				},
+				"80": {
+					"collected": 0.8,
+					"components": 217.4,
+					"drags": 27.0,
+					"grains": 3270.8,
+					"intake_colors": 2.8,
+					"intake_runs": 23.8,
+					"largest": 0.66,
+					"original": 0.135,
+					"ready_blocks": 1.2,
+					"seconds": 23.26,
+					"small_share": 0.119,
+					"speckle": 0.189
+				}
+			},
+			"cleared": 5,
+			"drags": [
+				32,
+				43,
+				40,
+				36,
+				37
+			],
+			"runs": 5,
+			"seconds": [
+				27.6,
+				28.8,
+				28.8,
+				28.6,
+				28.7
+			]
+		}
+	}
+}

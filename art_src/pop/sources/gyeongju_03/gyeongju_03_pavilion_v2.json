@@ -1,0 +1,92 @@
+{
+ "stage": "gyeongju_03",
+ "subject": "pavilion",
+ "subject_ko": "동궁과 월지 누각",
+ "palette": {
+  "sky": "#f7b9c4",
+  "roof": "#323a72",
+  "wood": "#d3443f",
+  "light": "#ffe08a",
+  "pond": "#2fa79c"
+ },
+ "names_ko": {
+  "sky": "노을 하늘",
+  "roof": "기와지붕",
+  "wood": "기둥·난간",
+  "light": "불빛·석축",
+  "pond": "월지"
+ },
+ "note": "처마가 휘어 오른 팔작지붕 누각, 불 켜진 방과 붉은 기둥·난간, 석축, 연못 반영(잔물결)",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 19,
+  "thin_share": 0.018,
+  "small_region_share": 0.0,
+  "min_delta_e": 49.9,
+  "min_pair": "sky/light",
+  "largest_color_share": 0.282,
+  "bottom_row_colors": [
+   "pond"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#f7b9c4",
+    "px64": 871,
+    "grains128": 3484,
+    "share": 0.213,
+    "regions": 3,
+    "largest_region_share": 0.966,
+    "small_region_px": 0,
+    "thin_px": 10,
+    "pale": true
+   },
+   "roof": {
+    "color": "#323a72",
+    "px64": 1154,
+    "grains128": 4616,
+    "share": 0.282,
+    "regions": 3,
+    "largest_region_share": 0.607,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "wood": {
+    "color": "#d3443f",
+    "px64": 416,
+    "grains128": 1664,
+    "share": 0.102,
+    "regions": 2,
+    "largest_region_share": 0.803,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "light": {
+    "color": "#ffe08a",
+    "px64": 596,
+    "grains128": 2384,
+    "share": 0.146,
+    "regions": 9,
+    "largest_region_share": 0.564,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "pond": {
+    "color": "#2fa79c",
+    "px64": 1059,
+    "grains128": 4236,
+    "share": 0.259,
+    "regions": 2,
+    "largest_region_share": 0.863,
+    "small_region_px": 0,
+    "thin_px": 57,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

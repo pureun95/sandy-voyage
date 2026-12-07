@@ -20,14 +20,11 @@ func _ready() -> void:
 	if continent_id == "":
 		var cur := TravelCatalog.current_destination(save)
 		continent_id = str(TravelCatalog.destination(cur).get("continent", "")) if cur != "" else str(TravelCatalog.continents()[0].id)
-	var bg := ColorRect.new()
-	bg.color = UiKit.BG
-	bg.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	add_child(bg)
+	UiKit.background(self, Glass.theme_for("", continent_id))
 	var total := TravelCatalog.destinations().size() * TravelCatalog.stages_per_destination()
-	UiKit.top_bar(self, "여행 앨범", func(): back_requested.emit(),
-		UiKit.chip("엽서 %d/%d" % [TravelCatalog.total_postcards(save), total], "book"))
-	var stamps := UiKit.label("방문 완료 스탬프 %d / %d곳" % [TravelCatalog.total_stamps(save), TravelCatalog.destinations().size()],
+	UiKit.top_bar(self, Loc.t("album.title"), func(): back_requested.emit(),
+		UiKit.chip(Loc.t("album.count", [TravelCatalog.total_postcards(save), total]), "book"))
+	var stamps := UiKit.label(Loc.t("album.stamps", [TravelCatalog.total_stamps(save), TravelCatalog.destinations().size()]),
 		18, UiKit.TEXT_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
 	stamps.position = Vector2(0, 98)
 	stamps.size = Vector2(720, 26)
@@ -61,6 +58,7 @@ func _ready() -> void:
 	_list.add_theme_constant_override("separation", 20)
 	pad.add_child(_list)
 	_show(continent_id)
+	UiKit.fit_screen(self, "top")
 
 
 func _show(cid: String) -> void:
@@ -70,11 +68,8 @@ func _show(cid: String) -> void:
 	for c in TravelCatalog.continents():
 		var pr := TravelCatalog.continent_progress(App.save, c.id)
 		var id: String = c.id
-		var b := UiKit.px_button("%s %d/%d" % [c.name_ko, pr.stamps, pr.total], func(): _show(id), "chip", 18)
-		if id == cid:
-			b.add_theme_stylebox_override("normal", PixelBox.make(UiKit.TEXT, UiKit.TEXT, Color.TRANSPARENT, Color.TRANSPARENT, 0.0, 6.0))
-			for k in ["font_color", "font_hover_color", "font_pressed_color"]:
-				b.add_theme_color_override(k, Color.WHITE)
+		var b := UiKit.px_button("%s %d/%d" % [Loc.continent(c.id), pr.stamps, pr.total], func(): _show(id), "chip", 18)
+		UiKit.select_chip(b, id == cid)
 		_tabs.add_child(b)
 	for ch in _list.get_children():
 		ch.queue_free()
@@ -85,7 +80,7 @@ func _show(cid: String) -> void:
 	for d in ready_list:
 		_list.add_child(_page(d))
 	if not later.is_empty():
-		var h := UiKit.title("준비 중인 여행지 %d곳" % later.size(), 20, UiKit.TEXT_SOFT)
+		var h := UiKit.title(Loc.t("album.later", later.size()), 20, UiKit.TEXT_SOFT)
 		_list.add_child(h)
 		for d in later:
 			_list.add_child(_later_row(d))
@@ -94,19 +89,19 @@ func _show(cid: String) -> void:
 func _page(d: Dictionary) -> Control:
 	var save := App.save
 	var card := Panel.new()
-	card.add_theme_stylebox_override("panel", UiKit.card_box())
+	UiKit.skin(card, "card")
 	card.custom_minimum_size = Vector2(664, 300)
 	var n := TravelCatalog.cleared_count(save, d.id)
 	var total := TravelCatalog.stages_per_destination()
-	var head := UiKit.row([UiKit.title(str(d.name_ko), 28),
-		UiKit.label("%s · 엽서 %d/%d%s" % [d.country_ko, n, total, "" if d.access == "free" else " · 여행 패스"], 16, UiKit.TEXT_SOFT)], 12)
+	var head := UiKit.row([UiKit.title(Loc.dest(d.id), 28),
+		UiKit.label(Loc.t("album.page", [Loc.country(d.id), n, total]) + ("" if d.access == "free" else Loc.t("album.page_pass")), 16, UiKit.TEXT_SOFT)], 12)
 	head.position = Vector2(22, 16)
 	card.add_child(head)
 	var stamp: StampMark
 	if TravelCatalog.is_visited(save, d.id):
-		stamp = StampMark.create("VISITED\n%s" % d.name_ko, 84, -10.0)
+		stamp = StampMark.create("VISITED\n%s" % Loc.dest(d.id), 84, -10.0)
 	else:
-		stamp = StampMark.create("방문 전", 72, -10.0, UiKit.LOCKED, true)
+		stamp = StampMark.create(Loc.t("album.not_visited"), 72, -10.0, UiKit.LOCKED, true)
 	stamp.position = Vector2(664 - stamp.size.x - 14, 4)
 	card.add_child(stamp)
 	for i in total:
@@ -120,13 +115,13 @@ func _page(d: Dictionary) -> Control:
 		slot.position = Vector2(20 + i * 212, 72)
 		slot.size = Vector2(200, 214)
 		card.add_child(slot)
-		var pc := UiKit.postcard(TravelCatalog.postcard_path(d.id, k) if built else "", Vector2(188, 140), "", "준비 중" if not built else "", not got, 6.0)
+		var pc := UiKit.postcard(TravelCatalog.postcard_path(d.id, k) if built else "", Vector2(188, 140), "", Loc.t("common.coming_soon") if not built else "", not got, 6.0)
 		slot.add_child(pc)
 		if built and not got:
 			var lock := UiKit.icon("lock", UiKit.LOCKED, 5)
 			lock.position = Vector2(84, 54)
 			slot.add_child(lock)
-		var cap := UiKit.title("%d. %s" % [k, TravelCatalog.stage_title(sid)] if built else "%d. 준비 중" % k, 17,
+		var cap := UiKit.title("%d. %s" % [k, TravelCatalog.stage_title(sid)] if built else Loc.t("album.soon_n", k), 17,
 			UiKit.TEXT if got else UiKit.TEXT_SOFT)
 		cap.position = Vector2(2, 158)
 		cap.size = Vector2(196, 26)
@@ -135,9 +130,9 @@ func _page(d: Dictionary) -> Control:
 		var when := ""
 		if got:
 			var at := save.clear_time(sid)
-			when = Time.get_date_string_from_unix_time(at) if at > 0 else "획득"
+			when = Time.get_date_string_from_unix_time(at) if at > 0 else Loc.t("album.got")
 		elif built:
-			when = "미획득"
+			when = Loc.t("album.not_got")
 		var w := UiKit.label(when, 14, UiKit.TEXT_SOFT)
 		w.position = Vector2(2, 184)
 		slot.add_child(w)
@@ -149,13 +144,13 @@ func _page(d: Dictionary) -> Control:
 
 func _later_row(d: Dictionary) -> Control:
 	var card := Panel.new()
-	card.add_theme_stylebox_override("panel", PixelBox.make(UiKit.BG, UiKit.PIP_OFF))
+	UiKit.skin(card, "muted")
 	card.custom_minimum_size = Vector2(664, 74)
-	var sub := UiKit.label("%s · %s" % [d.country_ko, d.subject_ko], 15, UiKit.TEXT_SOFT)
+	var sub := UiKit.label("%s · %s" % [Loc.country(d.id), Loc.landmark(d.id)], 15, UiKit.TEXT_SOFT)
 	sub.clip_text = true
 	sub.custom_minimum_size = Vector2(10, 0)
 	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var head := UiKit.row([UiKit.title(str(d.name_ko), 22, UiKit.TEXT_SOFT), sub], 10)
+	var head := UiKit.row([UiKit.title(Loc.dest(d.id), 22, UiKit.TEXT_SOFT), sub], 10)
 	head.position = Vector2(22, 18)
 	head.size = Vector2(430, 40)
 	card.add_child(head)
@@ -172,13 +167,24 @@ func _later_row(d: Dictionary) -> Control:
 
 func _full(d: Dictionary, k: int) -> void:
 	var sid := TravelCatalog.stage_id(d.id, k)
+	var vs := get_viewport_rect().size
 	var o := UiKit.dimmer(self, 0.0)
 	var dim: ColorRect = o.get_child(0)
-	dim.color = Color(UiKit.BG, 0.96)
-	var t := UiKit.title("%s · %d. %s" % [d.name_ko, k, TravelCatalog.stage_title(sid)], 34, UiKit.TEXT, HORIZONTAL_ALIGNMENT_CENTER)
-	t.position = Vector2(0, 190)
+	dim.color = Color(UiKit.BG, 0.96) if not UiKit.GLASS else Color(Glass.SHADOW, 0.55)
+	var box := Control.new()  # 720x1280 design column, centred on the screen
+	box.size = Vector2(720, 1280)
+	box.position = ((vs - box.size) * 0.5).round()
+	box.mouse_filter = MOUSE_FILTER_IGNORE
+	o.add_child(box)
+	if UiKit.GLASS:
+		var frame := Glass.surface("photo", Rect2(6, 256, 708, 708))
+		frame.set_param("ring", 12.0)
+		box.add_child(frame)
+	var t := UiKit.title("%s · %d. %s" % [Loc.dest(d.id), k, TravelCatalog.stage_title(sid)], 34,
+		Color.WHITE if UiKit.GLASS else UiKit.TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+	t.position = Vector2(0, 176)
 	t.size = Vector2(720, 56)
-	o.add_child(t)
+	box.add_child(t)
 	var img := PostcardImage.new()
 	img.path = TravelCatalog.postcard_path(d.id, k)
 	img.full_res = true
@@ -186,16 +192,31 @@ func _full(d: Dictionary, k: int) -> void:
 	img.position = Vector2(20, 270)
 	img.size = Vector2(680, 680)
 	img.mouse_filter = MOUSE_FILTER_IGNORE
-	o.add_child(img)
+	box.add_child(img)
+	var played := StageLoader.with_variant(StageLoader.get_stage(sid), App.puzzle_variant(sid))
+	var subject := Loc.subject(str(played.get("puzzle_subject_ko", "")))
 	var at := App.save.clear_time(sid)
-	var when := UiKit.label(Time.get_date_string_from_unix_time(at) if at > 0 else "", 20, UiKit.TEXT_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
-	when.position = Vector2(0, 966)
+	var line := Time.get_date_string_from_unix_time(at) if at > 0 else ""
+	if subject != "":
+		line = ("%s · %s" % [line, Loc.t("album.puzzle", subject)]) if line != "" else Loc.t("album.puzzle", subject)
+	var soft := Color(1, 1, 1, 0.92) if UiKit.GLASS else UiKit.TEXT_SOFT
+	var when := UiKit.label(line, 20, soft, HORIZONTAL_ALIGNMENT_CENTER)
+	when.position = Vector2(0, 980)
 	when.size = Vector2(720, 30)
-	o.add_child(when)
-	var close := UiKit.label("화면을 누르면 닫혀요", 18, UiKit.TEXT_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
-	close.position = Vector2(0, 1010)
+	box.add_child(when)
+	var close := UiKit.label(Loc.t("album.tap_close"), 18, soft, HORIZONTAL_ALIGNMENT_CENTER)
+	close.position = Vector2(0, 1020)
 	close.size = Vector2(720, 30)
-	o.add_child(close)
+	box.add_child(close)
+	UiKit.pop_in(box, 0.96)
+	o.name = "PostcardView"
+	UiKit.as_popup(o)
 	dim.gui_input.connect(func(e):
 		if e is InputEventMouseButton and e.pressed:
 			o.queue_free())
+
+
+## Android back (main.handle_back, after popups): previous screen.
+func go_back() -> String:
+	back_requested.emit()
+	return "screen"

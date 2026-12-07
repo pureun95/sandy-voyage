@@ -1,0 +1,61 @@
+random plays ...
+sand mixing metrics ...
+{
+ "tag": "fuji_03__fuji_v2",
+ "release": "fuji_03:pop_fuji",
+ "layout_from": "pop_fuji (release layout)",
+ "static_rule": "ok",
+ "validator_ok": true,
+ "new": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   61,
+   62,
+   62
+  ],
+  "seconds_med": 27.2833333333333,
+  "components_start": 9.0,
+  "speckle_30_50_80": [
+   0.132,
+   0.131,
+   0.145
+  ],
+  "small_share_30_50_80": [
+   0.065,
+   0.07,
+   0.09
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 43.2,
+  "capacity_equals_sand": true
+ },
+ "current": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   54,
+   56,
+   59
+  ],
+  "seconds_med": 28.3666666666667,
+  "components_start": 16.0,
+  "speckle_30_50_80": [
+   0.121,
+   0.168,
+   0.1
+  ],
+  "small_share_30_50_80": [
+   0.05,
+   0.08,
+   0.049
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 43.2,
+  "capacity_equals_sand": true
+ },
+ "layout_reusable": true,
+ "verdict": "release layout fits this art (still needs a person to play it)"
+}

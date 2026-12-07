@@ -1,0 +1,292 @@
+{
+ "tag": "hawaii_03__hibiscus_v2",
+ "stage": "hawaii_03",
+ "base_variant": "pop_hibiscus",
+ "name": "hibiscus_v2",
+ "subject_ko": "히비스커스",
+ "destination": "hawaii",
+ "palette": {
+  "sky": "#74ccfb",
+  "sea": "#2a72dc",
+  "petal": "#ff4f86",
+  "leaf": "#33c25e",
+  "center": "#ffd45a"
+ },
+ "palette_ref": {
+  "sky": "#6ec4fa",
+  "sea": "#1f6bd6",
+  "petal": "#ff4f8b",
+  "leaf": "#2fc05a",
+  "center": "#ffd34e"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "sea": "바다",
+  "petal": "꽃잎",
+  "leaf": "잎",
+  "center": "꽃술"
+ },
+ "layout_from": "pop_hibiscus (release layout)",
+ "layout": {
+  "physics": "gravity",
+  "collect": "suction",
+  "diagonal_needs_side_gap": false,
+  "column_wake": true,
+  "board": {
+   "cols": 8,
+   "rows": 5
+  },
+  "walls": [
+   [
+    5,
+    3
+   ]
+  ],
+  "blocks": [
+   {
+    "id": "sk0",
+    "color": "sky",
+    "shape": "I3h",
+    "pos": [
+     4,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "se1",
+    "color": "sea",
+    "shape": "I2v",
+    "pos": [
+     1,
+     1
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "pe2",
+    "color": "petal",
+    "shape": "dot",
+    "pos": [
+     1,
+     4
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "le3",
+    "color": "leaf",
+    "shape": "I2h",
+    "pos": [
+     0,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "ce4",
+    "color": "center",
+    "shape": "I2h",
+    "pos": [
+     6,
+     3
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "pe5",
+    "color": "petal",
+    "shape": "T",
+    "pos": [
+     2,
+     2
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "sk6",
+    "color": "sky",
+    "shape": "I3h",
+    "pos": [
+     5,
+     1
+    ],
+    "capacity": "auto"
+   }
+  ]
+ },
+ "final": "auto (03_clean_64.png)",
+ "source": "art_src\\pop\\work\\hawaii_03__hibiscus_v2\\00_source.png",
+ "source_size": [
+  64,
+  64
+ ],
+ "source_distinct_colors": 5,
+ "min_region": 3,
+ "cleanup_changed_px": 0,
+ "source_share": {
+  "sky": 0.233,
+  "sea": 0.168,
+  "petal": 0.365,
+  "leaf": 0.166,
+  "center": 0.069
+ },
+ "share_drift": {
+  "sky": 0.0,
+  "sea": 0.0,
+  "petal": 0.0,
+  "leaf": 0.0,
+  "center": 0.0
+ },
+ "notes": [],
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 8,
+  "thin_share": 0.009,
+  "small_region_share": 0.0,
+  "min_delta_e": 51.0,
+  "min_pair": "sky/sea",
+  "largest_color_share": 0.365,
+  "bottom_row_colors": [
+   "sea"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#74ccfb",
+    "px64": 954,
+    "grains128": 3816,
+    "share": 0.233,
+    "regions": 2,
+    "largest_region_share": 0.789,
+    "small_region_px": 0,
+    "thin_px": 10,
+    "pale": false
+   },
+   "sea": {
+    "color": "#2a72dc",
+    "px64": 687,
+    "grains128": 2748,
+    "share": 0.168,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "petal": {
+    "color": "#ff4f86",
+    "px64": 1496,
+    "grains128": 5984,
+    "share": 0.365,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 10,
+    "pale": false
+   },
+   "leaf": {
+    "color": "#33c25e",
+    "px64": 678,
+    "grains128": 2712,
+    "share": 0.166,
+    "regions": 3,
+    "largest_region_share": 0.413,
+    "small_region_px": 0,
+    "thin_px": 10,
+    "pale": false
+   },
+   "center": {
+    "color": "#ffd45a",
+    "px64": 281,
+    "grains128": 1124,
+    "share": 0.069,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": false
+   }
+  },
+  "block_capacity_128": {
+   "sk0": 1908,
+   "sk6": 1908,
+   "se1": 2748,
+   "pe2": 1197,
+   "pe5": 4787,
+   "le3": 2712,
+   "ce4": 1124
+  },
+  "block_capacity_64": {
+   "sk0": 477,
+   "sk6": 477,
+   "se1": 687,
+   "pe2": 300,
+   "pe5": 1196,
+   "le3": 678,
+   "ce4": 281
+  },
+  "min_block_capacity_128": 1124,
+  "warnings": []
+ },
+ "verify": {
+  "tag": "hawaii_03__hibiscus_v2",
+  "release": "hawaii_03:pop_hibiscus",
+  "layout_from": "pop_hibiscus (release layout)",
+  "static_rule": "ok",
+  "validator_ok": true,
+  "new": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    41,
+    43,
+    52
+   ],
+   "seconds_med": 31.4,
+   "components_start": 8.0,
+   "speckle_30_50_80": [
+    0.106,
+    0.213,
+    0.097
+   ],
+   "small_share_30_50_80": [
+    0.037,
+    0.108,
+    0.041
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 51.0,
+   "capacity_equals_sand": true
+  },
+  "current": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    43,
+    47,
+    50
+   ],
+   "seconds_med": 31.3,
+   "components_start": 7.0,
+   "speckle_30_50_80": [
+    0.09,
+    0.135,
+    0.265
+   ],
+   "small_share_30_50_80": [
+    0.03,
+    0.053,
+    0.187
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 48.8,
+   "capacity_equals_sand": true
+  },
+  "layout_reusable": true,
+  "verdict": "release layout fits this art (still needs a person to play it)"
+ }
+}

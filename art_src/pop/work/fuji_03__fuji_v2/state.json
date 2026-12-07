@@ -1,0 +1,300 @@
+{
+ "tag": "fuji_03__fuji_v2",
+ "stage": "fuji_03",
+ "base_variant": "pop_fuji",
+ "name": "fuji_v2",
+ "subject_ko": "후지산",
+ "destination": "fuji",
+ "palette": {
+  "sky": "#ffc58a",
+  "sun": "#ff5a4a",
+  "mountain": "#3d6fd1",
+  "snow": "#ffffff",
+  "lake": "#22b5a8"
+ },
+ "palette_ref": {
+  "sky": "#ffc58a",
+  "sun": "#ff5a4a",
+  "mountain": "#3d6fd1",
+  "snow": "#ffffff",
+  "lake": "#22b5a8"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "sun": "해",
+  "mountain": "산",
+  "snow": "눈·구름",
+  "lake": "호수"
+ },
+ "layout_from": "pop_fuji (release layout)",
+ "layout": {
+  "physics": "gravity",
+  "collect": "suction",
+  "diagonal_needs_side_gap": false,
+  "column_wake": true,
+  "board": {
+   "cols": 8,
+   "rows": 5
+  },
+  "walls": [
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    7,
+    4
+   ]
+  ],
+  "blocks": [
+   {
+    "id": "sk0",
+    "color": "sky",
+    "shape": "I3h",
+    "pos": [
+     4,
+     1
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "su1",
+    "color": "sun",
+    "shape": "Jr",
+    "pos": [
+     2,
+     2
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "mo2",
+    "color": "mountain",
+    "shape": "O",
+    "pos": [
+     4,
+     3
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "sn3",
+    "color": "snow",
+    "shape": "Jr",
+    "pos": [
+     2,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "la4",
+    "color": "lake",
+    "shape": "T",
+    "pos": [
+     0,
+     3
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "sk5",
+    "color": "sky",
+    "shape": "Lr",
+    "pos": [
+     0,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "mo6",
+    "color": "mountain",
+    "shape": "O",
+    "pos": [
+     6,
+     2
+    ],
+    "capacity": "auto"
+   }
+  ]
+ },
+ "final": "auto (03_clean_64.png)",
+ "source": "art_src\\pop\\work\\fuji_03__fuji_v2\\00_source.png",
+ "source_size": [
+  64,
+  64
+ ],
+ "source_distinct_colors": 5,
+ "min_region": 3,
+ "cleanup_changed_px": 0,
+ "source_share": {
+  "sky": 0.37,
+  "sun": 0.053,
+  "mountain": 0.313,
+  "snow": 0.075,
+  "lake": 0.189
+ },
+ "share_drift": {
+  "sky": 0.0,
+  "sun": 0.0,
+  "mountain": 0.0,
+  "snow": 0.0,
+  "lake": 0.0
+ },
+ "notes": [],
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 9,
+  "thin_share": 0.009,
+  "small_region_share": 0.0,
+  "min_delta_e": 43.2,
+  "min_pair": "sky/snow",
+  "largest_color_share": 0.37,
+  "bottom_row_colors": [
+   "lake"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#ffc58a",
+    "px64": 1517,
+    "grains128": 6068,
+    "share": 0.37,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 12,
+    "pale": false
+   },
+   "sun": {
+    "color": "#ff5a4a",
+    "px64": 216,
+    "grains128": 864,
+    "share": 0.053,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "mountain": {
+    "color": "#3d6fd1",
+    "px64": 1281,
+    "grains128": 5124,
+    "share": 0.313,
+    "regions": 3,
+    "largest_region_share": 0.934,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": false
+   },
+   "snow": {
+    "color": "#ffffff",
+    "px64": 306,
+    "grains128": 1224,
+    "share": 0.075,
+    "regions": 3,
+    "largest_region_share": 0.627,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   },
+   "lake": {
+    "color": "#22b5a8",
+    "px64": 776,
+    "grains128": 3104,
+    "share": 0.189,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 14,
+    "pale": false
+   }
+  },
+  "block_capacity_128": {
+   "sk0": 3034,
+   "sk5": 3034,
+   "su1": 864,
+   "mo2": 2562,
+   "mo6": 2562,
+   "sn3": 1224,
+   "la4": 3104
+  },
+  "block_capacity_64": {
+   "sk0": 759,
+   "sk5": 758,
+   "su1": 216,
+   "mo2": 641,
+   "mo6": 640,
+   "sn3": 306,
+   "la4": 776
+  },
+  "min_block_capacity_128": 864,
+  "warnings": []
+ },
+ "verify": {
+  "tag": "fuji_03__fuji_v2",
+  "release": "fuji_03:pop_fuji",
+  "layout_from": "pop_fuji (release layout)",
+  "static_rule": "ok",
+  "validator_ok": true,
+  "new": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    61,
+    62,
+    62
+   ],
+   "seconds_med": 27.2833333333333,
+   "components_start": 9.0,
+   "speckle_30_50_80": [
+    0.132,
+    0.131,
+    0.145
+   ],
+   "small_share_30_50_80": [
+    0.065,
+    0.07,
+    0.09
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 43.2,
+   "capacity_equals_sand": true
+  },
+  "current": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    54,
+    56,
+    59
+   ],
+   "seconds_med": 28.3666666666667,
+   "components_start": 16.0,
+   "speckle_30_50_80": [
+    0.121,
+    0.168,
+    0.1
+   ],
+   "small_share_30_50_80": [
+    0.05,
+    0.08,
+    0.049
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 43.2,
+   "capacity_equals_sand": true
+  },
+  "layout_reusable": true,
+  "verdict": "release layout fits this art (still needs a person to play it)"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "stage": "giza_02",
+ "destination": "giza",
+ "subject": "sphinx",
+ "subject_ko": "스핑크스",
+ "subject_en": "Sphinx",
+ "palette": {
+  "sky": "#9fd3ff",
+  "stone": "#d9a35a",
+  "shade": "#6a3f2a",
+  "desert": "#fff1c8",
+  "palm": "#4fa85a"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "stone": "석상",
+  "shade": "줄무늬·그늘",
+  "desert": "사막·얼굴",
+  "palm": "오아시스"
+ },
+ "note": "줄무늬 두건의 스핑크스 옆모습과 앞발, 먼 피라미드, 오아시스 야자",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 23,
+  "thin_share": 0.001,
+  "small_region_share": 0.0,
+  "min_delta_e": 36.7,
+  "min_pair": "stone/desert",
+  "largest_color_share": 0.29,
+  "bottom_row_colors": [
+   "palm"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1167,
+    "grains128": 4668,
+    "share": 0.285,
+    "regions": 3,
+    "largest_region_share": 0.967,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": true
+   },
+   "stone": {
+    "color": "#d9a35a",
+    "px64": 1188,
+    "grains128": 4752,
+    "share": 0.29,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "shade": {
+    "color": "#6a3f2a",
+    "px64": 198,
+    "grains128": 792,
+    "share": 0.048,
+    "regions": 12,
+    "largest_region_share": 0.303,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "desert": {
+    "color": "#fff1c8",
+    "px64": 715,
+    "grains128": 2860,
+    "share": 0.175,
+    "regions": 5,
+    "largest_region_share": 0.512,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "palm": {
+    "color": "#4fa85a",
+    "px64": 828,
+    "grains128": 3312,
+    "share": 0.202,
+    "regions": 2,
+    "largest_region_share": 0.879,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

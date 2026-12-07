@@ -1,0 +1,61 @@
+random plays ...
+sand mixing metrics ...
+{
+ "tag": "london_01__eye_v2",
+ "release": "london_01:pop_booth",
+ "layout_from": "pop_booth (release layout, colors renamed booth:wheel,hedge:bridge,window:pod,street:river)",
+ "static_rule": "ok",
+ "validator_ok": true,
+ "new": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   31,
+   38,
+   42
+  ],
+  "seconds_med": 28.2166666666667,
+  "components_start": 32.0,
+  "speckle_30_50_80": [
+   0.323,
+   0.286,
+   0.077
+  ],
+  "small_share_30_50_80": [
+   0.19,
+   0.181,
+   0.048
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 42.0,
+  "capacity_equals_sand": true
+ },
+ "current": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   34,
+   38,
+   42
+  ],
+  "seconds_med": 27.5166666666667,
+  "components_start": 13.0,
+  "speckle_30_50_80": [
+   0.175,
+   0.17,
+   0.044
+  ],
+  "small_share_30_50_80": [
+   0.071,
+   0.087,
+   0.017
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 46.2,
+  "capacity_equals_sand": true
+ },
+ "layout_reusable": true,
+ "verdict": "release layout fits this art (still needs a person to play it)"
+}

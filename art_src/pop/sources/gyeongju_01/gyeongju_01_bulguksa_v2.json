@@ -1,0 +1,92 @@
+{
+ "stage": "gyeongju_01",
+ "subject": "bulguksa",
+ "subject_ko": "불국사",
+ "palette": {
+  "sky": "#b9a4f5",
+  "roof": "#3e4373",
+  "band": "#2fae86",
+  "pillar": "#d94a3a",
+  "stone": "#efdcb8"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "roof": "지붕·석축 그늘",
+  "band": "단청·문살",
+  "pillar": "기둥",
+  "stone": "석축·계단"
+ },
+ "note": "석축과 돌기둥, 청운교 계단(층계선)과 아치, 처마가 휘어 오른 팔작지붕 자하문, 단청과 문살, 양옆 회랑",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 20,
+  "thin_share": 0.01,
+  "small_region_share": 0.0,
+  "min_delta_e": 44.6,
+  "min_pair": "sky/roof",
+  "largest_color_share": 0.369,
+  "bottom_row_colors": [
+   "stone"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#b9a4f5",
+    "px64": 868,
+    "grains128": 3472,
+    "share": 0.212,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "roof": {
+    "color": "#3e4373",
+    "px64": 1137,
+    "grains128": 4548,
+    "share": 0.278,
+    "regions": 5,
+    "largest_region_share": 0.558,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "band": {
+    "color": "#2fae86",
+    "px64": 332,
+    "grains128": 1328,
+    "share": 0.081,
+    "regions": 7,
+    "largest_region_share": 0.229,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "pillar": {
+    "color": "#d94a3a",
+    "px64": 248,
+    "grains128": 992,
+    "share": 0.061,
+    "regions": 3,
+    "largest_region_share": 0.726,
+    "small_region_px": 0,
+    "thin_px": 32,
+    "pale": false
+   },
+   "stone": {
+    "color": "#efdcb8",
+    "px64": 1511,
+    "grains128": 6044,
+    "share": 0.369,
+    "regions": 4,
+    "largest_region_share": 0.49,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": true
+   }
+  },
+  "warnings": []
+ }
+}

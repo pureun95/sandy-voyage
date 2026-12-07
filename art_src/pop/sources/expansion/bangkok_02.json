@@ -1,0 +1,94 @@
+{
+ "stage": "bangkok_02",
+ "destination": "bangkok",
+ "subject": "elephant",
+ "subject_ko": "코끼리",
+ "subject_en": "Elephant",
+ "palette": {
+  "bg": "#ffc28a",
+  "gray": "#8d93b0",
+  "red": "#e04a5f",
+  "gold": "#ffe85a",
+  "grass": "#6cbf5a"
+ },
+ "names_ko": {
+  "bg": "노을",
+  "gray": "코끼리",
+  "red": "장식 천",
+  "gold": "금장식·해",
+  "grass": "풀"
+ },
+ "note": "장식 천을 두른 코끼리, 둥근 귀와 코, 노을과 해",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 12,
+  "thin_share": 0.007,
+  "small_region_share": 0.0,
+  "min_delta_e": 41.1,
+  "min_pair": "bg/gold",
+  "largest_color_share": 0.321,
+  "bottom_row_colors": [
+   "grass"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "bg": {
+    "color": "#ffc28a",
+    "px64": 1313,
+    "grains128": 5252,
+    "share": 0.321,
+    "regions": 4,
+    "largest_region_share": 0.918,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": false
+   },
+   "gray": {
+    "color": "#8d93b0",
+    "px64": 1023,
+    "grains128": 4092,
+    "share": 0.25,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "red": {
+    "color": "#e04a5f",
+    "px64": 776,
+    "grains128": 3104,
+    "share": 0.189,
+    "regions": 3,
+    "largest_region_share": 0.784,
+    "small_region_px": 0,
+    "thin_px": 23,
+    "pale": false
+   },
+   "gold": {
+    "color": "#ffe85a",
+    "px64": 328,
+    "grains128": 1312,
+    "share": 0.08,
+    "regions": 3,
+    "largest_region_share": 0.439,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "grass": {
+    "color": "#6cbf5a",
+    "px64": 656,
+    "grains128": 2624,
+    "share": 0.16,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

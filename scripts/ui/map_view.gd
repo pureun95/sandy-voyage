@@ -16,6 +16,12 @@ const PAL := {"sea": "#cfe7e3", "shore": "#bfdfd9", "wave": "#bddbd5", "land": "
 const PAL_FAINT := {"sea": "#fff6ec", "shore": "#fff6ec", "wave": "#fff6ec", "land": "#f9ebdb",
 	"land2": "#f9ebdb", "coast": "#f5e0cb"}
 
+## Crystal Sand (Phase 3): frosted pastel map (lavender-blue sea, cream land, lilac coast).
+const PAL_GLASS := {"sea": "#dde9f6", "shore": "#d2e1f2", "wave": "#d5e4f4", "land": "#fbf8f2",
+	"land2": "#f3eef8", "coast": "#cfc5e6"}
+const PAL_GLASS_FAINT := {"sea": "#ffffff00", "shore": "#ffffff00", "wave": "#ffffff00", "land": "#ffffff66",
+	"land2": "#ffffff66", "coast": "#ffffff99"}
+
 static var _mask := PackedByteArray()
 static var _mw := 0
 static var _mh := 0
@@ -24,7 +30,7 @@ static var _tex_cache := {}
 var view := Rect2i()      # in cells of `coarse`
 var coarse := 1
 var cell_px := 4.0
-var palette: Dictionary = PAL
+var palette: Dictionary = PAL_GLASS if Glass.enabled() else PAL
 var pins: Array = []      # {lat, lon, style: done|current|open|unbuilt|premium, big: bool}
 var route: Array = []     # [Vector2(lat, lon) ...] drawn as a dotted flight line
 var route_next: Array = []
@@ -142,26 +148,35 @@ func _draw() -> void:
 		_tex = _texture()
 	draw_texture_rect(_tex, Rect2(Vector2.ZERO, Vector2(view.size) * cell_px), false)
 	_dotted(route, UiKit.ACCENT_DARK, 5.0, 12.0)
-	_dotted(route_next, Color("#c9a48f"), 4.0, 10.0)
+	_dotted(route_next, UiKit.LOCKED, 4.0, 10.0)
 	for p in pins:
 		var at := point(float(p.lat), float(p.lon))
 		var big: bool = p.get("big", false)
 		var r := 9.0 if big else 5.0
 		match str(p.style):
 			"current":
-				draw_rect(Rect2(at - Vector2(18, 18), Vector2(36, 36)), Color(UiKit.ACCENT, 0.33))
+				if UiKit.GLASS:
+					draw_circle(at, 18.0, Color(UiKit.ACCENT, 0.28))
+				else:
+					draw_rect(Rect2(at - Vector2(18, 18), Vector2(36, 36)), Color(UiKit.ACCENT, 0.33))
 				_pin(at, r, UiKit.TEXT, UiKit.ACCENT)
 			"done":
 				_pin(at, r, UiKit.TEXT, UiKit.MINT)
 			"open":
 				_pin(at, r, UiKit.TEXT, Color.WHITE)
 			"unbuilt":
-				_pin(at, r, UiKit.TEXT_SOFT, Color("#efe5da"))
+				_pin(at, r, UiKit.TEXT_SOFT, UiKit.PIP_OFF.lightened(0.4))
 			_:
-				_pin(at, r, UiKit.LOCKED, Color("#efe5da"))
+				_pin(at, r, UiKit.LOCKED, UiKit.PIP_OFF.lightened(0.4))
 
 
 func _pin(at: Vector2, r: float, rim: Color, fill: Color) -> void:
+	if UiKit.GLASS:  # round glass bead pins
+		draw_circle(at + Vector2(0, 2), r + 1.0, Color(Glass.SHADOW, 0.18))
+		draw_circle(at, r, rim)
+		draw_circle(at, r - 2.5, fill)
+		draw_circle(at - Vector2(r * 0.3, r * 0.35), maxf(1.5, r * 0.28), Color(1, 1, 1, 0.7))
+		return
 	draw_rect(Rect2(at - Vector2(r, r), Vector2(r, r) * 2.0), rim)
 	draw_rect(Rect2(at - Vector2(r - 3, r - 3), Vector2(r - 3, r - 3) * 2.0), fill)
 

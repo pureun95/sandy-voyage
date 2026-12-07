@@ -1,0 +1,94 @@
+{
+ "stage": "rome_02",
+ "destination": "rome",
+ "subject": "gelato",
+ "subject_ko": "젤라토",
+ "subject_en": "Gelato",
+ "palette": {
+  "bg": "#8fd8c0",
+  "cone": "#e8a54a",
+  "pink": "#ff8fb8",
+  "cream": "#fff1c2",
+  "choc": "#8a5a3c"
+ },
+ "names_ko": {
+  "bg": "배경",
+  "cone": "콘",
+  "pink": "딸기",
+  "cream": "바닐라",
+  "choc": "초콜릿"
+ },
+ "note": "와플 콘 위 세 가지 맛 젤라토",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 12,
+  "thin_share": 0.008,
+  "small_region_share": 0.0,
+  "min_delta_e": 35.2,
+  "min_pair": "bg/cream",
+  "largest_color_share": 0.297,
+  "bottom_row_colors": [
+   "choc"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "bg": {
+    "color": "#8fd8c0",
+    "px64": 1216,
+    "grains128": 4864,
+    "share": 0.297,
+    "regions": 3,
+    "largest_region_share": 0.536,
+    "small_region_px": 0,
+    "thin_px": 22,
+    "pale": false
+   },
+   "cone": {
+    "color": "#e8a54a",
+    "px64": 462,
+    "grains128": 1848,
+    "share": 0.113,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "pink": {
+    "color": "#ff8fb8",
+    "px64": 938,
+    "grains128": 3752,
+    "share": 0.229,
+    "regions": 3,
+    "largest_region_share": 0.629,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   },
+   "cream": {
+    "color": "#fff1c2",
+    "px64": 754,
+    "grains128": 3016,
+    "share": 0.184,
+    "regions": 3,
+    "largest_region_share": 0.488,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "choc": {
+    "color": "#8a5a3c",
+    "px64": 726,
+    "grains128": 2904,
+    "share": 0.177,
+    "regions": 2,
+    "largest_region_share": 0.825,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

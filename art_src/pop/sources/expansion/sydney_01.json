@@ -1,0 +1,94 @@
+{
+ "stage": "sydney_01",
+ "destination": "sydney",
+ "subject": "opera_house",
+ "subject_ko": "오페라하우스",
+ "subject_en": "Opera House",
+ "palette": {
+  "sky": "#7cc0f0",
+  "shell": "#f8f5ff",
+  "shade": "#8a76d0",
+  "sea": "#2f8f9a",
+  "base": "#e8b97a"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "shell": "조개 지붕",
+  "shade": "지붕 그늘",
+  "sea": "항구",
+  "base": "기단"
+ },
+ "note": "겹친 흰 조개 지붕과 그늘 면, 기단, 항구",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 14,
+  "thin_share": 0.007,
+  "small_region_share": 0.0,
+  "min_delta_e": 30.2,
+  "min_pair": "sky/sea",
+  "largest_color_share": 0.414,
+  "bottom_row_colors": [
+   "sea"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#7cc0f0",
+    "px64": 1696,
+    "grains128": 6784,
+    "share": 0.414,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "shell": {
+    "color": "#f8f5ff",
+    "px64": 736,
+    "grains128": 2944,
+    "share": 0.18,
+    "regions": 6,
+    "largest_region_share": 0.568,
+    "small_region_px": 0,
+    "thin_px": 8,
+    "pale": true
+   },
+   "shade": {
+    "color": "#8a76d0",
+    "px64": 234,
+    "grains128": 936,
+    "share": 0.057,
+    "regions": 5,
+    "largest_region_share": 0.479,
+    "small_region_px": 0,
+    "thin_px": 14,
+    "pale": false
+   },
+   "sea": {
+    "color": "#2f8f9a",
+    "px64": 880,
+    "grains128": 3520,
+    "share": 0.215,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "base": {
+    "color": "#e8b97a",
+    "px64": 550,
+    "grains128": 2200,
+    "share": 0.134,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

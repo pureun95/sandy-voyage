@@ -1,0 +1,94 @@
+{
+ "stage": "machu_picchu_02",
+ "destination": "machu_picchu",
+ "subject": "ruins",
+ "subject_ko": "산악 유적",
+ "subject_en": "Mountain Ruins",
+ "palette": {
+  "sky": "#9fd3ff",
+  "peak": "#3f8f5a",
+  "stone": "#8f86a8",
+  "terrace": "#7ccf5a",
+  "cloud": "#ffffff"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "peak": "와이나픽추",
+  "stone": "돌담",
+  "terrace": "계단식 밭",
+  "cloud": "구름"
+ },
+ "note": "뾰족한 와이나픽추와 박공 돌집, 계단식 밭, 구름",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 16,
+  "thin_share": 0.002,
+  "small_region_share": 0.0,
+  "min_delta_e": 31.4,
+  "min_pair": "sky/stone",
+  "largest_color_share": 0.401,
+  "bottom_row_colors": [
+   "terrace"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1642,
+    "grains128": 6568,
+    "share": 0.401,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   },
+   "peak": {
+    "color": "#3f8f5a",
+    "px64": 569,
+    "grains128": 2276,
+    "share": 0.139,
+    "regions": 4,
+    "largest_region_share": 0.916,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "stone": {
+    "color": "#8f86a8",
+    "px64": 718,
+    "grains128": 2872,
+    "share": 0.175,
+    "regions": 6,
+    "largest_region_share": 0.219,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": false
+   },
+   "terrace": {
+    "color": "#7ccf5a",
+    "px64": 896,
+    "grains128": 3584,
+    "share": 0.219,
+    "regions": 4,
+    "largest_region_share": 0.286,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "cloud": {
+    "color": "#ffffff",
+    "px64": 271,
+    "grains128": 1084,
+    "share": 0.066,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   }
+  },
+  "warnings": []
+ }
+}

@@ -16,6 +16,23 @@
 		"hawaii": { "bg": ["#D6ECF7", "#D9F0E8", "#ECF3E2", "#FBF5E7"], "accent": "#5FC6B6" },
 		"fuji": { "bg": ["#E2EEF9", "#F6DEE8", "#E9E1F5", "#FAF2F5"], "accent": "#F39CBA" },
 		"london": { "bg": ["#F8E2D4", "#E5DAF2", "#F5D3CF", "#F9EFE8"], "accent": "#F2A086" },
-		"gyeongju": { "bg": ["#F7F0E1", "#E3EBDB", "#F2E0DE", "#F9F5EC"], "accent": "#C79C8C" }
+		"gyeongju": { "bg": ["#F7F0E1", "#E3EBDB", "#F2E0DE", "#F9F5EC"], "accent": "#C79C8C" },
+		"_comment_expansion": "Phase 5 expansion destinations (used only when they are built)",
+		"beijing": { "bg": ["#F6E3DA", "#F2D9DE", "#E9E1F5", "#FAF4EE"], "accent": "#E0786A" },
+		"bangkok": { "bg": ["#FFF0D6", "#F9E1D2", "#EAE6F6", "#FBF6EC"], "accent": "#F2A33C" },
+		"agra": { "bg": ["#FCE3DA", "#F3E2F2", "#E6EAF8", "#FBF5F2"], "accent": "#C989D8" },
+		"ha_long_bay": { "bg": ["#D9EEF0", "#DDEFE6", "#F1EBDC", "#F8F6EE"], "accent": "#4FB3A8" },
+		"paris": { "bg": ["#E3ECF9", "#F2E2EC", "#F7E9DE", "#FAF5F2"], "accent": "#E98CA6" },
+		"rome": { "bg": ["#FBEBD6", "#F5DFD2", "#E9E3F2", "#FBF6EE"], "accent": "#E59A5A" },
+		"santorini": { "bg": ["#DCEBFA", "#E6EEFA", "#F7E2EA", "#FAF8F6"], "accent": "#5A86E0" },
+		"amsterdam": { "bg": ["#E1EEF8", "#F5E0DC", "#F6EDD8", "#FAF6F0"], "accent": "#E2725E" },
+		"zermatt": { "bg": ["#DDEBF7", "#E6F1EE", "#EEF3E2", "#FAF8F2"], "accent": "#6F9FD8" },
+		"new_york": { "bg": ["#E4E3F7", "#F4E2E0", "#F7EED8", "#F8F6F4"], "accent": "#F0B83C" },
+		"chichen_itza": { "bg": ["#FBEAD3", "#E5F1DF", "#F4E6D2", "#FBF6EC"], "accent": "#5FB38A" },
+		"rio_de_janeiro": { "bg": ["#DDF0EA", "#F7E3E6", "#FFF0D8", "#F9F7F0"], "accent": "#3FAF7A" },
+		"machu_picchu": { "bg": ["#E2EFE3", "#EDEAF4", "#F4EAD9", "#F9F7F1"], "accent": "#7FAF5A" },
+		"giza": { "bg": ["#FCEBD0", "#F7E2CF", "#F0E4DA", "#FBF6EC"], "accent": "#E0A04A" },
+		"maasai_mara": { "bg": ["#FDE6CF", "#F6E3C8", "#ECE2F0", "#FBF5EA"], "accent": "#D98A3C" },
+		"sydney": { "bg": ["#DCEDF8", "#E1F1EE", "#FAE9DC", "#FAF7F2"], "accent": "#4FA3D8" }
 	}
 }

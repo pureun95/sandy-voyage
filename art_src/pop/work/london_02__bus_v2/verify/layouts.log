@@ -1,0 +1,7 @@
+C:/Users/Blue/Desktop/Reun/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . -s res://tests/compare_layouts.gd -- --extra=res://tests/art_staging/london_02__bus_v2/london_02__bus_v2.json --stages=london_02__bus_v2,london_02:pop_bus --runs=24 --cap=400
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LAYOUT london_02__bus_v2 {"avg_choices_per_decision":1.27,"avg_isolated_blocks":0.41,"avg_mobility":7.3,"blocked_decision_ratio":0.255,"board":"8x5","free_cells":17,"max_isolated_blocks":2,"min_mobility":1,"not_cleared":{},"policy":{"blocked":5,"choices":32,"decisions":22,"drags":32,"isolated":8,"isolated_max":2,"min_mobility":2,"mobility":148,"seconds":27.55,"status":"cleared"},"random_cleared":24,"random_drags_min_med_max":[31,39,45],"random_runs":24,"random_seconds_med":28.6333333333333}
+LAYOUT london_02:pop_bus {"avg_choices_per_decision":1.12,"avg_isolated_blocks":1.26,"avg_mobility":5.8,"blocked_decision_ratio":0.324,"board":"8x5","free_cells":16,"max_isolated_blocks":3,"min_mobility":1,"not_cleared":{},"policy":{"blocked":6,"choices":27,"decisions":22,"drags":34,"isolated":19,"isolated_max":3,"min_mobility":3,"mobility":132,"seconds":28.55,"status":"cleared"},"random_cleared":24,"random_drags_min_med_max":[21,33,43],"random_runs":24,"random_seconds_med":28.6833333333333}
+
+--- stderr

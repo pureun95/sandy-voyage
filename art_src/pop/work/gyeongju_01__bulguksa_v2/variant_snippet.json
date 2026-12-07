@@ -1,0 +1,127 @@
+{
+	"pop_bulguksa_v2": {
+		"subject_ko": "불국사",
+		"_layout": "pop_gate (release layout) (Phase 2.4 pipeline, gyeongju_01__bulguksa_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/gyeongju/gyeongju_01_pop_bulguksa_v2_64.png",
+			"128": "res://assets/puzzles/gyeongju/gyeongju_01_pop_bulguksa_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "sky",
+				"name_ko": "하늘",
+				"color": "#b9a4f5"
+			},
+			{
+				"key": "roof",
+				"name_ko": "지붕·석축 그늘",
+				"color": "#3e4373"
+			},
+			{
+				"key": "band",
+				"name_ko": "단청·문살",
+				"color": "#2fae86"
+			},
+			{
+				"key": "pillar",
+				"name_ko": "기둥",
+				"color": "#d94a3a"
+			},
+			{
+				"key": "stone",
+				"name_ko": "석축·계단",
+				"color": "#efdcb8"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 5
+		},
+		"walls": [
+			[
+				4,
+				2
+			],
+			[
+				0,
+				3
+			]
+		],
+		"blocks": [
+			{
+				"id": "sk0",
+				"color": "sky",
+				"shape": "Jr",
+				"pos": [
+					4,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ro1",
+				"color": "roof",
+				"shape": "I2v",
+				"pos": [
+					1,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ba2",
+				"color": "band",
+				"shape": "I3h",
+				"pos": [
+					1,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "pi3",
+				"color": "pillar",
+				"shape": "O",
+				"pos": [
+					2,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "st4",
+				"color": "stone",
+				"shape": "O",
+				"pos": [
+					6,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sk5",
+				"color": "sky",
+				"shape": "T",
+				"pos": [
+					3,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "st6",
+				"color": "stone",
+				"shape": "I3h",
+				"pos": [
+					5,
+					4
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

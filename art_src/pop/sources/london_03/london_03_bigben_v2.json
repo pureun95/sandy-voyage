@@ -1,0 +1,92 @@
+{
+ "stage": "london_03",
+ "subject": "bigben",
+ "subject_ko": "빅벤",
+ "palette": {
+  "night": "#5b4bb3",
+  "tower": "#e8a64e",
+  "clock": "#fff6dc",
+  "roof": "#252a55",
+  "river": "#2a9d8f"
+ },
+ "names_ko": {
+  "night": "밤하늘",
+  "tower": "시계탑",
+  "clock": "시계판·달",
+  "roof": "첨탑·의사당",
+  "river": "템스강"
+ },
+ "note": "시계 단이 넓은 탑, 세로 창 홈, 종루 아치, 뾰족 첨탑과 모서리 첨탑, 양옆 국회의사당, 강에 비친 불빛",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 28,
+  "thin_share": 0.005,
+  "small_region_share": 0.0,
+  "min_delta_e": 39.8,
+  "min_pair": "night/roof",
+  "largest_color_share": 0.389,
+  "bottom_row_colors": [
+   "river"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "night": {
+    "color": "#5b4bb3",
+    "px64": 1594,
+    "grains128": 6376,
+    "share": 0.389,
+    "regions": 2,
+    "largest_region_share": 0.514,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "tower": {
+    "color": "#e8a64e",
+    "px64": 574,
+    "grains128": 2296,
+    "share": 0.14,
+    "regions": 8,
+    "largest_region_share": 0.885,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "clock": {
+    "color": "#fff6dc",
+    "px64": 330,
+    "grains128": 1320,
+    "share": 0.081,
+    "regions": 10,
+    "largest_region_share": 0.479,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": true
+   },
+   "roof": {
+    "color": "#252a55",
+    "px64": 954,
+    "grains128": 3816,
+    "share": 0.233,
+    "regions": 7,
+    "largest_region_share": 0.348,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": false
+   },
+   "river": {
+    "color": "#2a9d8f",
+    "px64": 644,
+    "grains128": 2576,
+    "share": 0.157,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

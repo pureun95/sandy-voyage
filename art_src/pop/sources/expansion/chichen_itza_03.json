@@ -1,0 +1,94 @@
+{
+ "stage": "chichen_itza_03",
+ "destination": "chichen_itza",
+ "subject": "sombrero",
+ "subject_ko": "솜브레로",
+ "subject_en": "Sombrero",
+ "palette": {
+  "bg": "#3fc6c0",
+  "straw": "#f2cf74",
+  "band": "#e04a5f",
+  "zig": "#3fae6a",
+  "brim": "#a8783a"
+ },
+ "names_ko": {
+  "bg": "배경",
+  "straw": "밀짚",
+  "band": "띠",
+  "zig": "지그재그 무늬",
+  "brim": "챙"
+ },
+ "note": "넓은 챙의 밀짚 솜브레로와 빨간 띠, 초록 지그재그",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 11,
+  "thin_share": 0.011,
+  "small_region_share": 0.0,
+  "min_delta_e": 33.4,
+  "min_pair": "straw/brim",
+  "largest_color_share": 0.367,
+  "bottom_row_colors": [
+   "band"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "bg": {
+    "color": "#3fc6c0",
+    "px64": 1505,
+    "grains128": 6020,
+    "share": 0.367,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   },
+   "straw": {
+    "color": "#f2cf74",
+    "px64": 847,
+    "grains128": 3388,
+    "share": 0.207,
+    "regions": 3,
+    "largest_region_share": 0.523,
+    "small_region_px": 0,
+    "thin_px": 18,
+    "pale": false
+   },
+   "band": {
+    "color": "#e04a5f",
+    "px64": 732,
+    "grains128": 2928,
+    "share": 0.179,
+    "regions": 2,
+    "largest_region_share": 0.883,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": false
+   },
+   "zig": {
+    "color": "#3fae6a",
+    "px64": 487,
+    "grains128": 1948,
+    "share": 0.119,
+    "regions": 4,
+    "largest_region_share": 0.789,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": false
+   },
+   "brim": {
+    "color": "#a8783a",
+    "px64": 525,
+    "grains128": 2100,
+    "share": 0.128,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 6,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

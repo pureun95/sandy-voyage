@@ -1,0 +1,94 @@
+{
+ "stage": "maasai_mara_03",
+ "destination": "maasai_mara",
+ "subject": "acacia",
+ "subject_ko": "아카시아 나무",
+ "subject_en": "Acacia Tree",
+ "palette": {
+  "sky": "#ff7a6a",
+  "sun": "#ffe85a",
+  "tree": "#3a2f4a",
+  "savanna": "#b8862a",
+  "hill": "#9a6ab8"
+ },
+ "names_ko": {
+  "sky": "노을",
+  "sun": "해",
+  "tree": "아카시아",
+  "savanna": "사바나",
+  "hill": "먼 언덕"
+ },
+ "note": "평평한 수관의 아카시아 실루엣, 큰 노을 해, 사바나",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 9,
+  "thin_share": 0.002,
+  "small_region_share": 0.0,
+  "min_delta_e": 40.3,
+  "min_pair": "sun/savanna",
+  "largest_color_share": 0.395,
+  "bottom_row_colors": [
+   "savanna"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#ff7a6a",
+    "px64": 1619,
+    "grains128": 6476,
+    "share": 0.395,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "sun": {
+    "color": "#ffe85a",
+    "px64": 215,
+    "grains128": 860,
+    "share": 0.052,
+    "regions": 2,
+    "largest_region_share": 0.944,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "tree": {
+    "color": "#3a2f4a",
+    "px64": 625,
+    "grains128": 2500,
+    "share": 0.153,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "savanna": {
+    "color": "#b8862a",
+    "px64": 888,
+    "grains128": 3552,
+    "share": 0.217,
+    "regions": 3,
+    "largest_region_share": 0.865,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "hill": {
+    "color": "#9a6ab8",
+    "px64": 749,
+    "grains128": 2996,
+    "share": 0.183,
+    "regions": 2,
+    "largest_region_share": 0.501,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

@@ -1,0 +1,27 @@
+{
+	"_comment": "In-app products (Phase 4 structure; nothing is sold yet). price_plan_krw is the planned price from the product plan, NOT read by the game: real prices always come from the store. store_ids are empty until the products are registered in Google Play Console / App Store Connect (an owner decision; ids are permanent once used). entitlement: the App.entitlements key a verified purchase turns on. Premium destinations need only data/travel_catalog.json access = premium: no per-destination product, so adding destinations never touches this file.",
+	"products": [
+		{
+			"id": "travel_pass",
+			"type": "non_consumable",
+			"entitlement": "travel_pass",
+			"price_plan_krw": 5900,
+			"store_ids": { "google_play": "", "app_store": "" },
+			"name_key": "common.travel_pass"
+		},
+		{
+			"id": "no_ads",
+			"type": "non_consumable",
+			"entitlement": "no_ads",
+			"price_plan_krw": 3900,
+			"store_ids": { "google_play": "", "app_store": "" },
+			"name_key": "store.no_ads"
+		}
+	],
+	"ads": {
+		"_comment": "No ad SDK is installed. enabled stays false until an SDK and ad units exist; the game then shows ads only when the no_ads entitlement is off.",
+		"enabled": false,
+		"interstitial_every_clears": 0,
+		"unit_ids": { "android_test": "", "android_live": "", "ios_test": "", "ios_live": "" }
+	}
+}

@@ -1,0 +1,7 @@
+C:/Users/Blue/Desktop/Reun/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . -s res://tests/compare_layouts.gd -- --extra=res://tests/art_staging/gyeongju_02__cheomseongdae_v2/gyeongju_02__cheomseongdae_v2.json --stages=gyeongju_02__cheomseongdae_v2,gyeongju_02:pop_cheomseongdae --runs=24 --cap=400
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LAYOUT gyeongju_02__cheomseongdae_v2 {"avg_choices_per_decision":0.63,"avg_isolated_blocks":0.85,"avg_mobility":6.2,"blocked_decision_ratio":0.57,"board":"8x5","free_cells":12,"max_isolated_blocks":3,"min_mobility":2,"not_cleared":{},"policy":{"blocked":14,"choices":16,"decisions":25,"drags":63,"isolated":20,"isolated_max":3,"min_mobility":2,"mobility":153,"seconds":29.0333333333333,"status":"cleared"},"random_cleared":24,"random_drags_min_med_max":[62,63,67],"random_runs":24,"random_seconds_med":28.7166666666667}
+LAYOUT gyeongju_02:pop_cheomseongdae {"avg_choices_per_decision":0.65,"avg_isolated_blocks":1.07,"avg_mobility":6.0,"blocked_decision_ratio":0.514,"board":"8x5","free_cells":12,"max_isolated_blocks":5,"min_mobility":2,"not_cleared":{},"policy":{"blocked":10,"choices":11,"decisions":19,"drags":53,"isolated":21,"isolated_max":5,"min_mobility":2,"mobility":114,"seconds":29.0666666666667,"status":"cleared"},"random_cleared":24,"random_drags_min_med_max":[52,53,58],"random_runs":24,"random_seconds_med":29.1666666666667}
+
+--- stderr

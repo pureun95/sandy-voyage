@@ -9,7 +9,7 @@
 	"max_native_page_align_required": 16384,
 	"required_features_false": ["android.hardware.screen.portrait"],
 	"allowed_permissions": [],
-	"export_exclude_must_contain": ["tests/*", "assets/destinations/gyeongju/*", "addons/play_manifest/*"],
+	"export_exclude_must_contain": ["tests/*", "assets/destinations/gyeongju/*", "addons/play_manifest/*", "data/expansion/*", "assets/expansion/*"],
 	"editor_plugins_must_enable": ["res://addons/play_manifest/plugin.cfg"],
-	"bundle_must_not_contain": ["review/", "tests/", "art_src/", "store/", "addons/play_manifest", "assets/destinations/gyeongju/", "tools/", "build/"]
+	"bundle_must_not_contain": ["review/", "tests/", "art_src/", "store/", "addons/play_manifest", "assets/destinations/gyeongju/", "tools/", "build/", "data/expansion/", "assets/expansion/"]
 }

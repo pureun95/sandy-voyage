@@ -1,0 +1,7 @@
+C:/Users/Blue/Desktop/Reun/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . -s res://tests/compare_layouts.gd -- --extra=res://tests/art_staging/gyeongju_03__pavilion_v2/gyeongju_03__pavilion_v2.json --stages=gyeongju_03__pavilion_v2,gyeongju_03:pop_crown --runs=24 --cap=400
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LAYOUT gyeongju_03__pavilion_v2 {"avg_choices_per_decision":0.83,"avg_isolated_blocks":2.03,"avg_mobility":5.1,"blocked_decision_ratio":0.549,"board":"8x5","free_cells":14,"max_isolated_blocks":5,"min_mobility":1,"not_cleared":{},"policy":{"blocked":13,"choices":19,"decisions":23,"drags":76,"isolated":48,"isolated_max":5,"min_mobility":3,"mobility":126,"seconds":27.7833333333333,"status":"cleared"},"random_cleared":24,"random_drags_min_med_max":[74,78,82],"random_runs":24,"random_seconds_med":27.9166666666667}
+LAYOUT gyeongju_03:pop_crown {"avg_choices_per_decision":0.61,"avg_isolated_blocks":1.66,"avg_mobility":4.9,"blocked_decision_ratio":0.484,"board":"8x5","free_cells":13,"max_isolated_blocks":5,"min_mobility":1,"not_cleared":{},"policy":{"blocked":10,"choices":14,"decisions":22,"drags":77,"isolated":42,"isolated_max":5,"min_mobility":1,"mobility":85,"seconds":30.0833333333333,"status":"cleared"},"random_cleared":24,"random_drags_min_med_max":[76,77,88],"random_runs":24,"random_seconds_med":30.45}
+
+--- stderr

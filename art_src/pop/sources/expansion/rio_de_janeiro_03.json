@@ -1,0 +1,95 @@
+{
+ "stage": "rio_de_janeiro_03",
+ "destination": "rio_de_janeiro",
+ "subject": "cable_car",
+ "subject_ko": "케이블카",
+ "subject_en": "Cable Car",
+ "palette": {
+  "sky": "#9fd3ff",
+  "car": "#ffb34a",
+  "dark": "#3a3a5a",
+  "hill": "#3f9f6a",
+  "sea": "#2f6fd6"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "car": "케이블카",
+  "dark": "케이블",
+  "hill": "빵산",
+  "sea": "바다"
+ },
+ "note": "빵산을 오가는 주황 케이블카와 넓은 창",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 11,
+  "thin_share": 0.007,
+  "small_region_share": 0.0,
+  "min_delta_e": 46.1,
+  "min_pair": "dark/sea",
+  "largest_color_share": 0.44,
+  "bottom_row_colors": [
+   "hill",
+   "sea"
+  ],
+  "bottom_row_runs": 2,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1802,
+    "grains128": 7208,
+    "share": 0.44,
+    "regions": 7,
+    "largest_region_share": 0.69,
+    "small_region_px": 0,
+    "thin_px": 12,
+    "pale": true
+   },
+   "car": {
+    "color": "#ffb34a",
+    "px64": 534,
+    "grains128": 2136,
+    "share": 0.13,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 15,
+    "pale": false
+   },
+   "dark": {
+    "color": "#3a3a5a",
+    "px64": 211,
+    "grains128": 844,
+    "share": 0.052,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "hill": {
+    "color": "#3f9f6a",
+    "px64": 1192,
+    "grains128": 4768,
+    "share": 0.291,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "sea": {
+    "color": "#2f6fd6",
+    "px64": 357,
+    "grains128": 1428,
+    "share": 0.087,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

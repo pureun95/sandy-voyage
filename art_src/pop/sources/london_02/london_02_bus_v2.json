@@ -1,0 +1,92 @@
+{
+ "stage": "london_02",
+ "subject": "bus",
+ "subject_ko": "이층버스",
+ "palette": {
+  "sky": "#8ccaff",
+  "bus": "#e53935",
+  "window": "#fff1b0",
+  "dark": "#262a3f",
+  "road": "#6f7590"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "bus": "버스",
+  "window": "창·불빛",
+  "dark": "바퀴",
+  "road": "도로·건물"
+ },
+ "note": "루트마스터: 둥근 앞부분, 2층 창 6개·1층 창 5개, 데크 사이 크림 띠, 뒤 승강장과 봉, 행선지판, 휠캡",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 32,
+  "thin_share": 0.012,
+  "small_region_share": 0.0,
+  "min_delta_e": 32.1,
+  "min_pair": "dark/road",
+  "largest_color_share": 0.318,
+  "bottom_row_colors": [
+   "road"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#8ccaff",
+    "px64": 721,
+    "grains128": 2884,
+    "share": 0.176,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   },
+   "bus": {
+    "color": "#e53935",
+    "px64": 1302,
+    "grains128": 5208,
+    "share": 0.318,
+    "regions": 5,
+    "largest_region_share": 0.504,
+    "small_region_px": 0,
+    "thin_px": 30,
+    "pale": false
+   },
+   "window": {
+    "color": "#fff1b0",
+    "px64": 977,
+    "grains128": 3908,
+    "share": 0.239,
+    "regions": 21,
+    "largest_region_share": 0.119,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": false
+   },
+   "dark": {
+    "color": "#262a3f",
+    "px64": 389,
+    "grains128": 1556,
+    "share": 0.095,
+    "regions": 2,
+    "largest_region_share": 0.974,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "road": {
+    "color": "#6f7590",
+    "px64": 707,
+    "grains128": 2828,
+    "share": 0.173,
+    "regions": 3,
+    "largest_region_share": 0.925,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

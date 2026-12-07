@@ -1,0 +1,93 @@
+{
+ "stage": "fuji_01",
+ "subject": "blossom",
+ "subject_ko": "벚꽃나무",
+ "palette": {
+  "sky": "#7cc6fc",
+  "blossom": "#ff9cc8",
+  "trunk": "#8a573a",
+  "grass": "#5fc85c",
+  "path": "#f8dc8e"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "blossom": "벚꽃",
+  "trunk": "줄기",
+  "grass": "잔디",
+  "path": "꽃길"
+ },
+ "note": "구름처럼 풍성한 꽃송이 수관, Y자 가지, 언덕과 원근 꽃길, 떨어진 꽃잎 더미",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 11,
+  "thin_share": 0.007,
+  "small_region_share": 0.0,
+  "min_delta_e": 52.6,
+  "min_pair": "blossom/trunk",
+  "largest_color_share": 0.421,
+  "bottom_row_colors": [
+   "grass",
+   "path"
+  ],
+  "bottom_row_runs": 3,
+  "per_color": {
+   "sky": {
+    "color": "#7cc6fc",
+    "px64": 1174,
+    "grains128": 4696,
+    "share": 0.287,
+    "regions": 2,
+    "largest_region_share": 0.534,
+    "small_region_px": 0,
+    "thin_px": 19,
+    "pale": false
+   },
+   "blossom": {
+    "color": "#ff9cc8",
+    "px64": 1724,
+    "grains128": 6896,
+    "share": 0.421,
+    "regions": 5,
+    "largest_region_share": 0.94,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "trunk": {
+    "color": "#8a573a",
+    "px64": 172,
+    "grains128": 688,
+    "share": 0.042,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "grass": {
+    "color": "#5fc85c",
+    "px64": 766,
+    "grains128": 3064,
+    "share": 0.187,
+    "regions": 2,
+    "largest_region_share": 0.512,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "path": {
+    "color": "#f8dc8e",
+    "px64": 260,
+    "grains128": 1040,
+    "share": 0.063,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "stage": "beijing_01",
+ "destination": "beijing",
+ "subject": "great_wall",
+ "subject_ko": "만리장성",
+ "subject_en": "Great Wall",
+ "palette": {
+  "sky": "#8fd0ff",
+  "far": "#a99ce0",
+  "hill": "#5fbf6a",
+  "wall": "#e2b57c",
+  "dark": "#7a4a34"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "far": "먼 산",
+  "hill": "언덕",
+  "wall": "성벽",
+  "dark": "지붕·문"
+ },
+ "note": "능선을 따라 굽이치는 굵은 성벽과 망루, 겹친 산",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 11,
+  "thin_share": 0.004,
+  "small_region_share": 0.0,
+  "min_delta_e": 30.8,
+  "min_pair": "sky/far",
+  "largest_color_share": 0.335,
+  "bottom_row_colors": [
+   "hill"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#8fd0ff",
+    "px64": 1371,
+    "grains128": 5484,
+    "share": 0.335,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": true
+   },
+   "far": {
+    "color": "#a99ce0",
+    "px64": 490,
+    "grains128": 1960,
+    "share": 0.12,
+    "regions": 4,
+    "largest_region_share": 0.451,
+    "small_region_px": 0,
+    "thin_px": 9,
+    "pale": false
+   },
+   "hill": {
+    "color": "#5fbf6a",
+    "px64": 1313,
+    "grains128": 5252,
+    "share": 0.321,
+    "regions": 2,
+    "largest_region_share": 0.97,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "wall": {
+    "color": "#e2b57c",
+    "px64": 640,
+    "grains128": 2560,
+    "share": 0.156,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "dark": {
+    "color": "#7a4a34",
+    "px64": 282,
+    "grains128": 1128,
+    "share": 0.069,
+    "regions": 3,
+    "largest_region_share": 0.454,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "stage": "beijing_02",
+ "destination": "beijing",
+ "subject": "panda",
+ "subject_ko": "판다",
+ "subject_en": "Panda",
+ "palette": {
+  "bg": "#9fd8b0",
+  "bamboo": "#3faa52",
+  "white": "#ffffff",
+  "black": "#2e2e40",
+  "ground": "#e2b87a"
+ },
+ "names_ko": {
+  "bg": "배경",
+  "bamboo": "대나무",
+  "white": "흰 털",
+  "black": "검은 털",
+  "ground": "땅"
+ },
+ "note": "대나무를 든 통통한 판다, 굵은 귀·눈·팔다리 무늬",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 24,
+  "thin_share": 0.007,
+  "small_region_share": 0.0,
+  "min_delta_e": 35.0,
+  "min_pair": "bg/white",
+  "largest_color_share": 0.401,
+  "bottom_row_colors": [
+   "ground"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "bg": {
+    "color": "#9fd8b0",
+    "px64": 1644,
+    "grains128": 6576,
+    "share": 0.401,
+    "regions": 3,
+    "largest_region_share": 0.641,
+    "small_region_px": 0,
+    "thin_px": 8,
+    "pale": false
+   },
+   "bamboo": {
+    "color": "#3faa52",
+    "px64": 581,
+    "grains128": 2324,
+    "share": 0.142,
+    "regions": 9,
+    "largest_region_share": 0.198,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "white": {
+    "color": "#ffffff",
+    "px64": 789,
+    "grains128": 3156,
+    "share": 0.193,
+    "regions": 3,
+    "largest_region_share": 0.985,
+    "small_region_px": 0,
+    "thin_px": 6,
+    "pale": true
+   },
+   "black": {
+    "color": "#2e2e40",
+    "px64": 674,
+    "grains128": 2696,
+    "share": 0.165,
+    "regions": 8,
+    "largest_region_share": 0.378,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": false
+   },
+   "ground": {
+    "color": "#e2b87a",
+    "px64": 408,
+    "grains128": 1632,
+    "share": 0.1,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

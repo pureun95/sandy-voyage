@@ -30,6 +30,7 @@ func _init() -> void:
 	test_postcards()
 	test_selection()
 	test_reward_and_save()
+	test_candidates()
 	for p in _tmp:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	print("PASSED %d  FAILURES %d" % [passes, failures])
@@ -158,3 +159,42 @@ func test_reward_and_save() -> void:
 		"old clear maps to its own postcard id; progress unlocks as before")
 	check(not TravelCatalog.can_play(old, "gyeongju_01", {"travel_pass": false, "no_ads": false})
 		and TravelCatalog.can_play(old, "gyeongju_01", {"travel_pass": true, "no_ads": false}), "premium lock unchanged")
+
+
+## Phase 2.5: the redrawn release-candidate set (game_config puzzle_art.candidate). Debug-only
+## selection; every candidate must be a complete, solvable gravity stage like the release set.
+func test_candidates() -> void:
+	print("[release candidates: 12 redrawn puzzles, debug-only selection]")
+	var cand: Dictionary = StageLoader.config().get("puzzle_art", {}).get("candidate", {})
+	var rel := release_map()
+	check(cand.size() == 12, "puzzle_art.candidate covers 12 stages (%d)" % cand.size())
+	var none := PackedStringArray()
+	for sid in cand:
+		var s := StageLoader.get_stage(sid)
+		var vid := str(cand[sid])
+		check(vid in StageLoader.variant_ids(s) and vid != str(rel.get(sid, "")), "%s candidate '%s' exists, differs from release" % [sid, vid])
+		check(StageLoader.effective_puzzle_variant(sid, false, PackedStringArray(["--puzzle-art=candidate"]), {"_set": "candidate"}) == rel[sid],
+			"%s release build ignores the candidate set" % sid)
+		check(StageLoader.effective_puzzle_variant(sid, true, PackedStringArray(["--puzzle-art=candidate"]), {}) == vid
+			and StageLoader.effective_puzzle_variant(sid, true, none, {"_set": "candidate"}) == vid, "%s debug: candidate via arg and settings" % sid)
+		var st := StageLoader.with_variant(s, vid)
+		check(st.get("physics", "") == "gravity" and st.get("collect", "") == "suction", "%s candidate plays gravity + suction" % sid)
+		for res in [128, 64]:
+			var built := StageLoader.build(st, res)
+			var g: SandGame = built.game
+			if g == null:
+				check(false, "%s candidate @%d builds %s" % [sid, res, built.errors])
+				continue
+			var counts := g.map.count_by_color()
+			var cap := {}
+			for b in g.board.blocks:
+				cap[b.color_id] = int(cap.get(b.color_id, 0)) + b.capacity
+			var ok: bool = g.map.width == res and g.total == res * res
+			for c in counts.size():
+				ok = ok and counts[c] > 0 and int(cap.get(c, 0)) == counts[c]
+			check(ok, "%s candidate @%d: full canvas, 5 colors, capacity == sand" % [sid, res])
+			var r := LevelValidator.validate(st, res, 150000)
+			check(r.ok, "%s candidate @%d validator %s drags=%s" % [sid, res, r.status, r.get("drags")])
+	for sid in ["london_01", "gyeongju_03"]:
+		var kept := StageLoader.variant_ids(StageLoader.get_stage(sid))
+		check(("pop_booth" in kept) if sid == "london_01" else ("pop_crown" in kept), "%s previous subject kept as a variant" % sid)

@@ -1,0 +1,94 @@
+{
+ "stage": "machu_picchu_01",
+ "destination": "machu_picchu",
+ "subject": "llama",
+ "subject_ko": "라마",
+ "subject_en": "Llama",
+ "palette": {
+  "sky": "#9fd3ff",
+  "wool": "#f6ecdc",
+  "blanket": "#e04a7a",
+  "mountain": "#4f9f6a",
+  "grass": "#a8d86a"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "wool": "털",
+  "blanket": "담요",
+  "mountain": "산",
+  "grass": "풀밭"
+ },
+ "note": "긴 목과 뾰족한 귀의 라마, 분홍 담요, 안데스 산",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 10,
+  "thin_share": 0.004,
+  "small_region_share": 0.0,
+  "min_delta_e": 35.9,
+  "min_pair": "mountain/grass",
+  "largest_color_share": 0.337,
+  "bottom_row_colors": [
+   "grass"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1380,
+    "grains128": 5520,
+    "share": 0.337,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": true
+   },
+   "wool": {
+    "color": "#f6ecdc",
+    "px64": 711,
+    "grains128": 2844,
+    "share": 0.174,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": true
+   },
+   "blanket": {
+    "color": "#e04a7a",
+    "px64": 260,
+    "grains128": 1040,
+    "share": 0.063,
+    "regions": 3,
+    "largest_region_share": 0.5,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "mountain": {
+    "color": "#4f9f6a",
+    "px64": 977,
+    "grains128": 3908,
+    "share": 0.239,
+    "regions": 4,
+    "largest_region_share": 0.553,
+    "small_region_px": 0,
+    "thin_px": 10,
+    "pale": false
+   },
+   "grass": {
+    "color": "#a8d86a",
+    "px64": 768,
+    "grains128": 3072,
+    "share": 0.188,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

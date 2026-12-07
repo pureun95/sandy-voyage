@@ -1,0 +1,94 @@
+{
+ "stage": "amsterdam_02",
+ "destination": "amsterdam",
+ "subject": "tulips",
+ "subject_ko": "튤립",
+ "subject_en": "Tulips",
+ "palette": {
+  "sky": "#9fd3ff",
+  "red": "#e8453c",
+  "yellow": "#ffc93c",
+  "stem": "#3f9f4a",
+  "soil": "#9a6a4a"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "red": "빨간 튤립",
+  "yellow": "노란 튤립",
+  "stem": "줄기·잎",
+  "soil": "흙"
+ },
+ "note": "빨강·노랑 튤립 다섯 송이, 굵은 줄기와 잎",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 17,
+  "thin_share": 0.011,
+  "small_region_share": 0.0,
+  "min_delta_e": 49.4,
+  "min_pair": "red/soil",
+  "largest_color_share": 0.428,
+  "bottom_row_colors": [
+   "soil"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1755,
+    "grains128": 7020,
+    "share": 0.428,
+    "regions": 2,
+    "largest_region_share": 0.915,
+    "small_region_px": 0,
+    "thin_px": 13,
+    "pale": true
+   },
+   "red": {
+    "color": "#e8453c",
+    "px64": 475,
+    "grains128": 1900,
+    "share": 0.116,
+    "regions": 9,
+    "largest_region_share": 0.269,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "yellow": {
+    "color": "#ffc93c",
+    "px64": 523,
+    "grains128": 2092,
+    "share": 0.128,
+    "regions": 4,
+    "largest_region_share": 0.266,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "stem": {
+    "color": "#3f9f4a",
+    "px64": 952,
+    "grains128": 3808,
+    "share": 0.232,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": false
+   },
+   "soil": {
+    "color": "#9a6a4a",
+    "px64": 391,
+    "grains128": 1564,
+    "share": 0.095,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 25,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

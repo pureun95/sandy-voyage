@@ -1,0 +1,96 @@
+{
+ "stage": "rio_de_janeiro_02",
+ "destination": "rio_de_janeiro",
+ "subject": "parrot",
+ "subject_ko": "앵무새",
+ "subject_en": "Macaw",
+ "palette": {
+  "bg": "#bfe8a0",
+  "red": "#e8453c",
+  "blue": "#2f6fd6",
+  "yellow": "#ffd23a",
+  "branch": "#8a5a3c"
+ },
+ "names_ko": {
+  "bg": "숲",
+  "red": "빨간 깃",
+  "blue": "파란 날개",
+  "yellow": "노란 띠·부리",
+  "branch": "가지"
+ },
+ "note": "가지에 앉은 빨간 마코앵무, 파란 날개와 노란 띠, 긴 꼬리",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 17,
+  "thin_share": 0.007,
+  "small_region_share": 0.0,
+  "min_delta_e": 49.6,
+  "min_pair": "red/branch",
+  "largest_color_share": 0.392,
+  "bottom_row_colors": [
+   "bg",
+   "blue",
+   "yellow"
+  ],
+  "bottom_row_runs": 3,
+  "per_color": {
+   "bg": {
+    "color": "#bfe8a0",
+    "px64": 1606,
+    "grains128": 6424,
+    "share": 0.392,
+    "regions": 4,
+    "largest_region_share": 0.679,
+    "small_region_px": 0,
+    "thin_px": 15,
+    "pale": false
+   },
+   "red": {
+    "color": "#e8453c",
+    "px64": 804,
+    "grains128": 3216,
+    "share": 0.196,
+    "regions": 2,
+    "largest_region_share": 0.604,
+    "small_region_px": 0,
+    "thin_px": 8,
+    "pale": false
+   },
+   "blue": {
+    "color": "#2f6fd6",
+    "px64": 711,
+    "grains128": 2844,
+    "share": 0.174,
+    "regions": 4,
+    "largest_region_share": 0.447,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "yellow": {
+    "color": "#ffd23a",
+    "px64": 443,
+    "grains128": 1772,
+    "share": 0.108,
+    "regions": 4,
+    "largest_region_share": 0.481,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "branch": {
+    "color": "#8a5a3c",
+    "px64": 532,
+    "grains128": 2128,
+    "share": 0.13,
+    "regions": 3,
+    "largest_region_share": 0.635,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

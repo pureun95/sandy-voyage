@@ -1,0 +1,59 @@
+{
+ "tag": "gyeongju_01__bulguksa_v2",
+ "release": "gyeongju_01:pop_gate",
+ "layout_from": "pop_gate (release layout)",
+ "static_rule": "ok",
+ "validator_ok": true,
+ "new": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   57,
+   67,
+   69
+  ],
+  "seconds_med": 26.7,
+  "components_start": 20.0,
+  "speckle_30_50_80": [
+   0.278,
+   0.342,
+   0.381
+  ],
+  "small_share_30_50_80": [
+   0.158,
+   0.211,
+   0.252
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 44.6,
+  "capacity_equals_sand": true
+ },
+ "current": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   56,
+   79,
+   81
+  ],
+  "seconds_med": 32.4833333333333,
+  "components_start": 9.0,
+  "speckle_30_50_80": [
+   0.145,
+   0.092,
+   0.21
+  ],
+  "small_share_30_50_80": [
+   0.071,
+   0.039,
+   0.153
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 44.6,
+  "capacity_equals_sand": true
+ },
+ "layout_reusable": true,
+ "verdict": "release layout fits this art (still needs a person to play it)"
+}

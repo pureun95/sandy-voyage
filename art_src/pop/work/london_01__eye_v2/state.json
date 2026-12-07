@@ -1,0 +1,288 @@
+{
+ "tag": "london_01__eye_v2",
+ "stage": "london_01",
+ "base_variant": "pop_booth",
+ "name": "eye_v2",
+ "subject_ko": "런던아이",
+ "destination": "london",
+ "palette": {
+  "sky": "#ffb38f",
+  "wheel": "#f6f0ff",
+  "pod": "#4a3d9c",
+  "river": "#4fb6e8",
+  "bridge": "#3fae7f"
+ },
+ "palette_ref": {
+  "sky": "#ffb38f",
+  "wheel": "#f6f0ff",
+  "pod": "#4a3d9c",
+  "river": "#4fb6e8",
+  "bridge": "#3fae7f"
+ },
+ "names_ko": {
+  "sky": "노을 하늘",
+  "booth": "전화부스",
+  "window": "창·불빛",
+  "street": "거리",
+  "hedge": "생울타리",
+  "wheel": "관람차",
+  "pod": "캡슐·도시",
+  "river": "템스강",
+  "bridge": "다리"
+ },
+ "layout_from": "pop_booth (release layout, colors renamed booth:wheel,hedge:bridge,window:pod,street:river)",
+ "layout": {
+  "physics": "gravity",
+  "collect": "suction",
+  "diagonal_needs_side_gap": false,
+  "column_wake": true,
+  "board": {
+   "cols": 8,
+   "rows": 5
+  },
+  "walls": [
+   [
+    6,
+    3
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "blocks": [
+   {
+    "id": "sk0",
+    "color": "sky",
+    "shape": "Lr",
+    "pos": [
+     3,
+     2
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "bo1",
+    "color": "wheel",
+    "shape": "T",
+    "pos": [
+     3,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "wi2",
+    "color": "pod",
+    "shape": "O",
+    "pos": [
+     1,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "st3",
+    "color": "river",
+    "shape": "I2h",
+    "pos": [
+     5,
+     4
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "he4",
+    "color": "bridge",
+    "shape": "I2v",
+    "pos": [
+     6,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "sk5",
+    "color": "sky",
+    "shape": "T",
+    "pos": [
+     0,
+     3
+    ],
+    "capacity": "auto"
+   }
+  ]
+ },
+ "final": "auto (03_clean_64.png)",
+ "source": "art_src\\pop\\work\\london_01__eye_v2\\00_source.png",
+ "source_size": [
+  64,
+  64
+ ],
+ "source_distinct_colors": 5,
+ "min_region": 3,
+ "cleanup_changed_px": 0,
+ "source_share": {
+  "sky": 0.381,
+  "wheel": 0.206,
+  "pod": 0.138,
+  "river": 0.125,
+  "bridge": 0.15
+ },
+ "share_drift": {
+  "sky": 0.0,
+  "wheel": 0.0,
+  "pod": 0.0,
+  "river": 0.0,
+  "bridge": 0.0
+ },
+ "notes": [],
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 32,
+  "thin_share": 0.017,
+  "small_region_share": 0.0,
+  "min_delta_e": 42.0,
+  "min_pair": "wheel/river",
+  "largest_color_share": 0.381,
+  "bottom_row_colors": [
+   "river"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#ffb38f",
+    "px64": 1561,
+    "grains128": 6244,
+    "share": 0.381,
+    "regions": 11,
+    "largest_region_share": 0.311,
+    "small_region_px": 0,
+    "thin_px": 41,
+    "pale": false
+   },
+   "wheel": {
+    "color": "#f6f0ff",
+    "px64": 844,
+    "grains128": 3376,
+    "share": 0.206,
+    "regions": 3,
+    "largest_region_share": 0.981,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": true
+   },
+   "pod": {
+    "color": "#4a3d9c",
+    "px64": 565,
+    "grains128": 2260,
+    "share": 0.138,
+    "regions": 16,
+    "largest_region_share": 0.352,
+    "small_region_px": 0,
+    "thin_px": 15,
+    "pale": false
+   },
+   "river": {
+    "color": "#4fb6e8",
+    "px64": 512,
+    "grains128": 2048,
+    "share": 0.125,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "bridge": {
+    "color": "#3fae7f",
+    "px64": 614,
+    "grains128": 2456,
+    "share": 0.15,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "block_capacity_128": {
+   "sk0": 2676,
+   "sk5": 3568,
+   "bo1": 3376,
+   "wi2": 2260,
+   "st3": 2048,
+   "he4": 2456
+  },
+  "block_capacity_64": {
+   "sk0": 669,
+   "sk5": 892,
+   "bo1": 844,
+   "wi2": 565,
+   "st3": 512,
+   "he4": 614
+  },
+  "min_block_capacity_128": 2048,
+  "warnings": []
+ },
+ "verify": {
+  "tag": "london_01__eye_v2",
+  "release": "london_01:pop_booth",
+  "layout_from": "pop_booth (release layout, colors renamed booth:wheel,hedge:bridge,window:pod,street:river)",
+  "static_rule": "ok",
+  "validator_ok": true,
+  "new": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    31,
+    38,
+    42
+   ],
+   "seconds_med": 28.2166666666667,
+   "components_start": 32.0,
+   "speckle_30_50_80": [
+    0.323,
+    0.286,
+    0.077
+   ],
+   "small_share_30_50_80": [
+    0.19,
+    0.181,
+    0.048
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 42.0,
+   "capacity_equals_sand": true
+  },
+  "current": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    34,
+    38,
+    42
+   ],
+   "seconds_med": 27.5166666666667,
+   "components_start": 13.0,
+   "speckle_30_50_80": [
+    0.175,
+    0.17,
+    0.044
+   ],
+   "small_share_30_50_80": [
+    0.071,
+    0.087,
+    0.017
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 46.2,
+   "capacity_equals_sand": true
+  },
+  "layout_reusable": true,
+  "verdict": "release layout fits this art (still needs a person to play it)"
+ }
+}

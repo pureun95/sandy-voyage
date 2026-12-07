@@ -1,0 +1,93 @@
+{
+ "stage": "hawaii_02",
+ "subject": "palm",
+ "subject_ko": "야자수",
+ "palette": {
+  "sky": "#74ccfb",
+  "sea": "#2a72dc",
+  "sand": "#ffd45a",
+  "leaf": "#33c25e",
+  "trunk": "#a55a30"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "sea": "바다",
+  "sand": "모래·해",
+  "leaf": "야자잎",
+  "trunk": "줄기·코코넛"
+ },
+ "note": "휘어진 줄기와 마디, 넓게 늘어진 잎 7장(굵은 갈래), 코코넛 3개, 작은 섬",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 10,
+  "thin_share": 0.01,
+  "small_region_share": 0.0,
+  "min_delta_e": 51.0,
+  "min_pair": "sky/sea",
+  "largest_color_share": 0.346,
+  "bottom_row_colors": [
+   "sand",
+   "trunk"
+  ],
+  "bottom_row_runs": 3,
+  "per_color": {
+   "sky": {
+    "color": "#74ccfb",
+    "px64": 1417,
+    "grains128": 5668,
+    "share": 0.346,
+    "regions": 3,
+    "largest_region_share": 0.531,
+    "small_region_px": 0,
+    "thin_px": 21,
+    "pale": false
+   },
+   "sea": {
+    "color": "#2a72dc",
+    "px64": 861,
+    "grains128": 3444,
+    "share": 0.21,
+    "regions": 2,
+    "largest_region_share": 0.571,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "sand": {
+    "color": "#ffd45a",
+    "px64": 558,
+    "grains128": 2232,
+    "share": 0.136,
+    "regions": 3,
+    "largest_region_share": 0.548,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   },
+   "leaf": {
+    "color": "#33c25e",
+    "px64": 878,
+    "grains128": 3512,
+    "share": 0.214,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 12,
+    "pale": false
+   },
+   "trunk": {
+    "color": "#a55a30",
+    "px64": 382,
+    "grains128": 1528,
+    "share": 0.093,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

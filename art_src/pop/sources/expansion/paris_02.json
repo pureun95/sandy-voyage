@@ -1,0 +1,94 @@
+{
+ "stage": "paris_02",
+ "destination": "paris",
+ "subject": "croissant",
+ "subject_ko": "크루아상",
+ "subject_en": "Croissant",
+ "palette": {
+  "bg": "#ff9fb8",
+  "dough": "#eaa64a",
+  "crust": "#8a4a1a",
+  "plate": "#f8f5ff",
+  "table": "#5f8fe0"
+ },
+ "names_ko": {
+  "bg": "배경",
+  "dough": "크루아상",
+  "crust": "결",
+  "plate": "접시",
+  "table": "식탁"
+ },
+ "note": "초승달 모양 크루아상과 굵은 결 3줄, 흰 접시",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 10,
+  "thin_share": 0.006,
+  "small_region_share": 0.0,
+  "min_delta_e": 39.2,
+  "min_pair": "dough/crust",
+  "largest_color_share": 0.333,
+  "bottom_row_colors": [
+   "table"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "bg": {
+    "color": "#ff9fb8",
+    "px64": 1365,
+    "grains128": 5460,
+    "share": 0.333,
+    "regions": 2,
+    "largest_region_share": 0.971,
+    "small_region_px": 0,
+    "thin_px": 16,
+    "pale": false
+   },
+   "dough": {
+    "color": "#eaa64a",
+    "px64": 990,
+    "grains128": 3960,
+    "share": 0.242,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": false
+   },
+   "crust": {
+    "color": "#8a4a1a",
+    "px64": 211,
+    "grains128": 844,
+    "share": 0.052,
+    "regions": 5,
+    "largest_region_share": 0.256,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "plate": {
+    "color": "#f8f5ff",
+    "px64": 778,
+    "grains128": 3112,
+    "share": 0.19,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   },
+   "table": {
+    "color": "#5f8fe0",
+    "px64": 752,
+    "grains128": 3008,
+    "share": 0.184,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

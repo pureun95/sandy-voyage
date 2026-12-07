@@ -1,0 +1,630 @@
+{
+	"_comment": "Phase 5 expansion destinations (development content; StageLoader merges this only in debug builds with the expansion switch; excluded from the release export). album = final cover file in asset_dir (missing -> placeholder_album).",
+	"asset_dir": "res://assets/destinations/Sandy_Voyage_Assets_v2",
+	"destinations": [
+		{
+			"id": "beijing",
+			"name_ko": "베이징",
+			"name_en": "Beijing",
+			"album": "beijing_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/beijing_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/beijing/beijing_01_64.png",
+				"128": "res://assets/expansion/puzzles/beijing/beijing_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#8fd0ff"
+				},
+				{
+					"key": "far",
+					"name_ko": "먼 산",
+					"color": "#a99ce0"
+				},
+				{
+					"key": "hill",
+					"name_ko": "언덕",
+					"color": "#5fbf6a"
+				},
+				{
+					"key": "wall",
+					"name_ko": "성벽",
+					"color": "#e2b57c"
+				},
+				{
+					"key": "dark",
+					"name_ko": "지붕·문",
+					"color": "#7a4a34"
+				}
+			]
+		},
+		{
+			"id": "bangkok",
+			"name_ko": "방콕",
+			"name_en": "Bangkok",
+			"album": "bangkok_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/bangkok_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/bangkok/bangkok_01_64.png",
+				"128": "res://assets/expansion/puzzles/bangkok/bangkok_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#8fd6ff"
+				},
+				{
+					"key": "body",
+					"name_ko": "차체",
+					"color": "#ffc93c"
+				},
+				{
+					"key": "roof",
+					"name_ko": "지붕·줄무늬",
+					"color": "#e8453c"
+				},
+				{
+					"key": "dark",
+					"name_ko": "바퀴",
+					"color": "#2b2b3a"
+				},
+				{
+					"key": "road",
+					"name_ko": "도로",
+					"color": "#7a7f99"
+				}
+			]
+		},
+		{
+			"id": "agra",
+			"name_ko": "아그라",
+			"name_en": "Agra",
+			"album": "agra_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/agra_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/agra/agra_01_64.png",
+				"128": "res://assets/expansion/puzzles/agra/agra_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "노을",
+					"color": "#ffb38a"
+				},
+				{
+					"key": "marble",
+					"name_ko": "대리석",
+					"color": "#f7f4ff"
+				},
+				{
+					"key": "shade",
+					"name_ko": "아치 그늘",
+					"color": "#7a5fb8"
+				},
+				{
+					"key": "garden",
+					"name_ko": "정원",
+					"color": "#4caf6a"
+				},
+				{
+					"key": "pool",
+					"name_ko": "수로",
+					"color": "#2fb8d8"
+				}
+			]
+		},
+		{
+			"id": "ha_long_bay",
+			"name_ko": "하롱베이",
+			"name_en": "Ha Long Bay",
+			"album": "ha_long_bay_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/ha_long_bay_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/ha_long_bay/ha_long_bay_01_64.png",
+				"128": "res://assets/expansion/puzzles/ha_long_bay/ha_long_bay_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#9fd3ff"
+				},
+				{
+					"key": "sea",
+					"name_ko": "바다",
+					"color": "#2f86c9"
+				},
+				{
+					"key": "sail",
+					"name_ko": "돛",
+					"color": "#e8643c"
+				},
+				{
+					"key": "hull",
+					"name_ko": "선체·돛대",
+					"color": "#7a4a30"
+				},
+				{
+					"key": "karst",
+					"name_ko": "석회암 섬",
+					"color": "#5f9f7a"
+				}
+			]
+		},
+		{
+			"id": "paris",
+			"name_ko": "파리",
+			"name_en": "Paris",
+			"album": "paris_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/paris_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/paris/paris_01_64.png",
+				"128": "res://assets/expansion/puzzles/paris/paris_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#9fd3ff"
+				},
+				{
+					"key": "tower",
+					"name_ko": "탑",
+					"color": "#8a5a3c"
+				},
+				{
+					"key": "gold",
+					"name_ko": "전망대",
+					"color": "#e8b04a"
+				},
+				{
+					"key": "grass",
+					"name_ko": "샹드마르스",
+					"color": "#6cbf5a"
+				},
+				{
+					"key": "cloud",
+					"name_ko": "구름",
+					"color": "#ffffff"
+				}
+			]
+		},
+		{
+			"id": "rome",
+			"name_ko": "로마",
+			"name_en": "Rome",
+			"album": "rome_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/rome_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/rome/rome_01_64.png",
+				"128": "res://assets/expansion/puzzles/rome/rome_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#9fd3ff"
+				},
+				{
+					"key": "stone",
+					"name_ko": "석회암",
+					"color": "#e0a868"
+				},
+				{
+					"key": "arch",
+					"name_ko": "아치",
+					"color": "#8a5a3c"
+				},
+				{
+					"key": "grass",
+					"name_ko": "잔디",
+					"color": "#6cbf5a"
+				},
+				{
+					"key": "light",
+					"name_ko": "층 띠",
+					"color": "#fff8e0"
+				}
+			]
+		},
+		{
+			"id": "santorini",
+			"name_ko": "산토리니",
+			"name_en": "Santorini",
+			"album": "santorini_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/santorini_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/santorini/santorini_01_64.png",
+				"128": "res://assets/expansion/puzzles/santorini/santorini_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "노을",
+					"color": "#ff9fb8"
+				},
+				{
+					"key": "dome",
+					"name_ko": "파란 돔",
+					"color": "#2f5fd6"
+				},
+				{
+					"key": "wall",
+					"name_ko": "흰 벽",
+					"color": "#ffffff"
+				},
+				{
+					"key": "sea",
+					"name_ko": "에게해",
+					"color": "#2fb8c8"
+				},
+				{
+					"key": "flower",
+					"name_ko": "부겐빌레아",
+					"color": "#d9467a"
+				}
+			]
+		},
+		{
+			"id": "amsterdam",
+			"name_ko": "암스테르담",
+			"name_en": "Amsterdam",
+			"album": "amsterdam_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/amsterdam_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/amsterdam/amsterdam_01_64.png",
+				"128": "res://assets/expansion/puzzles/amsterdam/amsterdam_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#9fd3ff"
+				},
+				{
+					"key": "mill",
+					"name_ko": "풍차",
+					"color": "#6a4a3a"
+				},
+				{
+					"key": "sail",
+					"name_ko": "날개",
+					"color": "#f6e2b0"
+				},
+				{
+					"key": "tulip",
+					"name_ko": "튤립",
+					"color": "#e8453c"
+				},
+				{
+					"key": "grass",
+					"name_ko": "들판",
+					"color": "#5faf4a"
+				}
+			]
+		},
+		{
+			"id": "zermatt",
+			"name_ko": "체르마트",
+			"name_en": "Zermatt",
+			"album": "zermatt_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/zermatt_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/zermatt/zermatt_01_64.png",
+				"128": "res://assets/expansion/puzzles/zermatt/zermatt_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#7cc0f0"
+				},
+				{
+					"key": "rock",
+					"name_ko": "바위",
+					"color": "#6f78b8"
+				},
+				{
+					"key": "snow",
+					"name_ko": "눈",
+					"color": "#ffffff"
+				},
+				{
+					"key": "meadow",
+					"name_ko": "초원",
+					"color": "#6cbf5a"
+				},
+				{
+					"key": "pine",
+					"name_ko": "전나무",
+					"color": "#2f7d5a"
+				}
+			]
+		},
+		{
+			"id": "new_york",
+			"name_ko": "뉴욕",
+			"name_en": "New York",
+			"album": "new_york_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/new_york_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/new_york/new_york_01_64.png",
+				"128": "res://assets/expansion/puzzles/new_york/new_york_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "노을",
+					"color": "#ffc09a"
+				},
+				{
+					"key": "statue",
+					"name_ko": "여신상",
+					"color": "#6fc2a8"
+				},
+				{
+					"key": "flame",
+					"name_ko": "횃불·서판",
+					"color": "#ffc93c"
+				},
+				{
+					"key": "stone",
+					"name_ko": "받침대",
+					"color": "#8a5a3a"
+				},
+				{
+					"key": "water",
+					"name_ko": "바다",
+					"color": "#3f6fd0"
+				}
+			]
+		},
+		{
+			"id": "chichen_itza",
+			"name_ko": "치첸이트사",
+			"name_en": "Chichén Itzá",
+			"album": "chichen_itza_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/chichen_itza_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/chichen_itza/chichen_itza_01_64.png",
+				"128": "res://assets/expansion/puzzles/chichen_itza/chichen_itza_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#9fd3ff"
+				},
+				{
+					"key": "stone",
+					"name_ko": "석조",
+					"color": "#d9b27c"
+				},
+				{
+					"key": "shade",
+					"name_ko": "그늘·계단",
+					"color": "#8a5a2c"
+				},
+				{
+					"key": "jungle",
+					"name_ko": "밀림",
+					"color": "#3f9f5a"
+				},
+				{
+					"key": "temple",
+					"name_ko": "신전",
+					"color": "#5a3d46"
+				}
+			]
+		},
+		{
+			"id": "rio_de_janeiro",
+			"name_ko": "리우데자네이루",
+			"name_en": "Rio de Janeiro",
+			"album": "rio_de_janeiro_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/rio_de_janeiro_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/rio_de_janeiro/rio_de_janeiro_01_64.png",
+				"128": "res://assets/expansion/puzzles/rio_de_janeiro/rio_de_janeiro_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "노을",
+					"color": "#ff9fb0"
+				},
+				{
+					"key": "statue",
+					"name_ko": "그리스도상",
+					"color": "#ffffff"
+				},
+				{
+					"key": "hill",
+					"name_ko": "산",
+					"color": "#3f9f6a"
+				},
+				{
+					"key": "sea",
+					"name_ko": "바다",
+					"color": "#2f6fd6"
+				},
+				{
+					"key": "sun",
+					"name_ko": "해",
+					"color": "#ffb34a"
+				}
+			]
+		},
+		{
+			"id": "machu_picchu",
+			"name_ko": "마추픽추",
+			"name_en": "Machu Picchu",
+			"album": "machu_picchu_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/machu_picchu_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/machu_picchu/machu_picchu_01_64.png",
+				"128": "res://assets/expansion/puzzles/machu_picchu/machu_picchu_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#9fd3ff"
+				},
+				{
+					"key": "wool",
+					"name_ko": "털",
+					"color": "#f6ecdc"
+				},
+				{
+					"key": "blanket",
+					"name_ko": "담요",
+					"color": "#e04a7a"
+				},
+				{
+					"key": "mountain",
+					"name_ko": "산",
+					"color": "#4f9f6a"
+				},
+				{
+					"key": "grass",
+					"name_ko": "풀밭",
+					"color": "#a8d86a"
+				}
+			]
+		},
+		{
+			"id": "giza",
+			"name_ko": "기자",
+			"name_en": "Giza",
+			"album": "giza_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/giza_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/giza/giza_01_64.png",
+				"128": "res://assets/expansion/puzzles/giza/giza_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#8fd0ff"
+				},
+				{
+					"key": "light",
+					"name_ko": "피라미드",
+					"color": "#e8b04a"
+				},
+				{
+					"key": "shadow",
+					"name_ko": "그늘면",
+					"color": "#b0703a"
+				},
+				{
+					"key": "desert",
+					"name_ko": "사막",
+					"color": "#f6dca0"
+				},
+				{
+					"key": "sun",
+					"name_ko": "해",
+					"color": "#ff6a3c"
+				}
+			]
+		},
+		{
+			"id": "maasai_mara",
+			"name_ko": "마사이마라",
+			"name_en": "Maasai Mara",
+			"album": "maasai_mara_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/maasai_mara_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/maasai_mara/maasai_mara_01_64.png",
+				"128": "res://assets/expansion/puzzles/maasai_mara/maasai_mara_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#9fd3ff"
+				},
+				{
+					"key": "coat",
+					"name_ko": "기린",
+					"color": "#f2b84a"
+				},
+				{
+					"key": "spot",
+					"name_ko": "무늬·나무줄기",
+					"color": "#a8582a"
+				},
+				{
+					"key": "tree",
+					"name_ko": "아카시아",
+					"color": "#3f8f4a"
+				},
+				{
+					"key": "grass",
+					"name_ko": "초원",
+					"color": "#c9d86a"
+				}
+			]
+		},
+		{
+			"id": "sydney",
+			"name_ko": "시드니",
+			"name_en": "Sydney",
+			"album": "sydney_01_album_1024.png",
+			"placeholder_album": "res://assets/expansion/placeholder/sydney_cover.png",
+			"puzzle": {
+				"64": "res://assets/expansion/puzzles/sydney/sydney_01_64.png",
+				"128": "res://assets/expansion/puzzles/sydney/sydney_01_128.png"
+			},
+			"expected_colors": 5,
+			"palette": [
+				{
+					"key": "sky",
+					"name_ko": "하늘",
+					"color": "#7cc0f0"
+				},
+				{
+					"key": "shell",
+					"name_ko": "조개 지붕",
+					"color": "#f8f5ff"
+				},
+				{
+					"key": "shade",
+					"name_ko": "지붕 그늘",
+					"color": "#8a76d0"
+				},
+				{
+					"key": "sea",
+					"name_ko": "항구",
+					"color": "#2f8f9a"
+				},
+				{
+					"key": "base",
+					"name_ko": "기단",
+					"color": "#e8b97a"
+				}
+			]
+		}
+	]
+}

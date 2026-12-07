@@ -14,13 +14,10 @@ static func puzzle_art_switch_visible(stage_id: String) -> bool:
 	return OS.is_debug_build() and stage_id != "" and not StageLoader.variant_ids(StageLoader.get_stage(stage_id)).is_empty()
 
 
-const ART_NAMES := {"landscape": "기존 풍경"}
-
-
 static func art_name(stage_id: String, variant: String) -> String:
 	if variant == "" or variant == "landscape":
-		return ART_NAMES.landscape
-	return str(StageLoader.get_stage(stage_id).get("puzzle_variants", {}).get(variant, {}).get("subject_ko", variant))
+		return Loc.t("settings.art_landscape")
+	return Loc.subject(str(StageLoader.get_stage(stage_id).get("puzzle_variants", {}).get(variant, {}).get("subject_ko", variant)))
 
 
 static func create(on_resolution_changed: Callable = Callable(),
@@ -28,32 +25,92 @@ static func create(on_resolution_changed: Callable = Callable(),
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.25)
+	dim.color = Color(Glass.SHADOW, 0.30) if UiKit.GLASS else Color(0, 0, 0, 0.25)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.gui_input.connect(func(e):  # tap outside closes (glass dialogs)
+		if UiKit.GLASS and e is InputEventMouseButton and e.pressed:
+			root.queue_free())
 	root.add_child(dim)
 	var panel := PanelContainer.new()
+	UiKit.skin(panel, "dialog")
+	if UiKit.GLASS:
+		var sb: StyleBoxEmpty = panel.get_theme_stylebox("panel")
+		for m in ["left", "right"]:
+			sb.set("content_margin_" + m, 40.0)
+		sb.content_margin_top = 36
+		sb.content_margin_bottom = 36
 	panel.position = Vector2(80, 380)
 	panel.size = Vector2(560, 420)
+	panel.custom_minimum_size = Vector2(560, 0)
 	root.add_child(panel)
+	# Centre on the visible screen once sizes are known; glass pops in.
+	root.ready.connect(func():
+		await root.get_tree().process_frame
+		if not is_instance_valid(panel):
+			return
+		var vs := root.get_viewport_rect().size
+		panel.size = panel.get_combined_minimum_size().max(Vector2(560, 0))
+		panel.position = ((vs - panel.size) * 0.5).round()
+		UiKit.pop_in(panel))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 16)
 	panel.add_child(v)
-	v.add_child(UiKit.label("설정", 34, UiKit.TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(UiKit.title(Loc.t("settings.title"), 34, UiKit.TEXT, HORIZONTAL_ALIGNMENT_CENTER) if UiKit.GLASS
+		else UiKit.label(Loc.t("settings.title"), 34, UiKit.TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 
 	var sound := UiKit.button("", func(): pass)
+	sound.name = "SoundSwitch"
+	var lang := UiKit.button("", func(): pass)
+	lang.name = "LanguageSwitch"
+	var tut := UiKit.button("", func(): pass)
+	tut.name = "TutorialSwitch"
 	var res: Button = UiKit.button("", func(): pass) if show_resolution_switch else null
 	var art: Button = UiKit.button("", func(): pass) if puzzle_art_switch_visible(stage_id) else null
+	var pset: Button = UiKit.button("", func(): pass) if OS.is_debug_build() else null
+	var expn: Button = UiKit.button("", func(): pass) if OS.is_debug_build() else null
 	var refresh := func():
-		sound.text = "소리: %s" % ("켜짐" if App.save.get_setting("sound", true) else "꺼짐")
+		if pset != null:
+			pset.text = Loc.t("settings.set", Loc.t("settings.set_cand") if App.puzzle_set() == "candidate" else Loc.t("settings.set_rel"))
+		if expn != null:
+			expn.text = Loc.t("settings.expansion", Loc.t("common.on") if App.expansion_enabled() else Loc.t("common.off"))
+		var on := bool(App.save.get_setting("sound", true))
+		sound.text = Loc.t("settings.sound", Loc.t("common.on") if on else Loc.t("common.off"))
+		lang.text = Loc.t("settings.language", Loc.NAMES.get(Loc.lang(), Loc.lang()))
+		tut.text = Loc.t("settings.tutorial_reset", Loc.t("common.off") if bool(App.save.get_setting("tutorial_done", false)) else Loc.t("common.on"))
+		if UiKit.GLASS:
+			sound.icon = UiKit.icon_texture("sound" if on else "mute", UiKit.TEXT, 3)
 		if res != null:
-			res.text = "모래 해상도: %d×%d (비교용)" % [App.resolution(), App.resolution()]
+			res.text = Loc.t("settings.res", [App.resolution(), App.resolution()])
 		if art != null:
-			art.text = "퍼즐 이미지: %s (비교용)" % art_name(stage_id, App.puzzle_variant(stage_id))
+			art.text = Loc.t("settings.art", art_name(stage_id, App.puzzle_variant(stage_id)))
 	refresh.call()
 	sound.pressed.connect(func():
 		App.save.set_setting("sound", not bool(App.save.get_setting("sound", true)))
 		refresh.call())
 	v.add_child(sound)
+	# Language (Phase 4): Korean <-> English, saved; the screens are rebuilt in the new language
+	# (inside a puzzle only this panel changes: the running puzzle is never restarted for it).
+	lang.pressed.connect(func():
+		App.set_language("en" if Loc.lang() == "ko" else "ko")
+		refresh.call()
+		if stage_id == "":
+			root.queue_free()
+			root.get_tree().call_group("main_root", "refresh_screen"))
+	v.add_child(lang)
+	var help := UiKit.button(Loc.t("settings.help"), func(): HelpPanel.open(root))
+	help.name = "HelpButton"
+	v.add_child(help)
+	# First-stage guide (Phase 4): On = shown again the next time Hawaii 1 is played.
+	tut.pressed.connect(func():
+		App.save.set_setting("tutorial_done", not bool(App.save.get_setting("tutorial_done", false)))
+		refresh.call())
+	v.add_child(tut)
+	if App.store != null and App.store.available():
+		var restore := UiKit.button(Loc.t("settings.restore"), func():
+			var r: Dictionary = App.store.restore()
+			UiKit.toast(root, Loc.t(str(r.message_key))))
+		restore.name = "RestoreButton"
+		v.add_child(restore)
 	if res != null:
 		res.name = "ResolutionSwitch"
 		res.pressed.connect(func():
@@ -62,7 +119,10 @@ static func create(on_resolution_changed: Callable = Callable(),
 			if on_resolution_changed.is_valid():
 				on_resolution_changed.call())
 		v.add_child(res)
-		v.add_child(UiKit.label("해상도를 바꾸면 현재 스테이지가 처음부터 다시 시작돼요.", 20, UiKit.TEXT_SOFT))
+		var note := UiKit.label(Loc.t("settings.res_note"), 18, UiKit.TEXT_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.custom_minimum_size = Vector2(480, 0)
+		v.add_child(note)
 	if art != null:
 		art.name = "PuzzleArtSwitch"
 		art.pressed.connect(func():
@@ -71,5 +131,29 @@ static func create(on_resolution_changed: Callable = Callable(),
 			if on_resolution_changed.is_valid():
 				on_resolution_changed.call())
 		v.add_child(art)
-	v.add_child(UiKit.button("닫기", func(): root.queue_free()))
+	if pset != null:
+		pset.name = "PuzzleSetSwitch"
+		pset.pressed.connect(func():
+			App.toggle_puzzle_set()
+			refresh.call()
+			if on_resolution_changed.is_valid() and stage_id != "":
+				on_resolution_changed.call())
+		v.add_child(pset)
+	if expn != null:
+		expn.name = "ExpansionSwitch"
+		expn.pressed.connect(func():
+			App.toggle_expansion()
+			refresh.call()
+			if stage_id == "":
+				root.queue_free()
+				root.get_tree().call_group("main_root", "refresh_screen"))
+		v.add_child(expn)
+	if OS.is_debug_build():
+		var dbg := UiKit.label(Loc.t("settings.dbg_note"), 15, UiKit.TEXT_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
+		v.add_child(dbg)
+	var close := UiKit.px_button(Loc.t("common.close"), func(): root.queue_free(), "primary", 26) if UiKit.GLASS 		else UiKit.button(Loc.t("common.close"), func(): root.queue_free())
+	close.name = "CloseButton"
+	v.add_child(close)
+	root.name = "SettingsPanel"
+	UiKit.as_popup(root)
 	return root

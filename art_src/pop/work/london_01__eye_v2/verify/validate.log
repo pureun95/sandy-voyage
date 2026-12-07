@@ -1,0 +1,9 @@
+C:/Users/Blue/Desktop/Reun/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path . -s res://tests/validate_levels.gd -- --extra=res://tests/art_staging/london_01__eye_v2/london_01__eye_v2.json --stage=london_01__eye_v2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+extra stages: ["london_01__eye_v2"]
+[london_01__eye_v2 @128] OK  status=solvable  blocks=6 free=19  drags=36 unit_moves=51 collections=20 states_max=11336  6602ms
+[london_01__eye_v2 @64] OK  status=solvable  blocks=6 free=19  drags=59 unit_moves=79 collections=24 states_max=11336  1536ms
+STAGES FAILED: 0
+
+--- stderr

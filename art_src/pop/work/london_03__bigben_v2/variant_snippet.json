@@ -1,0 +1,141 @@
+{
+	"pop_bigben_v2": {
+		"subject_ko": "빅벤",
+		"_layout": "tests/art_staging/london_03__bigben_v2/london_03__bigben_v2_search_s15.json#london_03__bigben_v2_c07 (Phase 2.4 pipeline, london_03__bigben_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/london/london_03_pop_bigben_v2_64.png",
+			"128": "res://assets/puzzles/london/london_03_pop_bigben_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "night",
+				"name_ko": "밤하늘",
+				"color": "#5b4bb3"
+			},
+			{
+				"key": "tower",
+				"name_ko": "시계탑",
+				"color": "#e8a64e"
+			},
+			{
+				"key": "clock",
+				"name_ko": "시계판·달",
+				"color": "#fff6dc"
+			},
+			{
+				"key": "roof",
+				"name_ko": "첨탑·의사당",
+				"color": "#252a55"
+			},
+			{
+				"key": "river",
+				"name_ko": "템스강",
+				"color": "#2a9d8f"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 5
+		},
+		"walls": [
+			[
+				0,
+				4
+			],
+			[
+				3,
+				3
+			],
+			[
+				7,
+				4
+			]
+		],
+		"blocks": [
+			{
+				"id": "ni0",
+				"color": "night",
+				"shape": "T",
+				"pos": [
+					4,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "to1",
+				"color": "tower",
+				"shape": "I2h",
+				"pos": [
+					5,
+					4
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "cl2",
+				"color": "clock",
+				"shape": "I2v",
+				"pos": [
+					0,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ro3",
+				"color": "roof",
+				"shape": "I3v",
+				"pos": [
+					2,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ri4",
+				"color": "river",
+				"shape": "I2h",
+				"pos": [
+					4,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ni5",
+				"color": "night",
+				"shape": "I2h",
+				"pos": [
+					6,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ro6",
+				"color": "roof",
+				"shape": "I2h",
+				"pos": [
+					5,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ri7",
+				"color": "river",
+				"shape": "I3v",
+				"pos": [
+					7,
+					0
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

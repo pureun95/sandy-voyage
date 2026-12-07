@@ -13,6 +13,45 @@ static var _stage_cache := []
 static var _config_cache := {}
 static var _stage_dest_cache := {}
 static var _asset_dir := ""
+## Phase 5 content expansion: data/expansion/{destinations,stages}.json are merged in only while
+## this is on (App.expansion_enabled(): debug builds only). Same schemas as the main files; paths
+## may be res:// absolute. Release builds never turn it on and the export filter drops the files.
+const EXPANSION_DESTINATIONS := "res://data/expansion/destinations.json"
+const EXPANSION_STAGES := "res://data/expansion/stages.json"
+static var _expansion := false
+
+
+static func set_expansion(on: bool) -> void:
+	if on == _expansion:
+		return
+	_expansion = on
+	clear_cache()
+
+
+static func expansion() -> bool:
+	return _expansion
+
+
+static func _dest_entry(d: Dictionary, asset_dir: String) -> Dictionary:
+	var dest: Dictionary = d.duplicate(true)
+	var j := func(p: String) -> String: return p if p.begins_with("res://") else asset_dir + "/" + p
+	dest.album_path = j.call(str(d.album))
+	# Expansion destinations: until the real cover exists, a development placeholder stands in.
+	if d.has("placeholder_album") and not ResourceLoader.exists(dest.album_path):
+		dest.album_pending = dest.album_path
+		dest.album_path = str(d.placeholder_album)
+	var paths := {}
+	for res in d.puzzle:
+		paths[res] = j.call(str(d.puzzle[res]))
+	dest.puzzle_paths = paths
+	var colors: Array[Color] = []
+	var keys: Array[String] = []
+	for p in d.palette:
+		keys.append(p.key)
+		colors.append(Color.html(p.color))
+	dest.palette_colors = colors
+	dest.palette_keys = keys
+	return dest
 
 
 static func _read_json(path: String) -> Variant:
@@ -36,20 +75,14 @@ static func destinations() -> Dictionary:
 		var cfg: Dictionary = _read_json(DESTINATIONS_PATH)
 		_asset_dir = cfg.asset_dir
 		for d in cfg.destinations:
-			var dest: Dictionary = d.duplicate(true)
-			dest.album_path = cfg.asset_dir + "/" + d.album
-			var paths := {}
-			for res in d.puzzle:
-				paths[res] = cfg.asset_dir + "/" + d.puzzle[res]
-			dest.puzzle_paths = paths
-			var colors: Array[Color] = []
-			var keys: Array[String] = []
-			for p in d.palette:
-				keys.append(p.key)
-				colors.append(Color.html(p.color))
-			dest.palette_colors = colors
-			dest.palette_keys = keys
-			_dest_cache[d.id] = dest
+			_dest_cache[d.id] = _dest_entry(d, cfg.asset_dir)
+		if _expansion and FileAccess.file_exists(EXPANSION_DESTINATIONS):
+			var ex: Dictionary = _read_json(EXPANSION_DESTINATIONS)
+			for d in ex.get("destinations", []):
+				if not _dest_cache.has(d.id):  # never shadows a released destination
+					var e := _dest_entry(d, str(ex.get("asset_dir", cfg.asset_dir)))
+					e.expansion = true
+					_dest_cache[d.id] = e
 	return _dest_cache
 
 
@@ -64,7 +97,16 @@ static func destination_order() -> Array:
 static func stages() -> Array:
 	if _stage_cache.is_empty():
 		var s: Dictionary = _read_json(STAGES_PATH)
-		_stage_cache = s.stages
+		_stage_cache = s.stages.duplicate()
+		if _expansion and FileAccess.file_exists(EXPANSION_STAGES):
+			var known := {}
+			for st in _stage_cache:
+				known[st.id] = true
+			var ex: Dictionary = _read_json(EXPANSION_STAGES)
+			for st in ex.get("stages", []):
+				if not known.has(st.id):
+					st["expansion"] = true
+					_stage_cache.append(st)
 	return _stage_cache
 
 
@@ -152,20 +194,30 @@ static func with_variant(stage: Dictionary, variant: String) -> Dictionary:
 
 
 ## Variant id a stage is played with (see App.puzzle_variant): release builds read only
-## game_config puzzle_art.release; debug builds: --puzzle-art= > saved switch > puzzle_art.debug_default.
+## game_config puzzle_art.release; debug builds: --puzzle-art= > saved per-stage switch >
+## saved candidate set ("_set": "candidate") > puzzle_art.debug_default.
+## puzzle_art.candidate (Phase 2.5) is the release-candidate set (all 12 redrawn puzzles), only
+## reachable in debug builds: --puzzle-art=candidate or the settings "퍼즐 세트" switch.
 static func effective_puzzle_variant(stage_id: String, debug_build: bool, args: PackedStringArray,
 		saved: Variant) -> String:
 	var ids := variant_ids(get_stage(stage_id))
 	var cfg: Dictionary = config().get("puzzle_art", {})
 	var pick := str(cfg.get("release", {}).get(stage_id, ""))
 	if debug_build:
+		var cand := str(cfg.get("candidate", {}).get(stage_id, ""))
 		pick = str(cfg.get("debug_default", {}).get(stage_id, pick))
+		if saved is Dictionary and str(saved.get("_set", "")) == "candidate" and cand != "":
+			pick = cand
 		if saved is Dictionary and saved.has(stage_id):
 			pick = str(saved[stage_id])
 		for a in args:
 			if a.begins_with("--puzzle-art="):
 				var want := a.substr(13)
-				if want == "landscape" or want in ids:
+				if want == "candidate" and cand != "":
+					pick = cand
+				elif want == "release":
+					pick = str(cfg.get("release", {}).get(stage_id, ""))
+				elif want == "landscape" or want in ids:
 					pick = want
 	return pick if pick in ids else ""
 

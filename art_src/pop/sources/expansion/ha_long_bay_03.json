@@ -1,0 +1,94 @@
+{
+ "stage": "ha_long_bay_03",
+ "destination": "ha_long_bay",
+ "subject": "non_la",
+ "subject_ko": "논라",
+ "subject_en": "Non La Hat",
+ "palette": {
+  "sky": "#9fd3ff",
+  "paddy": "#7ccf5a",
+  "hat": "#f2cf74",
+  "rim": "#a8783a",
+  "ribbon": "#e04a5f"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "paddy": "논",
+  "hat": "논라",
+  "rim": "엮은 테",
+  "ribbon": "끈"
+ },
+ "note": "큰 원뿔 논라와 엮은 테 2줄, 빨간 끈, 논",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 23,
+  "thin_share": 0.062,
+  "small_region_share": 0.0,
+  "min_delta_e": 33.4,
+  "min_pair": "hat/rim",
+  "largest_color_share": 0.337,
+  "bottom_row_colors": [
+   "paddy"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1379,
+    "grains128": 5516,
+    "share": 0.337,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": true
+   },
+   "paddy": {
+    "color": "#7ccf5a",
+    "px64": 913,
+    "grains128": 3652,
+    "share": 0.223,
+    "regions": 8,
+    "largest_region_share": 0.326,
+    "small_region_px": 0,
+    "thin_px": 73,
+    "pale": false
+   },
+   "hat": {
+    "color": "#f2cf74",
+    "px64": 653,
+    "grains128": 2612,
+    "share": 0.159,
+    "regions": 3,
+    "largest_region_share": 0.421,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   },
+   "rim": {
+    "color": "#a8783a",
+    "px64": 957,
+    "grains128": 3828,
+    "share": 0.234,
+    "regions": 9,
+    "largest_region_share": 0.778,
+    "small_region_px": 0,
+    "thin_px": 172,
+    "pale": false
+   },
+   "ribbon": {
+    "color": "#e04a5f",
+    "px64": 194,
+    "grains128": 776,
+    "share": 0.047,
+    "regions": 2,
+    "largest_region_share": 0.5,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

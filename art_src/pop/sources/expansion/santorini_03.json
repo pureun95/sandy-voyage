@@ -1,0 +1,94 @@
+{
+ "stage": "santorini_03",
+ "destination": "santorini",
+ "subject": "olive",
+ "subject_ko": "올리브",
+ "subject_en": "Olive",
+ "palette": {
+  "bg": "#fff1c2",
+  "leaf": "#7f9f4a",
+  "olive": "#5a3d6a",
+  "pot": "#d9744a",
+  "table": "#5f8fe0"
+ },
+ "names_ko": {
+  "bg": "배경",
+  "leaf": "올리브 잎",
+  "olive": "올리브",
+  "pot": "토기",
+  "table": "식탁"
+ },
+ "note": "토기 위로 뻗은 올리브 가지, 길쭉한 잎과 보라 열매",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 13,
+  "thin_share": 0.007,
+  "small_region_share": 0.0,
+  "min_delta_e": 40.4,
+  "min_pair": "olive/table",
+  "largest_color_share": 0.385,
+  "bottom_row_colors": [
+   "table"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "bg": {
+    "color": "#fff1c2",
+    "px64": 1575,
+    "grains128": 6300,
+    "share": 0.385,
+    "regions": 3,
+    "largest_region_share": 0.61,
+    "small_region_px": 0,
+    "thin_px": 20,
+    "pale": false
+   },
+   "leaf": {
+    "color": "#7f9f4a",
+    "px64": 555,
+    "grains128": 2220,
+    "share": 0.135,
+    "regions": 3,
+    "largest_region_share": 0.744,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": false
+   },
+   "olive": {
+    "color": "#5a3d6a",
+    "px64": 312,
+    "grains128": 1248,
+    "share": 0.076,
+    "regions": 4,
+    "largest_region_share": 0.378,
+    "small_region_px": 0,
+    "thin_px": 6,
+    "pale": false
+   },
+   "pot": {
+    "color": "#d9744a",
+    "px64": 827,
+    "grains128": 3308,
+    "share": 0.202,
+    "regions": 2,
+    "largest_region_share": 0.676,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "table": {
+    "color": "#5f8fe0",
+    "px64": 827,
+    "grains128": 3308,
+    "share": 0.202,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

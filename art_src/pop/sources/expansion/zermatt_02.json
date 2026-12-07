@@ -1,0 +1,94 @@
+{
+ "stage": "zermatt_02",
+ "destination": "zermatt",
+ "subject": "mountain_train",
+ "subject_ko": "산악열차",
+ "subject_en": "Mountain Train",
+ "palette": {
+  "sky": "#9fd3ff",
+  "red": "#e04a3c",
+  "window": "#fff1c2",
+  "dark": "#3a3a5a",
+  "meadow": "#6cbf5a"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "red": "열차",
+  "window": "창·설산",
+  "dark": "선로·바퀴",
+  "meadow": "초원"
+ },
+ "note": "비탈 선로를 오르는 빨간 산악열차 두 칸, 설산 능선",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 18,
+  "thin_share": 0.005,
+  "small_region_share": 0.0,
+  "min_delta_e": 52.4,
+  "min_pair": "window/meadow",
+  "largest_color_share": 0.315,
+  "bottom_row_colors": [
+   "meadow"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1289,
+    "grains128": 5156,
+    "share": 0.315,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": true
+   },
+   "red": {
+    "color": "#e04a3c",
+    "px64": 542,
+    "grains128": 2168,
+    "share": 0.132,
+    "regions": 2,
+    "largest_region_share": 0.504,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "window": {
+    "color": "#fff1c2",
+    "px64": 740,
+    "grains128": 2960,
+    "share": 0.181,
+    "regions": 8,
+    "largest_region_share": 0.599,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": false
+   },
+   "dark": {
+    "color": "#3a3a5a",
+    "px64": 252,
+    "grains128": 1008,
+    "share": 0.062,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "meadow": {
+    "color": "#6cbf5a",
+    "px64": 1273,
+    "grains128": 5092,
+    "share": 0.311,
+    "regions": 6,
+    "largest_region_share": 0.83,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

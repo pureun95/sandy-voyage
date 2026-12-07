@@ -1,0 +1,94 @@
+{
+ "stage": "zermatt_01",
+ "destination": "zermatt",
+ "subject": "matterhorn",
+ "subject_ko": "마터호른",
+ "subject_en": "Matterhorn",
+ "palette": {
+  "sky": "#7cc0f0",
+  "rock": "#6f78b8",
+  "snow": "#ffffff",
+  "meadow": "#6cbf5a",
+  "pine": "#2f7d5a"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "rock": "바위",
+  "snow": "눈",
+  "meadow": "초원",
+  "pine": "전나무"
+ },
+ "note": "뾰족한 피라미드 봉우리와 눈 덮인 능선, 초원과 전나무",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 11,
+  "thin_share": 0.007,
+  "small_region_share": 0.0,
+  "min_delta_e": 31.8,
+  "min_pair": "sky/rock",
+  "largest_color_share": 0.409,
+  "bottom_row_colors": [
+   "meadow"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#7cc0f0",
+    "px64": 1676,
+    "grains128": 6704,
+    "share": 0.409,
+    "regions": 3,
+    "largest_region_share": 0.916,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "rock": {
+    "color": "#6f78b8",
+    "px64": 855,
+    "grains128": 3420,
+    "share": 0.209,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   },
+   "snow": {
+    "color": "#ffffff",
+    "px64": 535,
+    "grains128": 2140,
+    "share": 0.131,
+    "regions": 3,
+    "largest_region_share": 0.521,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": true
+   },
+   "meadow": {
+    "color": "#6cbf5a",
+    "px64": 790,
+    "grains128": 3160,
+    "share": 0.193,
+    "regions": 2,
+    "largest_region_share": 0.98,
+    "small_region_px": 0,
+    "thin_px": 12,
+    "pale": false
+   },
+   "pine": {
+    "color": "#2f7d5a",
+    "px64": 240,
+    "grains128": 960,
+    "share": 0.059,
+    "regions": 2,
+    "largest_region_share": 0.504,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

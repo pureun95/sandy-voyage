@@ -1,0 +1,872 @@
+{
+	"hawaii_03:pop_hibiscus": {
+		"id": "hawaii_03:pop_hibiscus",
+		"runs": [
+			{
+				"drags": 50,
+				"seconds": 31.4,
+				"seed": -1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 7,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.908,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.016
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 191,
+						"drags": 17,
+						"grains": 11468,
+						"intake_colors": 4,
+						"intake_runs": 8,
+						"largest": 0.807,
+						"original": 0.649,
+						"ready_blocks": 0,
+						"seconds": 9.2,
+						"small_share": 0.03,
+						"speckle": 0.09
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 232,
+						"drags": 23,
+						"grains": 8190,
+						"intake_colors": 2,
+						"intake_runs": 4,
+						"largest": 0.85,
+						"original": 0.627,
+						"ready_blocks": 0,
+						"seconds": 16.3,
+						"small_share": 0.053,
+						"speckle": 0.135
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 273,
+						"drags": 36,
+						"grains": 3274,
+						"intake_colors": 4,
+						"intake_runs": 22,
+						"largest": 0.751,
+						"original": 0.196,
+						"ready_blocks": 2,
+						"seconds": 26.5,
+						"small_share": 0.187,
+						"speckle": 0.265
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.902,
+				"wall_ms": 6184
+			},
+			{
+				"drags": 44,
+				"seconds": 31.4,
+				"seed": 0,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 7,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.908,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.016
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 191,
+						"drags": 17,
+						"grains": 11468,
+						"intake_colors": 4,
+						"intake_runs": 8,
+						"largest": 0.807,
+						"original": 0.649,
+						"ready_blocks": 0,
+						"seconds": 9.2,
+						"small_share": 0.03,
+						"speckle": 0.09
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 232,
+						"drags": 23,
+						"grains": 8190,
+						"intake_colors": 2,
+						"intake_runs": 4,
+						"largest": 0.85,
+						"original": 0.627,
+						"ready_blocks": 0,
+						"seconds": 16.3,
+						"small_share": 0.053,
+						"speckle": 0.135
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 273,
+						"drags": 36,
+						"grains": 3274,
+						"intake_colors": 4,
+						"intake_runs": 22,
+						"largest": 0.751,
+						"original": 0.196,
+						"ready_blocks": 2,
+						"seconds": 26.5,
+						"small_share": 0.187,
+						"speckle": 0.265
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.119,
+				"wall_ms": 6524
+			},
+			{
+				"drags": 48,
+				"seconds": 31.3,
+				"seed": 1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 7,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.908,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.016
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 191,
+						"drags": 17,
+						"grains": 11468,
+						"intake_colors": 4,
+						"intake_runs": 8,
+						"largest": 0.807,
+						"original": 0.649,
+						"ready_blocks": 0,
+						"seconds": 9.2,
+						"small_share": 0.03,
+						"speckle": 0.09
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 232,
+						"drags": 23,
+						"grains": 8190,
+						"intake_colors": 2,
+						"intake_runs": 4,
+						"largest": 0.85,
+						"original": 0.627,
+						"ready_blocks": 0,
+						"seconds": 16.3,
+						"small_share": 0.053,
+						"speckle": 0.135
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 273,
+						"drags": 36,
+						"grains": 3274,
+						"intake_colors": 4,
+						"intake_runs": 22,
+						"largest": 0.751,
+						"original": 0.196,
+						"ready_blocks": 2,
+						"seconds": 26.5,
+						"small_share": 0.187,
+						"speckle": 0.265
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.887,
+				"wall_ms": 6061
+			},
+			{
+				"drags": 48,
+				"seconds": 31.2,
+				"seed": 2,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 7,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.908,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.016
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 191,
+						"drags": 17,
+						"grains": 11468,
+						"intake_colors": 4,
+						"intake_runs": 8,
+						"largest": 0.807,
+						"original": 0.649,
+						"ready_blocks": 0,
+						"seconds": 9.2,
+						"small_share": 0.03,
+						"speckle": 0.09
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 232,
+						"drags": 23,
+						"grains": 8190,
+						"intake_colors": 2,
+						"intake_runs": 4,
+						"largest": 0.85,
+						"original": 0.627,
+						"ready_blocks": 0,
+						"seconds": 16.3,
+						"small_share": 0.053,
+						"speckle": 0.135
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 273,
+						"drags": 36,
+						"grains": 3274,
+						"intake_colors": 4,
+						"intake_runs": 22,
+						"largest": 0.751,
+						"original": 0.196,
+						"ready_blocks": 2,
+						"seconds": 26.5,
+						"small_share": 0.187,
+						"speckle": 0.265
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.989,
+				"wall_ms": 6242
+			},
+			{
+				"drags": 50,
+				"seconds": 31.4,
+				"seed": 3,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 7,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.908,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.016
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 191,
+						"drags": 17,
+						"grains": 11468,
+						"intake_colors": 4,
+						"intake_runs": 8,
+						"largest": 0.807,
+						"original": 0.649,
+						"ready_blocks": 0,
+						"seconds": 9.2,
+						"small_share": 0.03,
+						"speckle": 0.09
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 232,
+						"drags": 23,
+						"grains": 8190,
+						"intake_colors": 2,
+						"intake_runs": 4,
+						"largest": 0.85,
+						"original": 0.627,
+						"ready_blocks": 0,
+						"seconds": 16.3,
+						"small_share": 0.053,
+						"speckle": 0.135
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 273,
+						"drags": 36,
+						"grains": 3274,
+						"intake_colors": 4,
+						"intake_runs": 22,
+						"largest": 0.751,
+						"original": 0.196,
+						"ready_blocks": 2,
+						"seconds": 26.5,
+						"small_share": 0.187,
+						"speckle": 0.265
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 3.019,
+				"wall_ms": 6374
+			}
+		],
+		"static": {
+			"album": "res://assets/destinations/Sandy_Voyage_Assets_v2/hawaii_album_1024.png",
+			"capacity": {
+				"center": 736,
+				"leaf": 2008,
+				"petal": 5752,
+				"sea": 3072,
+				"sky": 4816
+			},
+			"capacity_equals_sand": true,
+			"colors": 5,
+			"errors": [],
+			"min_delta_e": 48.8,
+			"min_pair": "sky/sea",
+			"puzzle": "res://assets/puzzles/hawaii/hawaii_03_pop_hibiscus_128.png",
+			"sand": {
+				"center": 736,
+				"leaf": 2008,
+				"petal": 5752,
+				"sea": 3072,
+				"sky": 4816
+			},
+			"total": 16384
+		},
+		"summary": {
+			"at": {
+				"0": {
+					"collected": 0.0,
+					"components": 7.0,
+					"drags": 0.0,
+					"grains": 16384.0,
+					"intake_colors": 1.0,
+					"intake_runs": 1.0,
+					"largest": 0.908,
+					"original": 1.0,
+					"ready_blocks": 0.0,
+					"seconds": 0.0,
+					"small_share": 0.0,
+					"speckle": 0.016
+				},
+				"30": {
+					"collected": 0.3,
+					"components": 191.0,
+					"drags": 17.0,
+					"grains": 11468.0,
+					"intake_colors": 4.0,
+					"intake_runs": 8.0,
+					"largest": 0.807,
+					"original": 0.649,
+					"ready_blocks": 0.0,
+					"seconds": 9.2,
+					"small_share": 0.03,
+					"speckle": 0.09
+				},
+				"50": {
+					"collected": 0.5,
+					"components": 232.0,
+					"drags": 23.0,
+					"grains": 8190.0,
+					"intake_colors": 2.0,
+					"intake_runs": 4.0,
+					"largest": 0.85,
+					"original": 0.627,
+					"ready_blocks": 0.0,
+					"seconds": 16.3,
+					"small_share": 0.053,
+					"speckle": 0.135
+				},
+				"80": {
+					"collected": 0.8,
+					"components": 273.0,
+					"drags": 36.0,
+					"grains": 3274.0,
+					"intake_colors": 4.0,
+					"intake_runs": 22.0,
+					"largest": 0.751,
+					"original": 0.196,
+					"ready_blocks": 2.0,
+					"seconds": 26.5,
+					"small_share": 0.187,
+					"speckle": 0.265
+				}
+			},
+			"cleared": 5,
+			"drags": [
+				50,
+				44,
+				48,
+				48,
+				50
+			],
+			"runs": 5,
+			"seconds": [
+				31.4,
+				31.4,
+				31.3,
+				31.2,
+				31.4
+			]
+		}
+	},
+	"hawaii_03__hibiscus_v2": {
+		"id": "hawaii_03__hibiscus_v2",
+		"runs": [
+			{
+				"drags": 43,
+				"seconds": 31.3,
+				"seed": -1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 8,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.84,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.02
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 232,
+						"drags": 19,
+						"grains": 11468,
+						"intake_colors": 3,
+						"intake_runs": 15,
+						"largest": 0.868,
+						"original": 0.647,
+						"ready_blocks": 0,
+						"seconds": 10.2,
+						"small_share": 0.037,
+						"speckle": 0.106
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 482,
+						"drags": 21,
+						"grains": 8190,
+						"intake_colors": 4,
+						"intake_runs": 23,
+						"largest": 0.725,
+						"original": 0.554,
+						"ready_blocks": 0,
+						"seconds": 16.6,
+						"small_share": 0.108,
+						"speckle": 0.213
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 69,
+						"drags": 36,
+						"grains": 3271,
+						"intake_colors": 4,
+						"intake_runs": 14,
+						"largest": 0.803,
+						"original": 0.199,
+						"ready_blocks": 0,
+						"seconds": 26.2,
+						"small_share": 0.038,
+						"speckle": 0.087
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.987,
+				"wall_ms": 6430
+			},
+			{
+				"drags": 42,
+				"seconds": 31.5,
+				"seed": 0,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 8,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.84,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.02
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 232,
+						"drags": 19,
+						"grains": 11468,
+						"intake_colors": 3,
+						"intake_runs": 15,
+						"largest": 0.868,
+						"original": 0.647,
+						"ready_blocks": 0,
+						"seconds": 10.2,
+						"small_share": 0.037,
+						"speckle": 0.106
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 482,
+						"drags": 21,
+						"grains": 8190,
+						"intake_colors": 4,
+						"intake_runs": 23,
+						"largest": 0.725,
+						"original": 0.554,
+						"ready_blocks": 0,
+						"seconds": 16.6,
+						"small_share": 0.108,
+						"speckle": 0.213
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 58,
+						"drags": 35,
+						"grains": 3274,
+						"intake_colors": 4,
+						"intake_runs": 13,
+						"largest": 0.846,
+						"original": 0.599,
+						"ready_blocks": 1,
+						"seconds": 26.3,
+						"small_share": 0.024,
+						"speckle": 0.089
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.902,
+				"wall_ms": 6172
+			},
+			{
+				"drags": 42,
+				"seconds": 31.3,
+				"seed": 1,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 8,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.84,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.02
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 232,
+						"drags": 19,
+						"grains": 11468,
+						"intake_colors": 3,
+						"intake_runs": 15,
+						"largest": 0.868,
+						"original": 0.647,
+						"ready_blocks": 0,
+						"seconds": 10.2,
+						"small_share": 0.037,
+						"speckle": 0.106
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 482,
+						"drags": 21,
+						"grains": 8190,
+						"intake_colors": 4,
+						"intake_runs": 23,
+						"largest": 0.725,
+						"original": 0.554,
+						"ready_blocks": 0,
+						"seconds": 16.6,
+						"small_share": 0.108,
+						"speckle": 0.213
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 69,
+						"drags": 36,
+						"grains": 3271,
+						"intake_colors": 4,
+						"intake_runs": 14,
+						"largest": 0.803,
+						"original": 0.199,
+						"ready_blocks": 0,
+						"seconds": 26.2,
+						"small_share": 0.038,
+						"speckle": 0.087
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.883,
+				"wall_ms": 6102
+			},
+			{
+				"drags": 52,
+				"seconds": 31.8,
+				"seed": 2,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 8,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.84,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.02
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 232,
+						"drags": 19,
+						"grains": 11468,
+						"intake_colors": 3,
+						"intake_runs": 15,
+						"largest": 0.868,
+						"original": 0.647,
+						"ready_blocks": 0,
+						"seconds": 10.2,
+						"small_share": 0.037,
+						"speckle": 0.106
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 482,
+						"drags": 21,
+						"grains": 8190,
+						"intake_colors": 4,
+						"intake_runs": 23,
+						"largest": 0.725,
+						"original": 0.554,
+						"ready_blocks": 0,
+						"seconds": 16.6,
+						"small_share": 0.108,
+						"speckle": 0.213
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 93,
+						"drags": 43,
+						"grains": 3275,
+						"intake_colors": 3,
+						"intake_runs": 11,
+						"largest": 0.804,
+						"original": 0.248,
+						"ready_blocks": 0,
+						"seconds": 26.6,
+						"small_share": 0.052,
+						"speckle": 0.113
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.838,
+				"wall_ms": 6269
+			},
+			{
+				"drags": 47,
+				"seconds": 31.4,
+				"seed": 3,
+				"snaps": {
+					"0": {
+						"collected": 0.0,
+						"components": 8,
+						"drags": 0,
+						"grains": 16384,
+						"intake_colors": 1,
+						"intake_runs": 1,
+						"largest": 0.84,
+						"original": 1.0,
+						"ready_blocks": 0,
+						"seconds": 0.0,
+						"small_share": 0.0,
+						"speckle": 0.02
+					},
+					"30": {
+						"collected": 0.3,
+						"components": 232,
+						"drags": 19,
+						"grains": 11468,
+						"intake_colors": 3,
+						"intake_runs": 15,
+						"largest": 0.868,
+						"original": 0.647,
+						"ready_blocks": 0,
+						"seconds": 10.2,
+						"small_share": 0.037,
+						"speckle": 0.106
+					},
+					"50": {
+						"collected": 0.5,
+						"components": 482,
+						"drags": 21,
+						"grains": 8190,
+						"intake_colors": 4,
+						"intake_runs": 23,
+						"largest": 0.725,
+						"original": 0.554,
+						"ready_blocks": 0,
+						"seconds": 16.6,
+						"small_share": 0.108,
+						"speckle": 0.213
+					},
+					"80": {
+						"collected": 0.8,
+						"components": 93,
+						"drags": 37,
+						"grains": 3275,
+						"intake_colors": 4,
+						"intake_runs": 20,
+						"largest": 0.759,
+						"original": 0.316,
+						"ready_blocks": 1,
+						"seconds": 26.5,
+						"small_share": 0.051,
+						"speckle": 0.111
+					}
+				},
+				"status": "cleared",
+				"tick_ms_avg": 2.885,
+				"wall_ms": 6125
+			}
+		],
+		"static": {
+			"album": "res://assets/destinations/Sandy_Voyage_Assets_v2/hawaii_album_1024.png",
+			"capacity": {
+				"center": 1124,
+				"leaf": 2712,
+				"petal": 5984,
+				"sea": 2748,
+				"sky": 3816
+			},
+			"capacity_equals_sand": true,
+			"colors": 5,
+			"errors": [],
+			"min_delta_e": 51.0,
+			"min_pair": "sky/sea",
+			"puzzle": "res://tests/art_staging/hawaii_03__hibiscus_v2/hawaii_03__hibiscus_v2_128.png",
+			"sand": {
+				"center": 1124,
+				"leaf": 2712,
+				"petal": 5984,
+				"sea": 2748,
+				"sky": 3816
+			},
+			"total": 16384
+		},
+		"summary": {
+			"at": {
+				"0": {
+					"collected": 0.0,
+					"components": 8.0,
+					"drags": 0.0,
+					"grains": 16384.0,
+					"intake_colors": 1.0,
+					"intake_runs": 1.0,
+					"largest": 0.84,
+					"original": 1.0,
+					"ready_blocks": 0.0,
+					"seconds": 0.0,
+					"small_share": 0.0,
+					"speckle": 0.02
+				},
+				"30": {
+					"collected": 0.3,
+					"components": 232.0,
+					"drags": 19.0,
+					"grains": 11468.0,
+					"intake_colors": 3.0,
+					"intake_runs": 15.0,
+					"largest": 0.868,
+					"original": 0.647,
+					"ready_blocks": 0.0,
+					"seconds": 10.2,
+					"small_share": 0.037,
+					"speckle": 0.106
+				},
+				"50": {
+					"collected": 0.5,
+					"components": 482.0,
+					"drags": 21.0,
+					"grains": 8190.0,
+					"intake_colors": 4.0,
+					"intake_runs": 23.0,
+					"largest": 0.725,
+					"original": 0.554,
+					"ready_blocks": 0.0,
+					"seconds": 16.6,
+					"small_share": 0.108,
+					"speckle": 0.213
+				},
+				"80": {
+					"collected": 0.8,
+					"components": 76.4,
+					"drags": 37.4,
+					"grains": 3273.2,
+					"intake_colors": 3.8,
+					"intake_runs": 14.4,
+					"largest": 0.803,
+					"original": 0.312,
+					"ready_blocks": 0.4,
+					"seconds": 26.36,
+					"small_share": 0.041,
+					"speckle": 0.097
+				}
+			},
+			"cleared": 5,
+			"drags": [
+				43,
+				42,
+				42,
+				52,
+				47
+			],
+			"runs": 5,
+			"seconds": [
+				31.3,
+				31.5,
+				31.3,
+				31.8,
+				31.4
+			]
+		}
+	}
+}

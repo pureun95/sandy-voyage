@@ -1,0 +1,108 @@
+{
+	"pop_palm_v2": {
+		"subject_ko": "야자수",
+		"_layout": "pop_palm (release layout) (Phase 2.4 pipeline, hawaii_02__palm_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/hawaii/hawaii_02_pop_palm_v2_64.png",
+			"128": "res://assets/puzzles/hawaii/hawaii_02_pop_palm_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "sky",
+				"name_ko": "하늘",
+				"color": "#74ccfb"
+			},
+			{
+				"key": "sea",
+				"name_ko": "바다",
+				"color": "#2a72dc"
+			},
+			{
+				"key": "sand",
+				"name_ko": "모래·해",
+				"color": "#ffd45a"
+			},
+			{
+				"key": "leaf",
+				"name_ko": "야자잎",
+				"color": "#33c25e"
+			},
+			{
+				"key": "trunk",
+				"name_ko": "줄기·코코넛",
+				"color": "#a55a30"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 4
+		},
+		"walls": [],
+		"blocks": [
+			{
+				"id": "sk0",
+				"color": "sky",
+				"shape": "I3v",
+				"pos": [
+					5,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "se1",
+				"color": "sea",
+				"shape": "O",
+				"pos": [
+					3,
+					2
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sa2",
+				"color": "sand",
+				"shape": "O",
+				"pos": [
+					1,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "le3",
+				"color": "leaf",
+				"shape": "I2h",
+				"pos": [
+					0,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "tr4",
+				"color": "trunk",
+				"shape": "Jr",
+				"pos": [
+					6,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sk5",
+				"color": "sky",
+				"shape": "I3h",
+				"pos": [
+					1,
+					0
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

@@ -1,0 +1,92 @@
+{
+ "stage": "fuji_03",
+ "subject": "fuji",
+ "subject_ko": "후지산",
+ "palette": {
+  "sky": "#ffc58a",
+  "sun": "#ff5a4a",
+  "mountain": "#3d6fd1",
+  "snow": "#ffffff",
+  "lake": "#22b5a8"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "sun": "해",
+  "mountain": "산",
+  "snow": "눈·구름",
+  "lake": "호수"
+ },
+ "note": "오목한 능선, 물결 같은 설선, 해, 작은 구름 2개, 호수 반영(잔물결)",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 9,
+  "thin_share": 0.009,
+  "small_region_share": 0.0,
+  "min_delta_e": 43.2,
+  "min_pair": "sky/snow",
+  "largest_color_share": 0.37,
+  "bottom_row_colors": [
+   "lake"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#ffc58a",
+    "px64": 1517,
+    "grains128": 6068,
+    "share": 0.37,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 12,
+    "pale": false
+   },
+   "sun": {
+    "color": "#ff5a4a",
+    "px64": 216,
+    "grains128": 864,
+    "share": 0.053,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "mountain": {
+    "color": "#3d6fd1",
+    "px64": 1281,
+    "grains128": 5124,
+    "share": 0.313,
+    "regions": 3,
+    "largest_region_share": 0.934,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": false
+   },
+   "snow": {
+    "color": "#ffffff",
+    "px64": 306,
+    "grains128": 1224,
+    "share": 0.075,
+    "regions": 3,
+    "largest_region_share": 0.627,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   },
+   "lake": {
+    "color": "#22b5a8",
+    "px64": 776,
+    "grains128": 3104,
+    "share": 0.189,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 14,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

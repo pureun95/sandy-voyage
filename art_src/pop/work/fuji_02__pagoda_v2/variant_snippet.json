@@ -1,0 +1,127 @@
+{
+	"pop_pagoda_v2": {
+		"subject_ko": "오층탑",
+		"_layout": "tests/art_staging/fuji_02__pagoda_v2/fuji_02__pagoda_v2_search_s12.json#fuji_02__pagoda_v2_c01 (Phase 2.4 pipeline, fuji_02__pagoda_v2)",
+		"physics": "gravity",
+		"collect": "suction",
+		"diagonal_needs_side_gap": false,
+		"column_wake": true,
+		"puzzle": {
+			"64": "res://assets/puzzles/fuji/fuji_02_pop_pagoda_v2_64.png",
+			"128": "res://assets/puzzles/fuji/fuji_02_pop_pagoda_v2_128.png"
+		},
+		"palette": [
+			{
+				"key": "sky",
+				"name_ko": "하늘",
+				"color": "#7cc6fc"
+			},
+			{
+				"key": "roof",
+				"name_ko": "지붕",
+				"color": "#3a4178"
+			},
+			{
+				"key": "body",
+				"name_ko": "탑 몸체",
+				"color": "#e8463c"
+			},
+			{
+				"key": "gold",
+				"name_ko": "금장식",
+				"color": "#ffc93c"
+			},
+			{
+				"key": "blossom",
+				"name_ko": "벚꽃",
+				"color": "#ff9cc8"
+			}
+		],
+		"board": {
+			"cols": 8,
+			"rows": 5
+		},
+		"walls": [
+			[
+				0,
+				4
+			],
+			[
+				7,
+				2
+			]
+		],
+		"blocks": [
+			{
+				"id": "sk0",
+				"color": "sky",
+				"shape": "T",
+				"pos": [
+					3,
+					0
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "ro1",
+				"color": "roof",
+				"shape": "I2h",
+				"pos": [
+					3,
+					4
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "bo2",
+				"color": "body",
+				"shape": "T",
+				"pos": [
+					1,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "go3",
+				"color": "gold",
+				"shape": "Jr",
+				"pos": [
+					4,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "bl4",
+				"color": "blossom",
+				"shape": "T",
+				"pos": [
+					1,
+					3
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "sk5",
+				"color": "sky",
+				"shape": "Lr",
+				"pos": [
+					6,
+					1
+				],
+				"capacity": "auto"
+			},
+			{
+				"id": "bl6",
+				"color": "blossom",
+				"shape": "dot",
+				"pos": [
+					3,
+					2
+				],
+				"capacity": "auto"
+			}
+		]
+	}
+}

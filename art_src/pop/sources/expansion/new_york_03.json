@@ -1,0 +1,94 @@
+{
+ "stage": "new_york_03",
+ "destination": "new_york",
+ "subject": "skyscrapers",
+ "subject_ko": "고층빌딩",
+ "subject_en": "Skyscrapers",
+ "palette": {
+  "night": "#2f3270",
+  "b1": "#7a86c8",
+  "b2": "#ffb8d0",
+  "win": "#ffd24a",
+  "water": "#2a9d8f"
+ },
+ "names_ko": {
+  "night": "밤하늘",
+  "b1": "빌딩",
+  "b2": "연보라 빌딩",
+  "win": "불빛·달",
+  "water": "강"
+ },
+ "note": "가운데 첨탑 빌딩과 불 켜진 창, 강에 비친 불빛",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 41,
+  "thin_share": 0.0,
+  "small_region_share": 0.0,
+  "min_delta_e": 34.2,
+  "min_pair": "night/b1",
+  "largest_color_share": 0.38,
+  "bottom_row_colors": [
+   "water"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "night": {
+    "color": "#2f3270",
+    "px64": 1558,
+    "grains128": 6232,
+    "share": 0.38,
+    "regions": 2,
+    "largest_region_share": 0.541,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "b1": {
+    "color": "#7a86c8",
+    "px64": 504,
+    "grains128": 2016,
+    "share": 0.123,
+    "regions": 2,
+    "largest_region_share": 0.516,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "b2": {
+    "color": "#ffb8d0",
+    "px64": 1010,
+    "grains128": 4040,
+    "share": 0.247,
+    "regions": 3,
+    "largest_region_share": 0.453,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   },
+   "win": {
+    "color": "#ffd24a",
+    "px64": 320,
+    "grains128": 1280,
+    "share": 0.078,
+    "regions": 33,
+    "largest_region_share": 0.237,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "water": {
+    "color": "#2a9d8f",
+    "px64": 704,
+    "grains128": 2816,
+    "share": 0.172,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

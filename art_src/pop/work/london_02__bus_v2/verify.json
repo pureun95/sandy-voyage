@@ -1,0 +1,59 @@
+{
+ "tag": "london_02__bus_v2",
+ "release": "london_02:pop_bus",
+ "layout_from": "tests/art_staging/london_02__bus_v2/london_02__bus_v2_search_s14.json#london_02__bus_v2_c06",
+ "static_rule": "ok",
+ "validator_ok": true,
+ "new": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   31,
+   39,
+   45
+  ],
+  "seconds_med": 28.6333333333333,
+  "components_start": 32.0,
+  "speckle_30_50_80": [
+   0.293,
+   0.348,
+   0.189
+  ],
+  "small_share_30_50_80": [
+   0.14,
+   0.212,
+   0.119
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 32.1,
+  "capacity_equals_sand": true
+ },
+ "current": {
+  "random_cleared": "24/24",
+  "not_cleared": {},
+  "policy": "cleared",
+  "drags_min_med_max": [
+   21,
+   33,
+   43
+  ],
+  "seconds_med": 28.6833333333333,
+  "components_start": 8.0,
+  "speckle_30_50_80": [
+   0.169,
+   0.24,
+   0.094
+  ],
+  "small_share_30_50_80": [
+   0.065,
+   0.119,
+   0.044
+  ],
+  "metrics_cleared": "5/5",
+  "min_delta_e": 32.1,
+  "capacity_equals_sand": true
+ },
+ "layout_reusable": true,
+ "verdict": "release layout fits this art (still needs a person to play it)"
+}

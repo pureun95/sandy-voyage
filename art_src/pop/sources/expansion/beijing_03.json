@@ -1,0 +1,94 @@
+{
+ "stage": "beijing_03",
+ "destination": "beijing",
+ "subject": "temple_of_heaven",
+ "subject_ko": "천단",
+ "subject_en": "Temple of Heaven",
+ "palette": {
+  "sky": "#9fd3ff",
+  "roof": "#2f5fb3",
+  "red": "#d9453d",
+  "gold": "#ffc93c",
+  "marble": "#f3eee4"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "roof": "청기와",
+  "red": "기둥",
+  "gold": "금장식",
+  "marble": "대리석 기단"
+ },
+ "note": "3층 둥근 청기와 지붕, 붉은 기둥, 금 보주, 흰 대리석 기단",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 16,
+  "thin_share": 0.022,
+  "small_region_share": 0.0,
+  "min_delta_e": 34.9,
+  "min_pair": "sky/marble",
+  "largest_color_share": 0.41,
+  "bottom_row_colors": [
+   "marble"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1678,
+    "grains128": 6712,
+    "share": 0.41,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": true
+   },
+   "roof": {
+    "color": "#2f5fb3",
+    "px64": 795,
+    "grains128": 3180,
+    "share": 0.194,
+    "regions": 3,
+    "largest_region_share": 0.667,
+    "small_region_px": 0,
+    "thin_px": 6,
+    "pale": false
+   },
+   "red": {
+    "color": "#d9453d",
+    "px64": 412,
+    "grains128": 1648,
+    "share": 0.101,
+    "regions": 4,
+    "largest_region_share": 0.621,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "gold": {
+    "color": "#ffc93c",
+    "px64": 271,
+    "grains128": 1084,
+    "share": 0.066,
+    "regions": 7,
+    "largest_region_share": 0.266,
+    "small_region_px": 0,
+    "thin_px": 79,
+    "pale": false
+   },
+   "marble": {
+    "color": "#f3eee4",
+    "px64": 940,
+    "grains128": 3760,
+    "share": 0.229,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   }
+  },
+  "warnings": []
+ }
+}

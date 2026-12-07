@@ -258,6 +258,4 @@ static func cover_path(dest_id: String) -> String:
 
 ## Short stage title: "하와이 1 · 첫 해변" -> "첫 해변".
 static func stage_title(sid: String) -> String:
-	var name := str(StageLoader.get_stage(sid).get("name_ko", ""))
-	var at := name.rfind("·")
-	return name.substr(at + 1).strip_edges() if at >= 0 else name
+	return Loc.stage_title(sid)  # Phase 4: localized (Korean = the data name after "·")

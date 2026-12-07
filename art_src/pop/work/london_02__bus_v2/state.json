@@ -1,0 +1,296 @@
+{
+ "tag": "london_02__bus_v2",
+ "stage": "london_02",
+ "base_variant": "pop_bus",
+ "name": "bus_v2",
+ "subject_ko": "이층버스",
+ "destination": "london",
+ "palette": {
+  "sky": "#8ccaff",
+  "bus": "#e53935",
+  "window": "#fff1b0",
+  "dark": "#262a3f",
+  "road": "#6f7590"
+ },
+ "palette_ref": {
+  "sky": "#8ccaff",
+  "bus": "#e53935",
+  "window": "#fff1b0",
+  "dark": "#262a3f",
+  "road": "#6f7590"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "bus": "버스",
+  "window": "창·불빛",
+  "dark": "바퀴",
+  "road": "도로·건물"
+ },
+ "layout_from": "tests/art_staging/london_02__bus_v2/london_02__bus_v2_search_s14.json#london_02__bus_v2_c06",
+ "layout": {
+  "physics": "gravity",
+  "collect": "suction",
+  "diagonal_needs_side_gap": false,
+  "column_wake": true,
+  "board": {
+   "cols": 8,
+   "rows": 5
+  },
+  "walls": [
+   [
+    4,
+    4
+   ],
+   [
+    7,
+    2
+   ]
+  ],
+  "blocks": [
+   {
+    "id": "sk0",
+    "color": "sky",
+    "shape": "I2v",
+    "pos": [
+     1,
+     1
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "bu1",
+    "color": "bus",
+    "shape": "O",
+    "pos": [
+     1,
+     3
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "wi2",
+    "color": "window",
+    "shape": "Lr",
+    "pos": [
+     3,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "da3",
+    "color": "dark",
+    "shape": "Lr",
+    "pos": [
+     4,
+     2
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "ro4",
+    "color": "road",
+    "shape": "Jr",
+    "pos": [
+     1,
+     0
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "bu5",
+    "color": "bus",
+    "shape": "Lr",
+    "pos": [
+     6,
+     1
+    ],
+    "capacity": "auto"
+   },
+   {
+    "id": "wi6",
+    "color": "window",
+    "shape": "Jr",
+    "pos": [
+     5,
+     3
+    ],
+    "capacity": "auto"
+   }
+  ]
+ },
+ "final": "auto (03_clean_64.png)",
+ "source": "art_src\\pop\\work\\london_02__bus_v2\\00_source.png",
+ "source_size": [
+  64,
+  64
+ ],
+ "source_distinct_colors": 5,
+ "min_region": 3,
+ "cleanup_changed_px": 0,
+ "source_share": {
+  "sky": 0.176,
+  "bus": 0.318,
+  "window": 0.239,
+  "dark": 0.095,
+  "road": 0.173
+ },
+ "share_drift": {
+  "sky": 0.0,
+  "bus": 0.0,
+  "window": 0.0,
+  "dark": 0.0,
+  "road": 0.0
+ },
+ "notes": [],
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 32,
+  "thin_share": 0.012,
+  "small_region_share": 0.0,
+  "min_delta_e": 32.1,
+  "min_pair": "dark/road",
+  "largest_color_share": 0.318,
+  "bottom_row_colors": [
+   "road"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#8ccaff",
+    "px64": 721,
+    "grains128": 2884,
+    "share": 0.176,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": true
+   },
+   "bus": {
+    "color": "#e53935",
+    "px64": 1302,
+    "grains128": 5208,
+    "share": 0.318,
+    "regions": 5,
+    "largest_region_share": 0.504,
+    "small_region_px": 0,
+    "thin_px": 30,
+    "pale": false
+   },
+   "window": {
+    "color": "#fff1b0",
+    "px64": 977,
+    "grains128": 3908,
+    "share": 0.239,
+    "regions": 21,
+    "largest_region_share": 0.119,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": false
+   },
+   "dark": {
+    "color": "#262a3f",
+    "px64": 389,
+    "grains128": 1556,
+    "share": 0.095,
+    "regions": 2,
+    "largest_region_share": 0.974,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "road": {
+    "color": "#6f7590",
+    "px64": 707,
+    "grains128": 2828,
+    "share": 0.173,
+    "regions": 3,
+    "largest_region_share": 0.925,
+    "small_region_px": 0,
+    "thin_px": 11,
+    "pale": false
+   }
+  },
+  "block_capacity_128": {
+   "sk0": 962,
+   "sk6": 1922,
+   "bu1": 2232,
+   "bu5": 2976,
+   "wi2": 3908,
+   "da3": 1556,
+   "ro4": 2828
+  },
+  "block_capacity_64": {
+   "sk0": 241,
+   "sk6": 480,
+   "bu1": 558,
+   "bu5": 744,
+   "wi2": 977,
+   "da3": 389,
+   "ro4": 707
+  },
+  "min_block_capacity_128": 962,
+  "warnings": []
+ },
+ "verify": {
+  "tag": "london_02__bus_v2",
+  "release": "london_02:pop_bus",
+  "layout_from": "tests/art_staging/london_02__bus_v2/london_02__bus_v2_search_s14.json#london_02__bus_v2_c06",
+  "static_rule": "ok",
+  "validator_ok": true,
+  "new": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    31,
+    39,
+    45
+   ],
+   "seconds_med": 28.6333333333333,
+   "components_start": 32.0,
+   "speckle_30_50_80": [
+    0.293,
+    0.348,
+    0.189
+   ],
+   "small_share_30_50_80": [
+    0.14,
+    0.212,
+    0.119
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 32.1,
+   "capacity_equals_sand": true
+  },
+  "current": {
+   "random_cleared": "24/24",
+   "not_cleared": {},
+   "policy": "cleared",
+   "drags_min_med_max": [
+    21,
+    33,
+    43
+   ],
+   "seconds_med": 28.6833333333333,
+   "components_start": 8.0,
+   "speckle_30_50_80": [
+    0.169,
+    0.24,
+    0.094
+   ],
+   "small_share_30_50_80": [
+    0.065,
+    0.119,
+    0.044
+   ],
+   "metrics_cleared": "5/5",
+   "min_delta_e": 32.1,
+   "capacity_equals_sand": true
+  },
+  "layout_reusable": true,
+  "verdict": "release layout fits this art (still needs a person to play it)"
+ }
+}

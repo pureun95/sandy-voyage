@@ -1,0 +1,95 @@
+{
+ "stage": "agra_03",
+ "destination": "agra",
+ "subject": "lotus",
+ "subject_ko": "연꽃",
+ "subject_en": "Lotus",
+ "palette": {
+  "water": "#3fb8b0",
+  "pad": "#3f9f4a",
+  "petal": "#ff8fb8",
+  "deep": "#b8306a",
+  "center": "#ffd24a"
+ },
+ "names_ko": {
+  "water": "물",
+  "pad": "연잎",
+  "petal": "꽃잎",
+  "deep": "안쪽 꽃잎",
+  "center": "꽃술"
+ },
+ "note": "두 겹 분홍 꽃잎과 노란 꽃술, 둥근 연잎, 연못",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 15,
+  "thin_share": 0.011,
+  "small_region_share": 0.0,
+  "min_delta_e": 31.3,
+  "min_pair": "petal/deep",
+  "largest_color_share": 0.432,
+  "bottom_row_colors": [
+   "pad",
+   "water"
+  ],
+  "bottom_row_runs": 7,
+  "per_color": {
+   "water": {
+    "color": "#3fb8b0",
+    "px64": 1604,
+    "grains128": 6416,
+    "share": 0.392,
+    "regions": 6,
+    "largest_region_share": 0.879,
+    "small_region_px": 0,
+    "thin_px": 36,
+    "pale": false
+   },
+   "pad": {
+    "color": "#3f9f4a",
+    "px64": 1768,
+    "grains128": 7072,
+    "share": 0.432,
+    "regions": 4,
+    "largest_region_share": 0.374,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "petal": {
+    "color": "#ff8fb8",
+    "px64": 334,
+    "grains128": 1336,
+    "share": 0.082,
+    "regions": 2,
+    "largest_region_share": 0.982,
+    "small_region_px": 0,
+    "thin_px": 2,
+    "pale": false
+   },
+   "deep": {
+    "color": "#b8306a",
+    "px64": 174,
+    "grains128": 696,
+    "share": 0.042,
+    "regions": 2,
+    "largest_region_share": 0.511,
+    "small_region_px": 0,
+    "thin_px": 8,
+    "pale": false
+   },
+   "center": {
+    "color": "#ffd24a",
+    "px64": 216,
+    "grains128": 864,
+    "share": 0.053,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ }
+}

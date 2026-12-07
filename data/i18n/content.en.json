@@ -1,0 +1,639 @@
+{
+	"_comment": "English content names (Loc). destinations: id -> [name, country, landmark]. stages: id -> short title. subjects: Korean puzzle object name -> English. Korean names stay in the data files.",
+	"continents": {
+		"asia": "Asia",
+		"europe": "Europe",
+		"north_america": "North America",
+		"south_america": "South America",
+		"africa": "Africa",
+		"oceania": "Oceania"
+	},
+	"destinations": {
+		"seoul": [
+			"Seoul",
+			"Korea",
+			"Gyeongbokgung Palace"
+		],
+		"gyeongju": [
+			"Gyeongju",
+			"Korea",
+			"Silla heritage (Bulguksa, Cheomseongdae, Donggung & Wolji)"
+		],
+		"jeju": [
+			"Jeju",
+			"Korea",
+			"Seongsan Ilchulbong"
+		],
+		"fuji": [
+			"Mt. Fuji",
+			"Japan",
+			"Cherry blossoms & pagoda"
+		],
+		"kyoto": [
+			"Kyoto",
+			"Japan",
+			"Fushimi Inari Shrine"
+		],
+		"tokyo": [
+			"Tokyo",
+			"Japan",
+			"Tokyo Tower"
+		],
+		"beijing": [
+			"Beijing",
+			"China",
+			"Great Wall"
+		],
+		"shanghai": [
+			"Shanghai",
+			"China",
+			"The Bund at night"
+		],
+		"zhangjiajie": [
+			"Zhangjiajie",
+			"China",
+			"Sandstone pillars"
+		],
+		"taipei": [
+			"Taipei",
+			"Taiwan",
+			"Jiufen old street"
+		],
+		"victoria_harbour": [
+			"Victoria Harbour",
+			"Hong Kong",
+			"Night skyline"
+		],
+		"bangkok": [
+			"Bangkok",
+			"Thailand",
+			"Wat Arun"
+		],
+		"chiang_mai": [
+			"Chiang Mai",
+			"Thailand",
+			"Golden temple"
+		],
+		"ha_long_bay": [
+			"Ha Long Bay",
+			"Vietnam",
+			"Limestone islands"
+		],
+		"hoi_an": [
+			"Hoi An",
+			"Vietnam",
+			"Lantern street"
+		],
+		"siem_reap": [
+			"Siem Reap",
+			"Cambodia",
+			"Angkor Wat"
+		],
+		"bali": [
+			"Bali",
+			"Indonesia",
+			"Ulun Danu Temple"
+		],
+		"java": [
+			"Java",
+			"Indonesia",
+			"Borobudur"
+		],
+		"marina_bay": [
+			"Marina Bay",
+			"Singapore",
+			"Gardens by the Bay"
+		],
+		"kuala_lumpur": [
+			"Kuala Lumpur",
+			"Malaysia",
+			"Petronas Towers"
+		],
+		"bohol": [
+			"Bohol",
+			"Philippines",
+			"Chocolate Hills"
+		],
+		"agra": [
+			"Agra",
+			"India",
+			"Taj Mahal"
+		],
+		"jaipur": [
+			"Jaipur",
+			"India",
+			"Hawa Mahal"
+		],
+		"himalaya": [
+			"Himalayas",
+			"Nepal",
+			"Everest"
+		],
+		"sigiriya": [
+			"Sigiriya",
+			"Sri Lanka",
+			"Lion Rock"
+		],
+		"maldives": [
+			"Atolls",
+			"Maldives",
+			"Water bungalows"
+		],
+		"dubai": [
+			"Dubai",
+			"UAE",
+			"Burj Khalifa"
+		],
+		"petra": [
+			"Petra",
+			"Jordan",
+			"Rock-cut city"
+		],
+		"cappadocia": [
+			"Cappadocia",
+			"Türkiye",
+			"Hot-air balloons"
+		],
+		"samarkand": [
+			"Samarkand",
+			"Uzbekistan",
+			"Registan Square"
+		],
+		"london": [
+			"London",
+			"UK",
+			"Big Ben"
+		],
+		"edinburgh": [
+			"Edinburgh",
+			"UK",
+			"Edinburgh Castle"
+		],
+		"paris": [
+			"Paris",
+			"France",
+			"Eiffel Tower"
+		],
+		"mont_saint_michel": [
+			"Mont-Saint-Michel",
+			"France",
+			"Abbey"
+		],
+		"rome": [
+			"Rome",
+			"Italy",
+			"Colosseum"
+		],
+		"venice": [
+			"Venice",
+			"Italy",
+			"Gondolas & canals"
+		],
+		"pisa": [
+			"Pisa",
+			"Italy",
+			"Leaning Tower"
+		],
+		"barcelona": [
+			"Barcelona",
+			"Spain",
+			"Sagrada Família"
+		],
+		"granada": [
+			"Granada",
+			"Spain",
+			"Alhambra"
+		],
+		"lisbon": [
+			"Lisbon",
+			"Portugal",
+			"Yellow tram"
+		],
+		"amsterdam": [
+			"Amsterdam",
+			"Netherlands",
+			"Canals & bicycles"
+		],
+		"bruges": [
+			"Bruges",
+			"Belgium",
+			"Medieval canals"
+		],
+		"fussen": [
+			"Füssen",
+			"Germany",
+			"Neuschwanstein Castle"
+		],
+		"zermatt": [
+			"Zermatt",
+			"Switzerland",
+			"Matterhorn"
+		],
+		"hallstatt": [
+			"Hallstatt",
+			"Austria",
+			"Lakeside village"
+		],
+		"prague": [
+			"Prague",
+			"Czechia",
+			"Charles Bridge"
+		],
+		"budapest": [
+			"Budapest",
+			"Hungary",
+			"Parliament at night"
+		],
+		"santorini": [
+			"Santorini",
+			"Greece",
+			"Blue-domed village"
+		],
+		"athens": [
+			"Athens",
+			"Greece",
+			"Parthenon"
+		],
+		"dubrovnik": [
+			"Dubrovnik",
+			"Croatia",
+			"City walls & sea"
+		],
+		"tromso": [
+			"Tromsø",
+			"Norway",
+			"Northern lights"
+		],
+		"skogafoss": [
+			"Skógafoss",
+			"Iceland",
+			"Waterfall"
+		],
+		"rovaniemi": [
+			"Rovaniemi",
+			"Finland",
+			"Snowy forest"
+		],
+		"copenhagen": [
+			"Copenhagen",
+			"Denmark",
+			"Nyhavn harbour"
+		],
+		"krakow": [
+			"Kraków",
+			"Poland",
+			"Old Town square"
+		],
+		"hawaii": [
+			"Hawaii",
+			"USA",
+			"Diamond Head & beach"
+		],
+		"new_york": [
+			"New York",
+			"USA",
+			"Statue of Liberty"
+		],
+		"san_francisco": [
+			"San Francisco",
+			"USA",
+			"Golden Gate Bridge"
+		],
+		"arizona": [
+			"Arizona",
+			"USA",
+			"Grand Canyon"
+		],
+		"utah": [
+			"Utah",
+			"USA",
+			"Monument Valley"
+		],
+		"yellowstone": [
+			"Yellowstone",
+			"USA",
+			"Grand Prismatic Spring"
+		],
+		"las_vegas": [
+			"Las Vegas",
+			"USA",
+			"Neon strip"
+		],
+		"alaska": [
+			"Alaska",
+			"USA",
+			"Glaciers & aurora"
+		],
+		"seattle": [
+			"Seattle",
+			"USA",
+			"Space Needle"
+		],
+		"florida": [
+			"Florida",
+			"USA",
+			"Key West"
+		],
+		"banff": [
+			"Banff",
+			"Canada",
+			"Moraine Lake"
+		],
+		"niagara": [
+			"Niagara",
+			"Canada",
+			"Waterfalls"
+		],
+		"quebec": [
+			"Québec",
+			"Canada",
+			"Château Frontenac"
+		],
+		"chichen_itza": [
+			"Chichén Itzá",
+			"Mexico",
+			"Maya pyramid"
+		],
+		"guanajuato": [
+			"Guanajuato",
+			"Mexico",
+			"Colorful town"
+		],
+		"havana": [
+			"Havana",
+			"Cuba",
+			"Classic car streets"
+		],
+		"arenal": [
+			"Arenal",
+			"Costa Rica",
+			"Volcano & rainforest"
+		],
+		"machu_picchu": [
+			"Machu Picchu",
+			"Peru",
+			"Inca ruins"
+		],
+		"cusco": [
+			"Cusco",
+			"Peru",
+			"Mountain city"
+		],
+		"rio_de_janeiro": [
+			"Rio de Janeiro",
+			"Brazil",
+			"Christ the Redeemer"
+		],
+		"iguazu": [
+			"Iguazu",
+			"Brazil",
+			"Waterfalls"
+		],
+		"uyuni": [
+			"Uyuni",
+			"Bolivia",
+			"Salt flat"
+		],
+		"atacama": [
+			"Atacama",
+			"Chile",
+			"Red desert"
+		],
+		"torres_del_paine": [
+			"Torres del Paine",
+			"Chile",
+			"Granite peaks"
+		],
+		"perito_moreno": [
+			"Perito Moreno",
+			"Argentina",
+			"Glacier"
+		],
+		"buenos_aires": [
+			"Buenos Aires",
+			"Argentina",
+			"Obelisk"
+		],
+		"galapagos": [
+			"Galápagos",
+			"Ecuador",
+			"Tortoises & volcanic isles"
+		],
+		"cartagena": [
+			"Cartagena",
+			"Colombia",
+			"Colorful old town"
+		],
+		"angel_falls": [
+			"Angel Falls",
+			"Venezuela",
+			"Giant waterfall"
+		],
+		"giza": [
+			"Giza",
+			"Egypt",
+			"Pyramids & Sphinx"
+		],
+		"luxor": [
+			"Luxor",
+			"Egypt",
+			"Karnak Temple"
+		],
+		"marrakech": [
+			"Marrakech",
+			"Morocco",
+			"Souk market"
+		],
+		"chefchaouen": [
+			"Chefchaouen",
+			"Morocco",
+			"Blue town"
+		],
+		"serengeti": [
+			"Serengeti",
+			"Tanzania",
+			"Giraffes & savanna"
+		],
+		"kilimanjaro": [
+			"Kilimanjaro",
+			"Tanzania",
+			"Snowy summit"
+		],
+		"maasai_mara": [
+			"Maasai Mara",
+			"Kenya",
+			"Safari"
+		],
+		"cape_town": [
+			"Cape Town",
+			"South Africa",
+			"Table Mountain"
+		],
+		"sossusvlei": [
+			"Sossusvlei",
+			"Namibia",
+			"Red dunes"
+		],
+		"victoria_falls": [
+			"Victoria Falls",
+			"Zambia · Zimbabwe",
+			"Falls & rainbow"
+		],
+		"sydney": [
+			"Sydney",
+			"Australia",
+			"Opera House"
+		],
+		"uluru": [
+			"Uluru",
+			"Australia",
+			"Red rock"
+		],
+		"great_barrier_reef": [
+			"Great Barrier Reef",
+			"Australia",
+			"Coral reef"
+		],
+		"queenstown": [
+			"Queenstown",
+			"New Zealand",
+			"Lake Wakatipu"
+		],
+		"milford_sound": [
+			"Milford Sound",
+			"New Zealand",
+			"Fjord"
+		],
+		"mamanuca": [
+			"Mamanuca Islands",
+			"Fiji",
+			"Tropical islands"
+		]
+	},
+	"stages": {
+		"hawaii_01": "First Beach",
+		"hawaii_02": "Palm Shade",
+		"hawaii_03": "Sound of Waves",
+		"fuji_01": "Blossom Path",
+		"fuji_02": "Five-Story Pagoda",
+		"fuji_03": "Snowy Peak",
+		"london_01": "Evening Bridge",
+		"london_02": "Red Bus",
+		"london_03": "Clock Tower Night",
+		"gyeongju_01": "Bulguksa",
+		"gyeongju_02": "Cheomseongdae",
+		"gyeongju_03": "Donggung & Wolji",
+		"agra_01": "Taj Mahal",
+		"agra_02": "Peacock",
+		"agra_03": "Lotus",
+		"amsterdam_01": "Windmill",
+		"amsterdam_02": "Tulips",
+		"amsterdam_03": "Canal Houses",
+		"bangkok_01": "Tuk-tuk",
+		"bangkok_02": "Elephant",
+		"bangkok_03": "Golden Temple",
+		"beijing_01": "Great Wall",
+		"beijing_02": "Panda",
+		"beijing_03": "Temple of Heaven",
+		"chichen_itza_01": "Maya Pyramid",
+		"chichen_itza_02": "Cactus",
+		"chichen_itza_03": "Sombrero",
+		"giza_01": "Pyramids",
+		"giza_02": "Sphinx",
+		"giza_03": "Camel",
+		"ha_long_bay_01": "Junk Boat",
+		"ha_long_bay_02": "Limestone Islands",
+		"ha_long_bay_03": "Non La Hat",
+		"maasai_mara_01": "Giraffe",
+		"maasai_mara_02": "Lion",
+		"maasai_mara_03": "Acacia Tree",
+		"machu_picchu_01": "Llama",
+		"machu_picchu_02": "Mountain Ruins",
+		"machu_picchu_03": "Andean Textile",
+		"new_york_01": "Statue of Liberty",
+		"new_york_02": "Yellow Taxi",
+		"new_york_03": "Skyscrapers",
+		"paris_01": "Eiffel Tower",
+		"paris_02": "Croissant",
+		"paris_03": "Arc de Triomphe",
+		"rio_de_janeiro_01": "Christ the Redeemer",
+		"rio_de_janeiro_02": "Macaw",
+		"rio_de_janeiro_03": "Cable Car",
+		"rome_01": "Colosseum",
+		"rome_02": "Gelato",
+		"rome_03": "Scooter",
+		"santorini_01": "Blue Dome Church",
+		"santorini_02": "Windmill",
+		"santorini_03": "Olive",
+		"sydney_01": "Opera House",
+		"sydney_02": "Koala",
+		"sydney_03": "Kangaroo",
+		"zermatt_01": "Matterhorn",
+		"zermatt_02": "Mountain Train",
+		"zermatt_03": "Chalet"
+	},
+	"subjects": {
+		"서핑보드": "Surfboard",
+		"야자수": "Palm Tree",
+		"히비스커스": "Hibiscus",
+		"벚꽃나무": "Cherry Tree",
+		"오층탑": "Five-Story Pagoda",
+		"후지산": "Mt. Fuji",
+		"빨간 전화부스": "Red Phone Box",
+		"런던아이": "London Eye",
+		"이층버스": "Double-Decker Bus",
+		"빅벤": "Big Ben",
+		"사찰 정문": "Temple Gate",
+		"불국사": "Bulguksa",
+		"첨성대": "Cheomseongdae",
+		"신라 금관": "Silla Crown",
+		"동궁과 월지 누각": "Donggung Pavilion",
+		"타지마할": "Taj Mahal",
+		"공작새": "Peacock",
+		"연꽃": "Lotus",
+		"풍차": "Windmill",
+		"튤립": "Tulips",
+		"운하 주택": "Canal Houses",
+		"툭툭": "Tuk-tuk",
+		"코끼리": "Elephant",
+		"황금 사원": "Golden Temple",
+		"만리장성": "Great Wall",
+		"판다": "Panda",
+		"천단": "Temple of Heaven",
+		"마야 피라미드": "Maya Pyramid",
+		"선인장": "Cactus",
+		"솜브레로": "Sombrero",
+		"피라미드": "Pyramids",
+		"스핑크스": "Sphinx",
+		"낙타": "Camel",
+		"전통 돛단배": "Junk Boat",
+		"석회암 섬": "Limestone Islands",
+		"논라": "Non La Hat",
+		"기린": "Giraffe",
+		"사자": "Lion",
+		"아카시아 나무": "Acacia Tree",
+		"라마": "Llama",
+		"산악 유적": "Mountain Ruins",
+		"전통 직물": "Andean Textile",
+		"자유의 여신상": "Statue of Liberty",
+		"노란 택시": "Yellow Taxi",
+		"고층빌딩": "Skyscrapers",
+		"에펠탑": "Eiffel Tower",
+		"크루아상": "Croissant",
+		"개선문": "Arc de Triomphe",
+		"예수상": "Christ the Redeemer",
+		"앵무새": "Macaw",
+		"케이블카": "Cable Car",
+		"콜로세움": "Colosseum",
+		"젤라토": "Gelato",
+		"스쿠터": "Scooter",
+		"파란 지붕 교회": "Blue Dome Church",
+		"올리브": "Olive",
+		"오페라하우스": "Opera House",
+		"코알라": "Koala",
+		"캥거루": "Kangaroo",
+		"마터호른": "Matterhorn",
+		"산악열차": "Mountain Train",
+		"샬레": "Chalet"
+	}
+}

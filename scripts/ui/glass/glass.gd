@@ -1,7 +1,8 @@
 class_name Glass
 extends RefCounted
-## "Crystal Sand" design system: color tokens, Soft Glass surface presets and widget factories
-## shared by every screen that adopts the look (Phase 2: the puzzle screen).
+## "Crystal Sand" design system: color tokens, Soft Glass surface presets and widget factories.
+## Phase 2: the puzzle screen. Phase 3: every screen, through UiKit (whose helpers draw these
+## surfaces when the look is crystal_glass): cards, chips, sheets, dialogs, photo frames.
 ##   Soft Glass   (GlassSurface, glass_surface.gdshader): panels, buttons, frame, progress.
 ##   Crystal Glass (CrystalBlock, crystal_block.gdshader): the sand vessels on the board.
 ## The look is chosen in data/game_config.json "ui_style.look" ("crystal_glass" | "classic");
@@ -60,6 +61,55 @@ const SURFACES := {
 		"edge_hi": Color(1, 1, 1, 0.95), "edge_lo": Color(0.85, 0.42, 0.33, 0.65),
 		"shadow_col": Color(0.80, 0.38, 0.30, 0.25), "shadow_off": Vector2(0, 7), "shadow_blur": 14.0,
 		"sheen": 0.45, "rim_w": 1.6, "fill": -1.0, "depth": 1.0,
+	},
+	# Phase 3: every other screen (cards, chips, sheets, dialogs, photo frames).
+	"card": {
+		"radius": 24.0, "body_top": Color(1, 1, 1, 0.74), "body_bottom": Color(0.97, 0.96, 1.0, 0.56),
+		"edge_hi": Color(1, 1, 1, 1.0), "edge_lo": Color(0.66, 0.61, 0.84, 0.55),
+		"shadow_col": Color(0.30, 0.25, 0.48, 0.14), "shadow_off": Vector2(0, 7), "shadow_blur": 16.0,
+		"sheen": 0.45, "rim_w": 1.6, "fill": -1.0, "depth": 1.0,
+	},
+	"card_hi": {
+		"radius": 24.0, "body_top": Color(1, 0.99, 0.98, 0.86), "body_bottom": Color(1.0, 0.95, 0.93, 0.66),
+		"edge_hi": Color(1, 1, 1, 1.0), "edge_lo": Color(0.93, 0.50, 0.39, 0.85),
+		"shadow_col": Color(0.80, 0.38, 0.30, 0.20), "shadow_off": Vector2(0, 8), "shadow_blur": 18.0,
+		"sheen": 0.5, "rim_w": 2.2, "fill": -1.0, "depth": 1.0,
+	},
+	"muted": {
+		"radius": 20.0, "body_top": Color(1, 1, 1, 0.40), "body_bottom": Color(0.96, 0.95, 1.0, 0.30),
+		"edge_hi": Color(1, 1, 1, 0.85), "edge_lo": Color(0.66, 0.61, 0.84, 0.35),
+		"shadow_col": Color(0.30, 0.25, 0.48, 0.0), "shadow_off": Vector2(0, 0), "shadow_blur": 1.0,
+		"sheen": 0.3, "rim_w": 1.4, "fill": -1.0,
+	},
+	"chip": {
+		"radius": 26.0, "body_top": Color(1, 1, 1, 0.82), "body_bottom": Color(0.96, 0.95, 1.0, 0.62),
+		"edge_hi": Color(1, 1, 1, 1.0), "edge_lo": Color(0.64, 0.60, 0.84, 0.55),
+		"shadow_col": Color(0.30, 0.25, 0.48, 0.12), "shadow_off": Vector2(0, 4), "shadow_blur": 8.0,
+		"sheen": 0.55, "rim_w": 1.4, "fill": -1.0,
+	},
+	"chip_on": {
+		"radius": 26.0, "body_top": Color("#8A80B8"), "body_bottom": Color("#5E5490"),
+		"edge_hi": Color(1, 1, 1, 0.85), "edge_lo": Color(0.22, 0.18, 0.40, 0.6),
+		"shadow_col": Color(0.30, 0.25, 0.48, 0.22), "shadow_off": Vector2(0, 4), "shadow_blur": 8.0,
+		"sheen": 0.4, "rim_w": 1.4, "fill": -1.0,
+	},
+	"sheet": {
+		"radius": 40.0, "radius_top": 40.0, "body_top": Color(1, 1, 1, 0.80), "body_bottom": Color(0.98, 0.97, 1.0, 0.72),
+		"edge_hi": Color(1, 1, 1, 1.0), "edge_lo": Color(0.66, 0.61, 0.84, 0.45),
+		"shadow_col": Color(0.30, 0.25, 0.48, 0.18), "shadow_off": Vector2(0, -6), "shadow_blur": 22.0,
+		"sheen": 0.35, "rim_w": 1.8, "fill": -1.0,
+	},
+	"dialog": {
+		"radius": 34.0, "body_top": Color(1, 1, 1, 0.90), "body_bottom": Color(0.97, 0.96, 1.0, 0.80),
+		"edge_hi": Color(1, 1, 1, 1.0), "edge_lo": Color(0.62, 0.57, 0.82, 0.65),
+		"shadow_col": Color(0.30, 0.25, 0.48, 0.24), "shadow_off": Vector2(0, 14), "shadow_blur": 28.0,
+		"sheen": 0.45, "rim_w": 2.0, "fill": -1.0, "depth": 1.0,
+	},
+	"photo": {
+		"radius": 18.0, "body_top": Color(1, 1, 1, 0.70), "body_bottom": Color(0.95, 0.94, 1.0, 0.60),
+		"edge_hi": Color(1, 1, 1, 1.0), "edge_lo": Color(0.58, 0.53, 0.80, 0.70),
+		"shadow_col": Color(0.30, 0.25, 0.48, 0.20), "shadow_off": Vector2(0, 8), "shadow_blur": 16.0,
+		"sheen": 0.35, "rim_w": 1.8, "fill": -1.0, "ring": 10.0,
 	},
 	"capsule": {
 		"radius": 15.0, "body_top": Color(1, 1, 1, 0.50), "body_bottom": Color(0.90, 0.88, 0.98, 0.60),
@@ -153,6 +203,7 @@ static func override_look(p_look: String, p_variant := "") -> void:
 	_look = p_look
 	if p_variant != "":
 		_variant = p_variant
+	UiKit.refresh_look()
 
 
 static func variant() -> String:
@@ -404,6 +455,8 @@ static func button(text: String, cb: Callable, kind := "button", icon_name := ""
 	b.button_up.connect(func():
 		glass.set_pressed_look(false)
 		_pop(b, 1.0))
+	# Disabled look (Phase 3): the glass fades; label color comes from font_disabled_color.
+	b.draw.connect(func(): glass.modulate.a = 0.5 if b.disabled else 1.0)
 	b.mouse_entered.connect(func(): glass.set_glow(true))
 	b.mouse_exited.connect(func(): glass.set_glow(false))
 	b.resized.connect(func(): b.pivot_offset = b.size * 0.5)
