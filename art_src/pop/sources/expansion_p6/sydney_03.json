@@ -1,0 +1,95 @@
+{
+ "stage": "sydney_03",
+ "destination": "sydney",
+ "subject": "kangaroo",
+ "subject_ko": "캥거루",
+ "subject_en": "Kangaroo",
+ "palette": {
+  "sky": "#ff9a5a",
+  "roo": "#8a4a2a",
+  "ground": "#f6e6a8",
+  "rock": "#c84a5a",
+  "sun": "#ffffff"
+ },
+ "names_ko": {
+  "sky": "노을",
+  "roo": "캥거루",
+  "ground": "땅",
+  "rock": "울루루",
+  "sun": "해"
+ },
+ "note": "옆모습 캥거루(긴 꼬리·큰 뒷다리·긴 발·세운 귀), 흰 해와 울루루, 붉은 땅",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 7,
+  "thin_share": 0.004,
+  "small_region_share": 0.0,
+  "min_delta_e": 31.8,
+  "min_pair": "roo/rock",
+  "largest_color_share": 0.44,
+  "bottom_row_colors": [
+   "ground"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#ff9a5a",
+    "px64": 1801,
+    "grains128": 7204,
+    "share": 0.44,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   },
+   "roo": {
+    "color": "#8a4a2a",
+    "px64": 677,
+    "grains128": 2708,
+    "share": 0.165,
+    "regions": 2,
+    "largest_region_share": 0.861,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   },
+   "ground": {
+    "color": "#f6e6a8",
+    "px64": 822,
+    "grains128": 3288,
+    "share": 0.201,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": false
+   },
+   "rock": {
+    "color": "#c84a5a",
+    "px64": 469,
+    "grains128": 1876,
+    "share": 0.115,
+    "regions": 2,
+    "largest_region_share": 0.661,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "sun": {
+    "color": "#ffffff",
+    "px64": 327,
+    "grains128": 1308,
+    "share": 0.08,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 3,
+    "pale": true
+   }
+  },
+  "warnings": []
+ },
+ "replaces_art_of": "art_src/pop/sources/expansion/sydney_03.png (kept)"
+}

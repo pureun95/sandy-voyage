@@ -1,0 +1,95 @@
+{
+ "stage": "chichen_itza_01",
+ "destination": "chichen_itza",
+ "subject": "maya_pyramid",
+ "subject_ko": "마야 피라미드",
+ "subject_en": "Maya Pyramid",
+ "palette": {
+  "sky": "#9fd3ff",
+  "stone": "#d9b27c",
+  "shade": "#8a5a2c",
+  "jungle": "#3f9f5a",
+  "temple": "#5a3d46"
+ },
+ "names_ko": {
+  "sky": "하늘",
+  "stone": "석조",
+  "shade": "그늘·계단",
+  "jungle": "밀림",
+  "temple": "신전"
+ },
+ "note": "경사진 6단 피라미드(오른쪽 그늘 면), 가운데 진한 계단, 꼭대기 신전과 문, 밀림",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 24,
+  "thin_share": 0.003,
+  "small_region_share": 0.0,
+  "min_delta_e": 33.3,
+  "min_pair": "stone/shade",
+  "largest_color_share": 0.387,
+  "bottom_row_colors": [
+   "jungle"
+  ],
+  "bottom_row_runs": 1,
+  "per_color": {
+   "sky": {
+    "color": "#9fd3ff",
+    "px64": 1585,
+    "grains128": 6340,
+    "share": 0.387,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": true
+   },
+   "stone": {
+    "color": "#d9b27c",
+    "px64": 514,
+    "grains128": 2056,
+    "share": 0.125,
+    "regions": 12,
+    "largest_region_share": 0.193,
+    "small_region_px": 0,
+    "thin_px": 5,
+    "pale": false
+   },
+   "shade": {
+    "color": "#8a5a2c",
+    "px64": 682,
+    "grains128": 2728,
+    "share": 0.167,
+    "regions": 8,
+    "largest_region_share": 0.651,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "jungle": {
+    "color": "#3f9f5a",
+    "px64": 930,
+    "grains128": 3720,
+    "share": 0.227,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 1,
+    "pale": false
+   },
+   "temple": {
+    "color": "#5a3d46",
+    "px64": 385,
+    "grains128": 1540,
+    "share": 0.094,
+    "regions": 2,
+    "largest_region_share": 0.694,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   }
+  },
+  "warnings": []
+ },
+ "replaces_art_of": "art_src/pop/sources/expansion/chichen_itza_01.png (kept)"
+}

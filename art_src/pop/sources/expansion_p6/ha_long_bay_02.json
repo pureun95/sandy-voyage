@@ -1,0 +1,96 @@
+{
+ "stage": "ha_long_bay_02",
+ "destination": "ha_long_bay",
+ "subject": "karst_islands",
+ "subject_ko": "석회암 섬",
+ "subject_en": "Limestone Islands",
+ "palette": {
+  "sky": "#ffc09a",
+  "sun": "#ffe26a",
+  "rock": "#9a8fc8",
+  "green": "#2f7d5a",
+  "sea": "#3fb8d8"
+ },
+ "names_ko": {
+  "sky": "노을",
+  "sun": "해",
+  "rock": "바위",
+  "green": "숲",
+  "sea": "바다"
+ },
+ "note": "녹색 숲을 인 둥근 석회암 탑 섬 3개(앞이 가장 큼), 노을 해, 수면 반영과 앞쪽 섬",
+ "metrics": {
+  "colors": 5,
+  "missing_colors": [],
+  "regions_total": 15,
+  "thin_share": 0.008,
+  "small_region_share": 0.0,
+  "min_delta_e": 39.9,
+  "min_pair": "rock/sea",
+  "largest_color_share": 0.286,
+  "bottom_row_colors": [
+   "green",
+   "sea"
+  ],
+  "bottom_row_runs": 2,
+  "per_color": {
+   "sky": {
+    "color": "#ffc09a",
+    "px64": 981,
+    "grains128": 3924,
+    "share": 0.24,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 7,
+    "pale": false
+   },
+   "sun": {
+    "color": "#ffe26a",
+    "px64": 208,
+    "grains128": 832,
+    "share": 0.051,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 0,
+    "pale": false
+   },
+   "rock": {
+    "color": "#9a8fc8",
+    "px64": 1170,
+    "grains128": 4680,
+    "share": 0.286,
+    "regions": 6,
+    "largest_region_share": 0.544,
+    "small_region_px": 0,
+    "thin_px": 4,
+    "pale": false
+   },
+   "green": {
+    "color": "#2f7d5a",
+    "px64": 934,
+    "grains128": 3736,
+    "share": 0.228,
+    "regions": 6,
+    "largest_region_share": 0.346,
+    "small_region_px": 0,
+    "thin_px": 9,
+    "pale": false
+   },
+   "sea": {
+    "color": "#3fb8d8",
+    "px64": 803,
+    "grains128": 3212,
+    "share": 0.196,
+    "regions": 1,
+    "largest_region_share": 1.0,
+    "small_region_px": 0,
+    "thin_px": 13,
+    "pale": false
+   }
+  },
+  "warnings": []
+ },
+ "replaces_art_of": "art_src/pop/sources/expansion/ha_long_bay_02.png (kept)"
+}

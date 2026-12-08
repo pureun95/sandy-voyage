@@ -116,7 +116,44 @@
 				}
 			],
 			"_layout": "beijing_01_c07",
-			"_status": "verified (dev candidate, not released)"
+			"_status": "verified (dev candidate, not released)",
+			"puzzle_variants": {
+				"_comment": "Phase 6 redrawn candidates (debug content). The default puzzle stays landscape; play a candidate with --puzzle-art=p6.",
+				"p6": {
+					"subject_ko": "만리장성",
+					"puzzle": {
+						"64": "res://assets/expansion/puzzles/beijing/beijing_01_p6_64.png",
+						"128": "res://assets/expansion/puzzles/beijing/beijing_01_p6_128.png"
+					},
+					"palette": [
+						{
+							"key": "sky",
+							"name_ko": "하늘",
+							"color": "#8fd0ff"
+						},
+						{
+							"key": "far",
+							"name_ko": "먼 산",
+							"color": "#a99ce0"
+						},
+						{
+							"key": "hill",
+							"name_ko": "언덕",
+							"color": "#5fbf6a"
+						},
+						{
+							"key": "wall",
+							"name_ko": "성벽",
+							"color": "#e2b57c"
+						},
+						{
+							"key": "dark",
+							"name_ko": "지붕·문",
+							"color": "#7a4a34"
+						}
+					]
+				}
+			}
 		},
 		{
 			"id": "beijing_02",
@@ -1433,7 +1470,44 @@
 				}
 			],
 			"_layout": "ha_long_bay_02_c04",
-			"_status": "verified (dev candidate, not released)"
+			"_status": "verified (dev candidate, not released)",
+			"puzzle_variants": {
+				"_comment": "Phase 6 redrawn candidates (debug content). The default puzzle stays landscape; play a candidate with --puzzle-art=p6.",
+				"p6": {
+					"subject_ko": "석회암 섬",
+					"puzzle": {
+						"64": "res://assets/expansion/puzzles/ha_long_bay/ha_long_bay_02_p6_64.png",
+						"128": "res://assets/expansion/puzzles/ha_long_bay/ha_long_bay_02_p6_128.png"
+					},
+					"palette": [
+						{
+							"key": "sky",
+							"name_ko": "노을",
+							"color": "#ffc09a"
+						},
+						{
+							"key": "sun",
+							"name_ko": "해",
+							"color": "#ffe26a"
+						},
+						{
+							"key": "rock",
+							"name_ko": "바위",
+							"color": "#9a8fc8"
+						},
+						{
+							"key": "green",
+							"name_ko": "숲",
+							"color": "#2f7d5a"
+						},
+						{
+							"key": "sea",
+							"name_ko": "바다",
+							"color": "#3fb8d8"
+						}
+					]
+				}
+			}
 		},
 		{
 			"id": "ha_long_bay_03",
@@ -1828,7 +1902,44 @@
 				}
 			],
 			"_layout": "paris_02_c05",
-			"_status": "verified (dev candidate, not released)"
+			"_status": "verified (dev candidate, not released)",
+			"puzzle_variants": {
+				"_comment": "Phase 6 redrawn candidates (debug content). The default puzzle stays landscape; play a candidate with --puzzle-art=p6.",
+				"p6": {
+					"subject_ko": "크루아상",
+					"puzzle": {
+						"64": "res://assets/expansion/puzzles/paris/paris_02_p6_64.png",
+						"128": "res://assets/expansion/puzzles/paris/paris_02_p6_128.png"
+					},
+					"palette": [
+						{
+							"key": "bg",
+							"name_ko": "배경",
+							"color": "#ff9fb8"
+						},
+						{
+							"key": "dough",
+							"name_ko": "크루아상",
+							"color": "#eaa64a"
+						},
+						{
+							"key": "crust",
+							"name_ko": "결",
+							"color": "#8a4a1a"
+						},
+						{
+							"key": "plate",
+							"name_ko": "접시",
+							"color": "#f8f5ff"
+						},
+						{
+							"key": "table",
+							"name_ko": "식탁",
+							"color": "#5f8fe0"
+						}
+					]
+				}
+			}
 		},
 		{
 			"id": "paris_03",
@@ -4066,7 +4177,44 @@
 				}
 			],
 			"_layout": "chichen_itza_01_c03",
-			"_status": "verified (dev candidate, not released)"
+			"_status": "verified (dev candidate, not released)",
+			"puzzle_variants": {
+				"_comment": "Phase 6 redrawn candidates (debug content). The default puzzle stays landscape; play a candidate with --puzzle-art=p6.",
+				"p6": {
+					"subject_ko": "마야 피라미드",
+					"puzzle": {
+						"64": "res://assets/expansion/puzzles/chichen_itza/chichen_itza_01_p6_64.png",
+						"128": "res://assets/expansion/puzzles/chichen_itza/chichen_itza_01_p6_128.png"
+					},
+					"palette": [
+						{
+							"key": "sky",
+							"name_ko": "하늘",
+							"color": "#9fd3ff"
+						},
+						{
+							"key": "stone",
+							"name_ko": "석조",
+							"color": "#d9b27c"
+						},
+						{
+							"key": "shade",
+							"name_ko": "그늘·계단",
+							"color": "#8a5a2c"
+						},
+						{
+							"key": "jungle",
+							"name_ko": "밀림",
+							"color": "#3f9f5a"
+						},
+						{
+							"key": "temple",
+							"name_ko": "신전",
+							"color": "#5a3d46"
+						}
+					]
+				}
+			}
 		},
 		{
 			"id": "chichen_itza_02",
@@ -4461,7 +4609,44 @@
 				}
 			],
 			"_layout": "rio_de_janeiro_01_c05",
-			"_status": "verified (dev candidate, not released)"
+			"_status": "verified (dev candidate, not released)",
+			"puzzle_variants": {
+				"_comment": "Phase 6 redrawn candidates (debug content). The default puzzle stays landscape; play a candidate with --puzzle-art=p6.",
+				"p6": {
+					"subject_ko": "예수상",
+					"puzzle": {
+						"64": "res://assets/expansion/puzzles/rio_de_janeiro/rio_de_janeiro_01_p6_64.png",
+						"128": "res://assets/expansion/puzzles/rio_de_janeiro/rio_de_janeiro_01_p6_128.png"
+					},
+					"palette": [
+						{
+							"key": "sky",
+							"name_ko": "노을",
+							"color": "#ff9fb0"
+						},
+						{
+							"key": "statue",
+							"name_ko": "그리스도상",
+							"color": "#ffffff"
+						},
+						{
+							"key": "hill",
+							"name_ko": "산",
+							"color": "#3f9f6a"
+						},
+						{
+							"key": "sea",
+							"name_ko": "바다",
+							"color": "#2f6fd6"
+						},
+						{
+							"key": "sun",
+							"name_ko": "해",
+							"color": "#ffb34a"
+						}
+					]
+				}
+			}
 		},
 		{
 			"id": "rio_de_janeiro_02",
@@ -6319,7 +6504,44 @@
 				}
 			],
 			"_layout": "sydney_03_c05",
-			"_status": "verified (dev candidate, not released)"
+			"_status": "verified (dev candidate, not released)",
+			"puzzle_variants": {
+				"_comment": "Phase 6 redrawn candidates (debug content). The default puzzle stays landscape; play a candidate with --puzzle-art=p6.",
+				"p6": {
+					"subject_ko": "캥거루",
+					"puzzle": {
+						"64": "res://assets/expansion/puzzles/sydney/sydney_03_p6_64.png",
+						"128": "res://assets/expansion/puzzles/sydney/sydney_03_p6_128.png"
+					},
+					"palette": [
+						{
+							"key": "sky",
+							"name_ko": "노을",
+							"color": "#ff9a5a"
+						},
+						{
+							"key": "roo",
+							"name_ko": "캥거루",
+							"color": "#8a4a2a"
+						},
+						{
+							"key": "ground",
+							"name_ko": "땅",
+							"color": "#f6e6a8"
+						},
+						{
+							"key": "rock",
+							"name_ko": "울루루",
+							"color": "#c84a5a"
+						},
+						{
+							"key": "sun",
+							"name_ko": "해",
+							"color": "#ffffff"
+						}
+					]
+				}
+			}
 		}
 	]
 }

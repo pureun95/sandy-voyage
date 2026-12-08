@@ -1,0 +1,290 @@
+{
+ "hawaii_01": {
+  "grade": "A",
+  "note": "굵은 서핑보드 실루엣, 5색 균형. 튜토리얼에 적합"
+ },
+ "hawaii_01:candidate": {
+  "grade": "B",
+  "note": "파도 줄이 1~2px로 가늘고 보드 십자 무늬가 산만함. 출시본이 더 명료"
+ },
+ "hawaii_02": {
+  "grade": "A",
+  "note": "야자수 대표성·비율 좋음"
+ },
+ "hawaii_02:candidate": {
+  "grade": "B",
+  "note": "잎 끝이 톱니처럼 얇아 무너진 뒤 흩어짐"
+ },
+ "hawaii_03": {
+  "grade": "B",
+  "note": "꽃술 4.5%로 작고 배경이 단조로움"
+ },
+ "hawaii_03:candidate": {
+  "grade": "A",
+  "note": "별 모양 꽃술과 잎으로 매력 상승, 지표 경고 없음"
+ },
+ "fuji_01": {
+  "grade": "B",
+  "note": "나무가 구름 덩어리처럼 보임, 줄기 5.7%"
+ },
+ "fuji_01:candidate": {
+  "grade": "B",
+  "note": "꽃잎 작은 조각 다수, 꽃 42%"
+ },
+ "fuji_02": {
+  "grade": "B",
+  "note": "하늘 46%(가이드 45% 초과), 상륜이 가늚"
+ },
+ "fuji_02:candidate": {
+  "grade": "B",
+  "note": "처마 끝이 얇은 선이라 후반 혼재 우려, 금색 5%"
+ },
+ "fuji_03": {
+  "grade": "A",
+  "note": "아이콘적 구도. 눈 경계의 작은 조각(11개)만 정리 필요"
+ },
+ "fuji_03:candidate": {
+  "grade": "A",
+  "note": "구름·호수 반영 추가로 풍부하고 균형적"
+ },
+ "london_01": {
+  "grade": "A",
+  "note": "전화부스 귀엽고 명료. 단 엽서(런던아이)와 소재 불일치는 결정 필요"
+ },
+ "london_01:candidate": {
+  "grade": "B",
+  "note": "런던아이 바퀴살이 얇고 복잡함(엽서와는 일치)"
+ },
+ "london_02": {
+  "grade": "A",
+  "note": "이층버스 단순·명료"
+ },
+ "london_02:candidate": {
+  "grade": "A",
+  "note": "창·바퀴 디테일 증가, 지표 경고 없음"
+ },
+ "london_03": {
+  "grade": "B",
+  "note": "밤하늘 54%, 시계/탑 색 ΔE 29.9"
+ },
+ "london_03:candidate": {
+  "grade": "A",
+  "note": "국회의사당 실루엣과 강, 색 면적 균형"
+ },
+ "gyeongju_01": {
+  "grade": "B",
+  "note": "단청 4.4%로 작고 정문 형태가 단순"
+ },
+ "gyeongju_01:candidate": {
+  "grade": "B",
+  "note": "불국사 계단·난간이 얇은 선 위주"
+ },
+ "gyeongju_02": {
+  "grade": "B",
+  "note": "하늘 45%로 넓고 밋밋함"
+ },
+ "gyeongju_02:candidate": {
+  "grade": "B",
+  "note": "벚꽃 가지가 얇음, 하늘 40%"
+ },
+ "gyeongju_03": {
+  "grade": "C",
+  "note": "얇은 금관 장식, 작은 조각 12개, 엽서(동궁과 월지)와 소재 불일치"
+ },
+ "gyeongju_03:candidate": {
+  "grade": "A",
+  "note": "누각으로 엽서와 일치, 면이 굵고 경고 없음"
+ },
+ "beijing_01": {
+  "grade": "C",
+  "note": "성벽이 언덕 띠로만 보이고 갈색 해가 어색. 만리장성으로 읽히지 않음"
+ },
+ "beijing_02": {
+  "grade": "A",
+  "note": "판다 귀엽고 대표성 높음"
+ },
+ "beijing_03": {
+  "grade": "B",
+  "note": "상단 빨간 띠가 의미 불명, 얇은 줄무늬, 흰 계열 2색"
+ },
+ "bangkok_01": {
+  "grade": "B",
+  "note": "툭툭 형태 좋음. 지붕 기둥과 도로 점선이 얇음"
+ },
+ "bangkok_02": {
+  "grade": "B",
+  "note": "코끼리 실루엣이 각지고 상단 빨간 띠 의미 불명"
+ },
+ "bangkok_03": {
+  "grade": "B",
+  "note": "지붕 끝 장식이 얇고 흰 계열 2색"
+ },
+ "agra_01": {
+  "grade": "B",
+  "note": "하늘 44%, 미나렛이 1~2px, 돔이 작음"
+ },
+ "agra_02": {
+  "grade": "B",
+  "note": "공작 몸이 얇고 상단 단색 면이 큼"
+ },
+ "agra_03": {
+  "grade": "B",
+  "note": "연잎 원 반복이 주인공보다 큼, 연꽃이 작음"
+ },
+ "ha_long_bay_01": {
+  "grade": "A",
+  "note": "정크선 돛 3장이 명료"
+ },
+ "ha_long_bay_02": {
+  "grade": "C",
+  "note": "석회암 섬이 사각 기둥으로 보여 식별 불가"
+ },
+ "ha_long_bay_03": {
+  "grade": "C",
+  "note": "논라(삿갓)와 교차한 빨간 끈이 어색, 피라미드처럼 보임"
+ },
+ "paris_01": {
+  "grade": "B",
+  "note": "에펠탑 다리가 얇고 구름이 작은 조각, 하늘 42%"
+ },
+ "paris_02": {
+  "grade": "C",
+  "note": "크루아상이 빵/타코로 읽힘, 흰 접시가 지나치게 큼"
+ },
+ "paris_03": {
+  "grade": "A",
+  "note": "개선문 단순·명료"
+ },
+ "rome_01": {
+  "grade": "B",
+  "note": "구도 좋음. 흰 계열 2색, 상단 하늘 단색"
+ },
+ "rome_02": {
+  "grade": "B",
+  "note": "배경 원 점이 산만, 젤라토는 명료"
+ },
+ "rome_03": {
+  "grade": "B",
+  "note": "스쿠터 핸들이 얇고 하늘 45%"
+ },
+ "santorini_01": {
+  "grade": "B",
+  "note": "파란 돔 교회 문 형태가 T자로 어색, 바다 4.5%"
+ },
+ "santorini_02": {
+  "grade": "B",
+  "note": "풍차 날개가 얇음. 암스테르담 1과 소재 중복(풍차)"
+ },
+ "santorini_03": {
+  "grade": "B",
+  "note": "올리브 가지가 얇고 열매가 작음"
+ },
+ "amsterdam_01": {
+  "grade": "B",
+  "note": "풍차 날개 대각선이 얇음, 튤립 점 반복. 산토리니 2와 소재 중복"
+ },
+ "amsterdam_02": {
+  "grade": "B",
+  "note": "튤립 밝고 명료하나 줄기가 얇음, 하늘 43%"
+ },
+ "amsterdam_03": {
+  "grade": "A",
+  "note": "운하 주택 색 리듬 좋음"
+ },
+ "zermatt_01": {
+  "grade": "A",
+  "note": "마터호른 실루엣 명료. 후지 3과 '눈 덮인 산' 구도 유사"
+ },
+ "zermatt_02": {
+  "grade": "B",
+  "note": "기울어진 열차·레일이 얇음, 상단 96% 단색"
+ },
+ "zermatt_03": {
+  "grade": "B",
+  "note": "샬레 지붕이 뒤 산과 같은 색이라 읽기 어려움"
+ },
+ "new_york_01": {
+  "grade": "C",
+  "note": "여신상 실루엣이 뭉개지고 횃불 4.0%, 좌우 갈색 블록 의미 불명"
+ },
+ "new_york_02": {
+  "grade": "A",
+  "note": "노란 택시 명료"
+ },
+ "new_york_03": {
+  "grade": "A",
+  "note": "야경 스카이라인 명료"
+ },
+ "chichen_itza_01": {
+  "grade": "C",
+  "note": "피라미드가 가로 막대 적층으로 보이고 신전 4.0%"
+ },
+ "chichen_itza_02": {
+  "grade": "A",
+  "note": "선인장 귀엽고 명료"
+ },
+ "chichen_itza_03": {
+  "grade": "B",
+  "note": "솜브레로 형태 좋음, 띠 장식이 얇음"
+ },
+ "rio_de_janeiro_01": {
+  "grade": "C",
+  "note": "예수상이 흰 십자가로 보이고 하늘 43%"
+ },
+ "rio_de_janeiro_02": {
+  "grade": "B",
+  "note": "앵무새는 명료하나 배경 원이 산만"
+ },
+ "rio_de_janeiro_03": {
+  "grade": "B",
+  "note": "케이블이 얇고 하늘 44%"
+ },
+ "machu_picchu_01": {
+  "grade": "A",
+  "note": "라마 귀엽고 대표성 높음"
+ },
+ "machu_picchu_02": {
+  "grade": "C",
+  "note": "유적이 집 3채 + 줄무늬로 보여 식별 어려움"
+ },
+ "machu_picchu_03": {
+  "grade": "B",
+  "note": "직물 패턴(대상이 아님), 무늬가 무너진 뒤 의미를 잃음"
+ },
+ "giza_01": {
+  "grade": "A",
+  "note": "피라미드 3개, 해, 사막 구도 명료"
+ },
+ "giza_02": {
+  "grade": "C",
+  "note": "스핑크스 얼굴이 블록형이라 식별 어려움"
+ },
+ "giza_03": {
+  "grade": "B",
+  "note": "낙타 형태는 좋음. 다리가 얇고 하늘 44%, ΔE 30.0"
+ },
+ "maasai_mara_01": {
+  "grade": "B",
+  "note": "기린 목 3px로 얇고 하늘 45%"
+ },
+ "maasai_mara_02": {
+  "grade": "A",
+  "note": "사자 갈기 원형이 귀엽고 명료"
+ },
+ "maasai_mara_03": {
+  "grade": "B",
+  "note": "아카시아 실루엣 좋음. 노란 반원이 어색"
+ },
+ "sydney_01": {
+  "grade": "B",
+  "note": "오페라하우스가 흰 삼각형 4개로 단순, 보라 선이 얇음"
+ },
+ "sydney_02": {
+  "grade": "A",
+  "note": "코알라 귀엽고 명료"
+ },
+ "sydney_03": {
+  "grade": "C",
+  "note": "캥거루가 뒷모습 덩어리라 식별 어려움"
+ }
+}
