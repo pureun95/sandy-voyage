@@ -8,5 +8,6 @@
 |---|---|---|
 | PHASE2_4_NOTES.md | Phase 2.4 출시 퍼즐 아트 준비 메모 | review/phase2_4/PHASE2_4_NOTES.md |
 | PROGRESS_phase4_5.md | Phase 4~5 누적 진행 기록 | review/PROGRESS_phase4_5.md |
+| PROGRESS_phase6.md | Phase 6 진행 기록 | review/PROGRESS_phase6.md |
 
 HTML 보고서(review/crystal_sand_*_report.html)는 로컬에만 보존됩니다.
