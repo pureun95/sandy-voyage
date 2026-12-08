@@ -96,6 +96,8 @@ func _ready() -> void:
 	if probe and shots_dir == "":
 		push_error("autoplay: --probe needs --shots=DIR (frames, diffs and probe.json go there)")
 		probe = false
+	if stage_id != "back-test":
+		main.nav_guard_ms = 0  # the double-tap guard is tested by back-test; scripted clicks are faster than a finger
 	if stage_id == "verify-save":
 		_verify_save.call_deferred()
 		return

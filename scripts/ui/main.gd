@@ -6,6 +6,7 @@ var _screen: Control
 ## Phase 4: navigation guard. A second screen change within NAV_GUARD_MS of the last one (double
 ## tap, back pressed during a transition) is ignored so two screens are never built at once.
 const NAV_GUARD_MS := 350
+var nav_guard_ms := NAV_GUARD_MS   # autoplay (debug) sets 0: scripted clicks come faster than fingers
 var _last_nav_ms := -100000
 var last_back := ""   # what the last back press did (tests / autoplay)
 
@@ -44,7 +45,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func handle_back() -> String:
-	if Time.get_ticks_msec() - _last_nav_ms < NAV_GUARD_MS:
+	if Time.get_ticks_msec() - _last_nav_ms < nav_guard_ms:
 		last_back = "busy"
 		return last_back
 	var p := UiKit.top_popup(get_tree())
@@ -62,7 +63,7 @@ func handle_back() -> String:
 
 ## Runs a navigation callable unless another one ran within NAV_GUARD_MS.
 func nav(cb: Callable) -> void:
-	if Time.get_ticks_msec() - _last_nav_ms < NAV_GUARD_MS:
+	if Time.get_ticks_msec() - _last_nav_ms < nav_guard_ms:
 		return
 	cb.call()
 
