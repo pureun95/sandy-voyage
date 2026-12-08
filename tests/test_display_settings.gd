@@ -84,11 +84,10 @@ func test_settings_panel() -> void:
 	var hidden: Control = Settings.create(Callable(), false)
 	root.add_child(hidden)
 	check(hidden.find_child("ResolutionSwitch", true, false) == null, "release UI: no resolution switch")
-	var sound: Button = null
-	for b in hidden.find_children("*", "Button", true, false):
-		if str(b.text).begins_with(Loc.t("settings.sound", "").split(":")[0]):
-			sound = b
-	check(sound != null, "release UI: sound switch still shown")
+	# Phase 6: sound became three switches (effects / music / vibration).
+	var sound := hidden.find_child("SoundSwitch", true, false) as Button
+	check(sound != null and hidden.find_child("MusicSwitch", true, false) != null and hidden.find_child("HapticSwitch", true, false) != null,
+		"release UI: effects / music / vibration switches shown")
 	if sound != null:
 		sound.pressed.emit()   # refresh must not touch the missing switch
 		check(s.get_setting("sound") == false, "sound toggles without the resolution switch")

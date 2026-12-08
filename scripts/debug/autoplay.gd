@@ -9,6 +9,8 @@ extends Node
 ##        the next destination; then home / world map / album
 ##   godot --path . -- --autoplay=verify-save                           new process: check saved progress
 ##   godot --path . -- --autoplay=ui-shots --shots=DIR                  screenshots of every travel screen
+##   godot --path . -- --autoplay=lang-shots --shots=DIR [--langs=ja,th]  Phase 6: key screens in every
+##        language (seeded save) + OVERFLOW lines for one-line labels/buttons wider than their box
 ##        (fresh save, then a seeded mid-journey save; isolated save file)
 ##   ... --extra-stages=res://tests/fixtures/gyeongju_test_stages.json   test-only stages, injected in
 ##        memory (data/*.json untouched; save is the isolated autoplay file as always)
@@ -113,6 +115,8 @@ func _ready() -> void:
 		_run_all.call_deferred()
 	elif stage_id == "ui-shots":
 		_run_ui_shots.call_deferred()
+	elif stage_id == "lang-shots":
+		_run_lang_shots.call_deferred()
 	elif stage_id == "compare":
 		_run_compare.call_deferred()
 	elif stage_id == "starts":
@@ -494,8 +498,105 @@ func _run_ui_shots() -> void:
 			spec[1].call()
 			await _frames_wait(40)
 			await _shot(spec[0])
-	print("UI SHOTS: thumbs cached=%d failures=%d" % [App.thumbs.cached_count(), _failures.size()])
+	print("UI SHOTS: thumbs cached=%d failures=%d static_mb=%.1f video_mb=%.1f texture_mb=%.1f fps=%d" % [App.thumbs.cached_count(), _failures.size(),
+		Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
+		Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0, int(Performance.get_monitor(Performance.TIME_FPS))])
 	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+## Phase 6: the main screens in each language, for glyph / truncation review. Seeds a mid-journey
+## save with one unopened postcard. Prints "OVERFLOW <lang> <shot> clipped|spills <node> ..." for every
+## visible one-line Label / Button whose text is wider than its box (cut off, or drawn past it), and "LANG SHOTS: ..." at the end.
+func _run_lang_shots() -> void:
+	var langs: Array = Loc.LANGUAGES.duplicate()
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--langs="):
+			langs = Array(a.substr(8).split(","))
+	var s := App.save
+	var t := int(Time.get_unix_time_from_system()) - 86400 * 3
+	for sid in ["hawaii_01", "hawaii_02", "hawaii_03", "fuji_01", "london_01"]:
+		t += 3600
+		s.data.cleared[sid] = {"at": t}
+		s.data.seen[sid] = true
+		var dest: String = TravelCatalog.split_stage_id(sid).destination
+		if not s.data.album.has(dest):
+			s.data.album[dest] = {"at": t, "first_stage": sid}
+	s.data.seen.erase("london_01")
+	s.data.last_played = "london_01"
+	s.save_data()
+	var overflow := 0
+	for lang in langs:
+		Loc.set_language(lang)
+		var steps := [
+			["a_home", func(): main.show_home()],
+			["b_map", func(): main.show_world_map()],
+			["c_continent", func(): main.show_continent("europe")],
+			["d_sheet", func(): main.show_destination("london")],
+			["e_album", func(): main.show_album("europe")],
+			["f_game", func(): _gs = main.show_game("london_02")],
+		]
+		for st in steps:
+			st[1].call()
+			await _frames_wait(40)
+			if st[0] == "a_home":
+				main._screen.add_child(SettingsPanel.create())
+				await _frames_wait(20)
+			if st[0] == "f_game":
+				_gs._toggle_settings()
+				await _frames_wait(20)
+			overflow += _report_overflow(lang, st[0])
+			await _shot("%s_%s" % [lang, st[0]])
+			if st[0] == "f_game":
+				_gs._toggle_settings()
+		main.show_home()
+		await _frames_wait(10)
+		_gs = main.show_game("hawaii_02")
+		await _frames_wait(20)
+		_gs._first_clear = true
+		_gs._show_clear()
+		await _frames_wait(200)
+		overflow += _report_overflow(lang, "g_clear")
+		await _shot("%s_g_clear" % lang)
+	Loc.set_language("ko")
+	main.show_home()
+	await _frames_wait(20)
+	SettingsPanel.language_picker(main._screen, func(_l): pass)
+	await _frames_wait(20)
+	await _shot("zz_language_picker")
+	print("LANG SHOTS: langs=%d overflow=%d failures=%d" % [langs.size(), overflow, _failures.size()])
+	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+func _report_overflow(lang: String, shot: String) -> int:
+	var n := 0
+	var stack: Array[Node] = [get_tree().root]
+	while not stack.is_empty():
+		var nd: Node = stack.pop_back()
+		stack.append_array(nd.get_children())
+		if not (nd is Label or nd is Button) or not (nd as Control).is_visible_in_tree():
+			continue
+		var c := nd as Control
+		var text := str(c.get("text"))
+		if text == "" or text.contains("
+"):
+			continue
+		if nd is Label and (nd as Label).autowrap_mode != TextServer.AUTOWRAP_OFF:
+			continue
+		if nd is Button and (nd as Button).autowrap_mode != TextServer.AUTOWRAP_OFF:
+			continue
+		var clipped: bool = c.get("clip_text") == true
+		var font := c.get_theme_font("font")
+		var fs := c.get_theme_font_size("font_size")
+		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		if nd is Button:
+			var sb := c.get_theme_stylebox("normal")
+			w += sb.get_margin(SIDE_LEFT) + sb.get_margin(SIDE_RIGHT) if sb != null else 0.0
+			if (nd as Button).icon != null:
+				w += (nd as Button).icon.get_width()
+		if w > c.size.x + 2.0:
+			n += 1
+			print("OVERFLOW %s %s %s %s w=%d box=%d \"%s\"" % [lang, shot, "clipped" if clipped else "spills", c.get_path(), int(w), int(c.size.x), text])
+	return n
 
 
 ## Phase 4: Android back / confirmation rules in the real UI (main.handle_back = what the back key

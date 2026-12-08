@@ -398,10 +398,20 @@ func test_save_restore() -> void:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string("{broken json")
 	f.close()
+	# Phase 6: a corrupt save is recovered from the previous write (.bak) ...
 	var s3 := SaveStore.new(path)
 	s3.load_data()
-	check(not s3.is_unlocked("hawaii"), "corrupt save falls back to defaults")
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	check(s3.recovered_from == "bak" and s3.is_unlocked("hawaii"), "corrupt save recovered from .bak")
+	# ... and only when every copy is unreadable does it fall back to defaults.
+	f = FileAccess.open(path + ".bak", FileAccess.WRITE)
+	f.store_string("{broken json")
+	f.close()
+	var s4 := SaveStore.new(path)
+	s4.load_data()
+	check(not s4.is_unlocked("hawaii") and s4.recovered_from == "", "corrupt save + backup falls back to defaults")
+	for ext in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(path + ext):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path + ext))
 
 
 func test_validator_catches_bad_levels() -> void:

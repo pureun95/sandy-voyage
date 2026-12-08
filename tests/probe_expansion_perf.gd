@@ -31,6 +31,16 @@ func _run(expansion: bool) -> Dictionary:
 		TravelCatalog.cover_path(d.id)
 	TravelCatalog.total_postcards(save)
 	var catalog_ms := _ms(t0)
+	# Phase 6: a second pass = what each later map / continent / album open costs (caches warm),
+	# including the journey card and NEW counts.
+	t0 = Time.get_ticks_usec()
+	for c in TravelCatalog.continents():
+		TravelCatalog.continent_progress(save, c.id)
+	TravelCatalog.journey(save, {"travel_pass": false})
+	for d in TravelCatalog.destinations():
+		TravelCatalog.cover_path(d.id)
+		TravelCatalog.new_postcards(save, d.id)
+	var catalog_warm_ms := _ms(t0)
 	t0 = Time.get_ticks_usec()
 	var worst := 0.0
 	for s in StageLoader.stages():
@@ -41,7 +51,7 @@ func _run(expansion: bool) -> Dictionary:
 			push_error("probe: %s did not build" % s.id)
 	var build_ms := _ms(t0)
 	return {"expansion": expansion, "stages": n_st, "destinations_with_art": n_dest, "built_destinations": built,
-		"load_ms": load_ms, "catalog_queries_ms": catalog_ms, "build_all_ms": build_ms, "build_worst_ms": snappedf(worst, 0.01),
+		"load_ms": load_ms, "catalog_queries_ms": catalog_ms, "catalog_warm_ms": catalog_warm_ms, "build_all_ms": build_ms, "build_worst_ms": snappedf(worst, 0.01),
 		"static_mem_mb_delta": snappedf((OS.get_static_memory_usage() - mem0) / 1048576.0, 0.01),
 		"static_mem_mb": snappedf(OS.get_static_memory_usage() / 1048576.0, 0.01)}
 

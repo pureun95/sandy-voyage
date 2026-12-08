@@ -20,6 +20,9 @@ var cap := 400
 func _init() -> void:
 	var ids := PackedStringArray()
 	var runs := 12
+	# --expansion first: set_expansion() clears the stage cache, which would drop --extra fixtures.
+	if OS.get_cmdline_user_args().has("--expansion"):
+		StageLoader.set_expansion(true)
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--extra="):
 			load("res://tests/stage_fixture.gd").inject(a.substr(8))
