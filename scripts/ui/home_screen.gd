@@ -47,6 +47,7 @@ func _ready() -> void:
 		t.add_theme_constant_override("shadow_offset_y", 4)
 	t.position = Vector2(0, 112)
 	t.size = Vector2(720, 90)
+	UiKit.fit_font(t, 660, 34)   # Phase 6: long titles in some languages (vi, ru, fr ...)
 	add_child(t)
 	var sub := UiKit.title("S A N D Y   V O Y A G E", 18, UiKit.TEXT_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
 	sub.position = Vector2(0, 200)
@@ -78,6 +79,12 @@ func _ready() -> void:
 	var a := UiKit.px_button(Loc.t("home.album", TravelCatalog.total_postcards(save)), func(): album_requested.emit(), "secondary", 26, "book")
 	a.size_flags_horizontal = SIZE_EXPAND_FILL
 	row.add_child(a)
+	var new_n := save.new_postcard_count()
+	if new_n > 0:   # Phase 6: new postcards waiting in the album
+		var nt := UiKit.tag("NEW %d" % new_n, 14)
+		nt.name = "AlbumNew"
+		nt.position = Vector2(600 - 96, 1078)
+		add_child(nt)
 	UiKit.fit_screen(self, "center")
 
 

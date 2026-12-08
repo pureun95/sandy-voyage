@@ -6,6 +6,7 @@ extends Control
 
 signal back_requested
 signal continent_chosen(continent_id: String)
+signal stage_chosen(stage_id: String)
 
 const MAP_Y := 110.0
 
@@ -66,9 +67,51 @@ func _ready() -> void:
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 22)
 	pad.add_child(list)
+	list.add_child(_journey_card())
 	for c in TravelCatalog.continents():
 		list.add_child(_card(c, c.id == cur_cont, cur))
 	UiKit.fit_screen(self, "top")
+
+
+## Phase 6: the whole journey at a glance (built content only): postcards, completed destinations,
+## where the player is travelling and the next stage, one tap away.
+func _journey_card() -> Control:
+	var j := TravelCatalog.journey(App.save, App.entitlements)
+	var card := Panel.new()
+	UiKit.skin(card, "card_hi" if UiKit.GLASS else "card")
+	card.custom_minimum_size = Vector2(664, 150)
+	card.name = "JourneyCard"
+	var head := UiKit.title(Loc.t("map.journey"), 22)
+	head.position = Vector2(24, 14)
+	card.add_child(head)
+	var pct := int(floor(100.0 * j.postcards / maxf(1.0, j.built_postcards)))
+	var nums := UiKit.label(Loc.t("map.journey_line", [j.postcards, j.built_postcards, j.visited, j.built_dests]), 16, UiKit.TEXT_SOFT)
+	nums.position = Vector2(24, 48)
+	nums.size = Vector2(500, 24)
+	nums.clip_text = true
+	card.add_child(nums)
+	var p := UiKit.label("%d%%" % pct, 22, UiKit.TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
+	p.position = Vector2(540, 14)
+	p.size = Vector2(100, 30)
+	card.add_child(p)
+	var bar := UiKit.bar(616, float(j.postcards) / maxf(1.0, j.built_postcards))
+	bar.position = Vector2(24, 78)
+	card.add_child(bar)
+	var next: String = j.next
+	if next != "":
+		var go := UiKit.px_button(Loc.t("map.next_stage", Loc.stage_name(next)), func(): stage_chosen.emit(next), "primary", 18, "plane")
+		go.name = "NextStageButton"
+		go.position = Vector2(24, 96)
+		go.clip_text = true
+		card.add_child(go)
+		var h := maxf(44.0, go.get_combined_minimum_size().y)
+		go.size = Vector2(616, h)
+		card.custom_minimum_size.y = maxf(150.0, 96.0 + h + 16.0)   # the button stays inside the card
+	else:
+		var done := UiKit.label(Loc.t("home.all_done"), 16, UiKit.TEXT_SOFT)
+		done.position = Vector2(24, 106)
+		card.add_child(done)
+	return card
 
 
 static func _pin_style(dest_id: String, cur: String) -> String:
@@ -148,9 +191,20 @@ func _card(c: Dictionary, highlight: bool, cur: String) -> Control:
 	var info := UiKit.label(Loc.t("map.card_info", [pr.total, pr.free, pr.built, pr.stamps]), 17, UiKit.TEXT_SOFT)
 	info.position = Vector2(246, 78)
 	card.add_child(info)
-	var progress := UiKit.bar(370, float(pr.stamps) / maxf(1.0, pr.total))
+	# Phase 6: progress = postcards collected / postcards that exist now (was stamps / all places).
+	var progress := UiKit.bar(220, float(pr.postcards) / maxf(1.0, pr.built_postcards))
 	progress.position = Vector2(246, 108)
 	card.add_child(progress)
+	# Count right of the bar, ending before the chevron (longer in some languages, e.g. "Открытки").
+	var pc := UiKit.label(Loc.t("map.card_postcards", [pr.postcards, pr.built_postcards]), 15, UiKit.TEXT_SOFT, HORIZONTAL_ALIGNMENT_RIGHT)
+	pc.position = Vector2(470, 100)
+	pc.size = Vector2(124, 24)
+	pc.clip_text = true
+	card.add_child(pc)
+	if pr.new > 0:
+		var nt := UiKit.tag("NEW %d" % pr.new, 13)
+		nt.position = Vector2(560, 14)
+		card.add_child(nt)
 	if built.is_empty():
 		var soon := UiKit.label(Loc.t("map.card_soon"), 16, UiKit.TEXT_SOFT)
 		soon.position = Vector2(246, 134)

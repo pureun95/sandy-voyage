@@ -17,6 +17,15 @@ const PATH := "res://data/travel_catalog.json"
 static var _data := {}
 static var _by_id := {}
 static var _built := {}  # stage id -> bool
+static var _exists := {}  # res path -> bool (Phase 6: map / album screens ask for 100+ paths per open)
+
+
+static func _has_file(p: String) -> bool:
+	if p == "":
+		return false
+	if not _exists.has(p):
+		_exists[p] = ResourceLoader.exists(p)
+	return _exists[p]
 
 
 static func data() -> Dictionary:
@@ -32,6 +41,7 @@ static func reload() -> void:
 	_data = {}
 	_by_id = {}
 	_built = {}
+	_exists = {}
 
 
 static func stages_per_destination() -> int:
@@ -183,16 +193,46 @@ static func continue_stage(save: SaveStore, entitlements: Dictionary) -> String:
 
 static func continent_progress(save: SaveStore, cid: String) -> Dictionary:
 	var list := in_continent(cid)
-	var out := {"total": list.size(), "free": 0, "built": 0, "stamps": 0, "postcards": 0}
+	var out := {"total": list.size(), "free": 0, "built": 0, "stamps": 0, "postcards": 0,
+		"built_postcards": 0, "new": 0}
 	for d in list:
 		if d.access == "free":
 			out.free += 1
 		if is_built(d.id):
 			out.built += 1
+		out.built_postcards += built_stage_count(d.id)
 		var c := cleared_count(save, d.id)
 		out.postcards += c
 		if c >= stages_per_destination():
 			out.stamps += 1
+		out.new += new_postcards(save, d.id)
+	return out
+
+
+## Collected postcards of `dest_id` not yet opened in the album (Phase 6 NEW badge).
+static func new_postcards(save: SaveStore, dest_id: String) -> int:
+	var n := 0
+	for i in range(1, stages_per_destination() + 1):
+		if save.is_new_postcard(stage_id(dest_id, i)):
+			n += 1
+	return n
+
+
+## Phase 6 journey summary over the content that exists now (built stages, not the 100-place
+## catalogue): postcards collected / built, destinations completed / built, the destination being
+## travelled and the stage "continue" opens.
+static func journey(save: SaveStore, entitlements: Dictionary) -> Dictionary:
+	var out := {"postcards": 0, "built_postcards": 0, "visited": 0, "built_dests": 0,
+		"current": current_destination(save), "next": continue_stage(save, entitlements)}
+	for d in destinations():
+		var b := built_stage_count(d.id)
+		if b == 0:
+			continue
+		out.built_dests += 1
+		out.built_postcards += b
+		out.postcards += cleared_count(save, d.id)
+		if is_visited(save, d.id):
+			out.visited += 1
 	return out
 
 
@@ -223,11 +263,11 @@ static func postcard_path(dest_id: String, n: int) -> String:
 	var stage := StageLoader.get_stage(stage_id(dest_id, n))
 	if not stage.is_empty():
 		var p := str(StageLoader.stage_destination(stage).get("album_path", ""))
-		if ResourceLoader.exists(p):
+		if _has_file(p):
 			return p
 	var d: Dictionary = StageLoader.destinations().get(dest_id, {})
 	var p2 := str(d.get("album_path", ""))
-	return p2 if ResourceLoader.exists(p2) else ""
+	return p2 if _has_file(p2) else ""
 
 
 ## Postcard identity of a stage (data "reward.postcard", default the stage id) and whether its
@@ -247,7 +287,7 @@ static func postcard_pending(sid: String) -> String:
 static func cover_path(dest_id: String) -> String:
 	var d: Dictionary = StageLoader.destinations().get(dest_id, {})
 	var own := str(d.get("album_path", ""))
-	if own != "" and ResourceLoader.exists(own):
+	if _has_file(own):
 		return own
 	for i in range(1, stages_per_destination() + 1):
 		var p := postcard_path(dest_id, i)

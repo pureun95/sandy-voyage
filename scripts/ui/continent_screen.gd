@@ -56,10 +56,20 @@ func _ready() -> void:
 	legend.position = Vector2(548 if UiKit.GLASS else 560, MAP_Y + MAP_H - 26)
 	add_child(legend)
 
+	# Phase 6: the chip row scrolls sideways (four filters; long names in some languages).
+	var chip_scroll := ScrollContainer.new()
+	chip_scroll.position = Vector2(0, MAP_Y + MAP_H + 14)
+	chip_scroll.size = Vector2(720, 66)
+	chip_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(chip_scroll)
+	var chip_pad := MarginContainer.new()
+	chip_pad.add_theme_constant_override("margin_left", 28)
+	chip_pad.add_theme_constant_override("margin_right", 28)
+	chip_pad.add_theme_constant_override("margin_top", 8)
+	chip_scroll.add_child(chip_pad)
 	_chips = HBoxContainer.new()
-	_chips.position = Vector2(28, MAP_Y + MAP_H + 22)
 	_chips.add_theme_constant_override("separation", 10)
-	add_child(_chips)
+	chip_pad.add_child(_chips)
 
 	var scroll := ScrollContainer.new()
 	scroll.position = Vector2(0, MAP_Y + MAP_H + 84)
@@ -109,8 +119,9 @@ func _rebuild() -> void:
 		"all": list.size(),
 		"free": list.filter(func(d): return d.access == "free").size(),
 		"playable": list.filter(func(d): return _playable(d.id)).size(),
+		"done": list.filter(func(d): return TravelCatalog.is_visited(App.save, d.id)).size(),
 	}
-	for spec in [["all", Loc.t("cont.all")], ["free", Loc.t("cont.free")], ["playable", Loc.t("cont.playable")]]:
+	for spec in [["all", Loc.t("cont.all")], ["free", Loc.t("cont.free")], ["playable", Loc.t("cont.playable")], ["done", Loc.t("cont.done")]]:
 		var key: String = spec[0]
 		var b := UiKit.px_button("%s %d" % [spec[1], counts[key]], func():
 			_filter = key
@@ -124,6 +135,17 @@ func _rebuild() -> void:
 		shown = list.filter(func(d): return d.access == "free")
 	elif _filter == "playable":
 		shown = list.filter(func(d): return _playable(d.id))
+	elif _filter == "done":
+		shown = list.filter(func(d): return TravelCatalog.is_visited(App.save, d.id))
+	# Phase 6: the destination being travelled first, then the playable ones, then the rest.
+	var cur := TravelCatalog.current_destination(App.save)
+	var rank := func(d: Dictionary) -> int:
+		return 0 if d.id == cur else (1 if _playable(d.id) and not TravelCatalog.is_visited(App.save, d.id) else (2 if _playable(d.id) else 3))
+	shown = shown.duplicate()
+	var order := {}
+	for i in shown.size():
+		order[shown[i].id] = i
+	shown.sort_custom(func(a, b): return rank.call(a) < rank.call(b) or (rank.call(a) == rank.call(b) and order[a.id] < order[b.id]))
 	if shown.is_empty():
 		_grid.add_child(UiKit.label(Loc.t("cont.empty"), 20, UiKit.TEXT_SOFT))
 	for d in shown:
@@ -157,11 +179,17 @@ func _card(d: Dictionary) -> Control:
 		var st := StampMark.create("VISITED", 64, -14.0)
 		st.position = Vector2(136, 68)
 		card.add_child(st)
+	var fresh := TravelCatalog.new_postcards(save, d.id)
+	if fresh > 0:
+		var nt := UiKit.tag("NEW", 13)
+		nt.position = Vector2(150, 16)
+		card.add_child(nt)
 	var nm := UiKit.title(Loc.dest(d.id), 20, UiKit.TEXT if built and access else UiKit.TEXT_SOFT)
 	nm.position = Vector2(14, 136)
 	nm.size = Vector2(184, 30)
 	nm.clip_text = true
 	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UiKit.fit_font(nm, 184, 15)
 	card.add_child(nm)
 	var status: Control
 	if not access:
@@ -170,7 +198,12 @@ func _card(d: Dictionary) -> Control:
 		status = UiKit.title(Loc.t("common.coming_soon"), 13, UiKit.TEXT_SOFT)
 	else:
 		status = UiKit.pips(TravelCatalog.cleared_count(save, d.id))
+	if status is Label:
+		UiKit.fit_font(status as Label, 92, 10)   # long "Travel Pass" in some languages
 	var country := UiKit.label(Loc.country(d.id), 14, UiKit.TEXT_SOFT)
+	country.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var room := 184.0 - 6.0 - status.get_combined_minimum_size().x
+	UiKit.fit_font(country, room, 11)
 	country.clip_text = true
 	country.custom_minimum_size = Vector2(10, 0)
 	country.size_flags_horizontal = Control.SIZE_EXPAND_FILL

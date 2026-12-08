@@ -21,14 +21,20 @@ func _ready() -> void:
 		var cur := TravelCatalog.current_destination(save)
 		continent_id = str(TravelCatalog.destination(cur).get("continent", "")) if cur != "" else str(TravelCatalog.continents()[0].id)
 	UiKit.background(self, Glass.theme_for("", continent_id))
-	var total := TravelCatalog.destinations().size() * TravelCatalog.stages_per_destination()
+	# Phase 6: counts are over the postcards that exist now (built stages), not the 100-place plan.
+	var j := TravelCatalog.journey(save, App.entitlements)
 	UiKit.top_bar(self, Loc.t("album.title"), func(): back_requested.emit(),
-		UiKit.chip(Loc.t("album.count", [TravelCatalog.total_postcards(save), total]), "book"))
-	var stamps := UiKit.label(Loc.t("album.stamps", [TravelCatalog.total_stamps(save), TravelCatalog.destinations().size()]),
-		18, UiKit.TEXT_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
-	stamps.position = Vector2(0, 98)
-	stamps.size = Vector2(720, 26)
+		UiKit.chip(Loc.t("album.count", [j.postcards, j.built_postcards]), "book"))
+	var stamps := UiKit.label(Loc.t("album.stamps", [j.visited, j.built_dests]),
+		17, UiKit.TEXT_SOFT)
+	stamps.position = Vector2(28, 96)
+	stamps.size = Vector2(340, 26)
+	stamps.clip_text = true
 	add_child(stamps)
+	var bar := UiKit.bar(300, float(j.postcards) / maxf(1.0, j.built_postcards))
+	bar.position = Vector2(392, 101)
+	bar.name = "AlbumProgress"
+	add_child(bar)
 
 	var tab_scroll := ScrollContainer.new()
 	tab_scroll.position = Vector2(0, 134)
@@ -68,7 +74,8 @@ func _show(cid: String) -> void:
 	for c in TravelCatalog.continents():
 		var pr := TravelCatalog.continent_progress(App.save, c.id)
 		var id: String = c.id
-		var b := UiKit.px_button("%s %d/%d" % [Loc.continent(c.id), pr.stamps, pr.total], func(): _show(id), "chip", 18)
+		var b := UiKit.px_button("%s %d/%d%s" % [Loc.continent(c.id), pr.postcards, pr.built_postcards, " •" if pr.new > 0 else ""],
+			func(): _show(id), "chip", 18)
 		UiKit.select_chip(b, id == cid)
 		_tabs.add_child(b)
 	for ch in _list.get_children():
@@ -121,6 +128,11 @@ func _page(d: Dictionary) -> Control:
 			var lock := UiKit.icon("lock", UiKit.LOCKED, 5)
 			lock.position = Vector2(84, 54)
 			slot.add_child(lock)
+		if save.is_new_postcard(sid):
+			var nt := UiKit.tag("NEW", 13)
+			nt.name = "New_%s" % sid
+			nt.position = Vector2(8, 8)
+			slot.add_child(nt)
 		var cap := UiKit.title("%d. %s" % [k, TravelCatalog.stage_title(sid)] if built else Loc.t("album.soon_n", k), 17,
 			UiKit.TEXT if got else UiKit.TEXT_SOFT)
 		cap.position = Vector2(2, 158)
@@ -167,6 +179,8 @@ func _later_row(d: Dictionary) -> Control:
 
 func _full(d: Dictionary, k: int) -> void:
 	var sid := TravelCatalog.stage_id(d.id, k)
+	var was_new := App.save.is_new_postcard(sid)
+	App.save.mark_seen(sid)   # Phase 6: NEW goes away once the postcard has been looked at
 	var vs := get_viewport_rect().size
 	var o := UiKit.dimmer(self, 0.0)
 	var dim: ColorRect = o.get_child(0)
@@ -214,6 +228,11 @@ func _full(d: Dictionary, k: int) -> void:
 	dim.gui_input.connect(func(e):
 		if e is InputEventMouseButton and e.pressed:
 			o.queue_free())
+	if was_new:
+		Sfx.play("postcard_new", -4.0)
+		o.tree_exited.connect(func():
+			if is_inside_tree():
+				_show(continent_id), CONNECT_ONE_SHOT)
 
 
 ## Android back (main.handle_back, after popups): previous screen.

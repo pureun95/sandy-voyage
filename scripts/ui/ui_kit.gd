@@ -124,7 +124,7 @@ static func button(text: String, cb: Callable, size := 26) -> Button:
 	b.add_theme_font_size_override("font_size", size)
 	b.custom_minimum_size = Vector2(0, 72)
 	b.pressed.connect(func():
-		Sfx.play("ui_tap")
+		Sfx.tap()
 		cb.call())
 	return b
 
@@ -175,6 +175,21 @@ static func bold_font() -> Font:
 
 
 ## Label in the bold UI font.
+## Phase 6 (15 languages): shrinks a one-line label's font until its text fits `width`
+## (not below `min_size`; past that the label's own clip / ellipsis applies). Returns the size used.
+static func fit_font(l: Label, width: float, min_size := 12) -> int:
+	var fs := l.get_theme_font_size("font_size")
+	var font := l.get_theme_font("font")
+	if font == null or l.text == "":
+		return fs
+	var w := font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	if w <= width:
+		return fs
+	var n := maxi(min_size, int(floor(fs * width / w)))
+	l.add_theme_font_size_override("font_size", n)
+	return n
+
+
 static func title(text: String, size := 26, color := TEXT, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := label(text, size, color, align)
 	l.add_theme_font_override("font", bold_font())
@@ -288,7 +303,7 @@ static func px_button(text: String, cb: Callable, kind := "secondary", size := 2
 	if kind != "chip":
 		b.custom_minimum_size = Vector2(0, 96 if primary else 80)
 	b.pressed.connect(func():
-		Sfx.play("ui_tap")
+		Sfx.tap()
 		cb.call())
 	return b
 
@@ -394,25 +409,40 @@ static func safe_insets(vp: Viewport) -> Vector2:
 ## extra height above and below, "top" keeps the content under the top inset and lets every
 ## ScrollContainer grow to the bottom edge. Horizontal extra space centres the 720 column.
 static func fit_screen(root: Control, mode := "top") -> Vector2:
+	return refit_screen(root, Vector2.ZERO, mode)
+
+
+## Offset of the 720x1280 design column on the current screen (see fit_screen).
+static func fit_offset(root: Control, mode := "top") -> Vector2:
 	var vp := root.get_viewport()
 	if vp == null:
 		return Vector2.ZERO
 	var vs := vp.get_visible_rect().size
 	var ins := safe_insets(vp)
 	var dx := maxf(0.0, (vs.x - 720.0) * 0.5)
-	var extra := vs.y - 1280.0
 	var dy := ins.x
 	if mode == "center":
-		dy = maxf(ins.x, extra * 0.5)
-	var bottom := vs.y - ins.y
+		dy = maxf(ins.x, (vs.y - 1280.0) * 0.5)
+	return Vector2(dx, dy)
+
+
+## Phase 6: moves a screen laid out for offset `old` to the current screen's offset (window
+## resized, split screen, foldable). fit_screen = refit from zero. Returns the new offset.
+static func refit_screen(root: Control, old: Vector2, mode := "top") -> Vector2:
+	var vp := root.get_viewport()
+	if vp == null:
+		return old
+	var off := fit_offset(root, mode)
+	var d := off - old
+	var bottom := vp.get_visible_rect().size.y - safe_insets(vp).y
 	for ch in root.get_children():
 		if not ch is Control or ch.has_meta("bg"):
 			continue
 		var c := ch as Control
-		c.position += Vector2(dx, dy)
+		c.position += d
 		if c is ScrollContainer and mode == "top":
-			c.size.y = maxf(c.size.y, bottom - c.position.y)
-	return Vector2(dx, dy)
+			c.size.y = maxf(c.size.y if old == Vector2.ZERO else 0.0, bottom - c.position.y)
+	return off
 
 
 ## Full-screen background: the destination theme gradient (glass) or the paper color.
@@ -508,7 +538,7 @@ static func card_button(min_size: Vector2, cb: Callable, highlight := false) -> 
 	b.add_theme_stylebox_override("pressed", PixelBox.make(PIP_OFF.lightened(0.5), rim, Color.TRANSPARENT))
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(func():
-		Sfx.play("ui_tap")
+		Sfx.tap()
 		cb.call())
 	return b
 
