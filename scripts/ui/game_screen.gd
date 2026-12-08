@@ -147,6 +147,7 @@ func _build_glass_chrome() -> void:
 	_title.size = Vector2(380, 38)
 	_title.clip_text = true
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UiKit.fit_font(_title, 380, 20)
 	add_child(_title)
 	var res := Glass.label("%s · %d×%d" % [Loc.dest(str(game.destination.id)), game.map.width, game.map.height], 18, Glass.INK_SOFT)
 	res.position = Vector2(48, 58)
@@ -193,6 +194,7 @@ func _build_play_area() -> void:
 	game.grains_collected.connect(_on_grains)
 	game.grains_collected.connect(func(_b, _i): _touched = true)
 	board_view.block_moved.connect(func(_b): _touched = true)
+	board_view.all_collected.connect(_finale)
 	game.stage_cleared.connect(_on_cleared)
 
 
@@ -257,6 +259,11 @@ func _build_classic_controls() -> void:
 		bar.add_child(b)
 
 
+## Phase 6: the sand tick rises gently as the vessel fills (0.92 -> 1.22).
+func _grain_pitch(block: SandBlock) -> float:
+	return 0.92 + 0.30 * clampf(block.progress(), 0.0, 1.0)
+
+
 func _on_grains(block: SandBlock, indices: PackedInt32Array) -> void:
 	var color: Color = game.map.palette[block.color_id]
 	var land_to_screen := sand_view.position
@@ -270,7 +277,7 @@ func _on_grains(block: SandBlock, indices: PackedInt32Array) -> void:
 			var via_local := sand_view.grain_center(t[k + 1])
 			var to := board_to_screen + board_view.intake_point(block, via_local.x)
 			fx.spawn_suction(from, land_to_screen + via_local, to, color, block.id, d.last_finishing)
-		Sfx.play("collect_grain", -6.0, 0.06)
+		Sfx.play("collect_grain", -6.0, 0.06, _grain_pitch(block))
 		return
 	if game.is_gravity():
 		# Each grain streams along its same-color path (cell -> intake pixel), then into the block.
@@ -281,13 +288,13 @@ func _on_grains(block: SandBlock, indices: PackedInt32Array) -> void:
 			var intake := sand_view.grain_center(path[path.size() - 1]).x
 			pts.append(board_to_screen + board_view.intake_point(block, intake))
 			fx.spawn_path(pts, color)
-		Sfx.play("collect_grain", -6.0, 0.06)
+		Sfx.play("collect_grain", -6.0, 0.06, _grain_pitch(block))
 		return
 	for i in indices:
 		var from := land_to_screen + sand_view.grain_center(i)
 		var to := board_to_screen + board_view.intake_point(block, sand_view.grain_center(i).x)
 		fx.spawn(from, to, color)
-	Sfx.play("collect_grain", -6.0, 0.06)
+	Sfx.play("collect_grain", -6.0, 0.06, _grain_pitch(block))
 
 
 ## Debug comparisons (game frozen): show a fixed overall progress.
@@ -316,6 +323,9 @@ func _on_cleared() -> void:
 func _process(delta: float) -> void:
 	if game == null:
 		return
+	# Phase 6: after the app was suspended the first frame can report a delta of seconds; the
+	# simulation catches up over a few frames instead of in one jump (same rules, same result).
+	delta = minf(delta, 1.0 / 15.0)
 	var t0 := Time.get_ticks_usec()
 	game.tick(delta)
 	last_tick_usec = Time.get_ticks_usec() - t0
@@ -399,6 +409,7 @@ func puzzle_path() -> String:
 ## the postcard directly (it is the same picture). Buttons keep the classic labels and actions.
 func _show_clear_glass() -> void:
 	Sfx.play("stage_clear")
+	Sfx.haptic("success")
 	_overlay = Control.new()
 	_overlay.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(_overlay)
@@ -522,7 +533,10 @@ func _show_clear_glass() -> void:
 
 	var tw := _overlay.create_tween()
 	tw.tween_property(bg, "modulate:a", 1.0, 0.3)
+	# Phase 6: the card column rises 24 px while it fades in (buttons are usable at once).
+	body.position.y += 24.0
 	tw.tween_property(body, "modulate:a", 1.0, 0.25)
+	tw.parallel().tween_property(body, "position:y", _fit.y, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if reveal:
 		tw.tween_interval(0.8)
 		tw.tween_property(card, "scale:x", 0.0, 0.18).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
@@ -531,11 +545,17 @@ func _show_clear_glass() -> void:
 			img.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 			cap.text = Loc.t("game.dest_postcard", Loc.dest(str(game.destination.id)))
 			note.text = msg
-			Sfx.play("collect_grain", -2.0))
+			if _first_clear:
+				Sfx.play("postcard_new")
+				Sfx.haptic("light")
+			else:
+				Sfx.play("ui_tap"))
 		tw.tween_property(card, "scale:x", 1.0, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	else:
 		card.scale = Vector2(0.94, 0.94)
 		tw.tween_property(card, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if _first_clear:
+			tw.tween_callback(func(): Sfx.play("postcard_new"))
 	tw.tween_property(shine, "position:x", 640.0, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	if badge != null:
 		tw.parallel().tween_property(badge, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -550,6 +570,36 @@ func _show_clear_glass() -> void:
 			g.scale = Vector2.ZERO
 			body.add_child(g)
 			tw.parallel().tween_property(g, "scale", Vector2.ONE * (1.0 - 0.15 * (i % 3)), 0.35) 				.set_delay(0.08 * i).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Phase 6: the last vessel completed. A soft light washes over the finished picture and the
+## board while the last grains land (the clear card follows as before). Drawing only, no input lock.
+func _finale() -> void:
+	if not is_instance_valid(sand_view):
+		return
+	var glow := ColorRect.new()
+	glow.color = Color(1, 1, 1, 0)
+	glow.mouse_filter = MOUSE_FILTER_IGNORE
+	glow.position = sand_view.position
+	glow.size = Vector2(LAND_SIZE, LAND_SIZE + _board_h())
+	add_child(glow)
+	var tw := glow.create_tween()
+	tw.tween_property(glow, "color:a", 0.28, 0.22).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(glow, "color:a", 0.0, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_callback(glow.queue_free)
+
+
+## App life cycle (main.gd): backgrounded / screen locked / focus lost. A drag in progress is
+## cancelled (the block goes back, nothing moves); the sand simulation simply stops while the app
+## is suspended and continues on return (delta is clamped in _process).
+func on_app_paused() -> void:
+	if is_instance_valid(board_view):
+		board_view.cancel_drag()
+
+
+## Window / screen size changed (split screen, foldables): shift the layout to the new centre.
+func refit() -> void:
+	_fit = UiKit.refit_screen(self, _fit, "center")
 
 
 ## Next stage of the same destination, if it is built and now playable ("" otherwise).

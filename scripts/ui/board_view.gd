@@ -9,9 +9,17 @@ extends Control
 ## same state (positions, shown_progress, collecting) and never change game rules.
 
 signal block_moved(block: SandBlock)
+## Phase 6: the last vessel of the board just completed (the picture is fully collected).
+signal all_collected
 
 const AXIS_THRESHOLD := 10.0
 const SETTLE_SPEED := 14.0
+# Phase 6 feel (visual only: never changes move judgement, positions or collection).
+const OVERSHOOT_MAX := 14.0     # rubber band past the reachable range, px at the 80 px cell
+const OVERSHOOT_SOFT := 36.0    # finger px for ~63% of the rubber band
+const SHAKE_SECONDS := 0.32     # refused move: a short decaying shake along the drag axis
+const SHAKE_PX := 6.0
+const BUMP_DECAY := 9.0         # pick-up pop / landing squash fade speed
 
 var game: SandGame
 var fx: GrainFx  # suction: fill follows landed grains
@@ -45,6 +53,13 @@ var _ident := {}         # color_id -> {"rim", "id"} (Glass.identity_colors)
 var _accent := Color("#F7A6BC")
 var _tray_glass := false  # variant tray "glass"
 var _tray_sig := ""      # board state the tray mask was drawn for
+# Phase 6 feel state (visual only)
+var _drag_over := Vector2.ZERO   # rubber-band offset past the reachable range while dragging
+var _at_limit := false           # the finger is past the range (one light haptic per contact)
+var _spring := {}                # block id -> Vector2 rubber band springing back after release
+var _shake := {}                 # block id -> {"t": 0..1, "axis": Vector2}
+var _bump := {}                  # block id -> signed pop: > 0 picked up (grow), < 0 landed (squash)
+var _finale_sent := false
 
 
 func bind(g: SandGame) -> void:
@@ -64,9 +79,14 @@ func block_rect(b: SandBlock, c: Vector2i) -> Rect2:
 
 
 func visual_offset(b: SandBlock) -> Vector2:
-	if b == _drag:
-		return _drag_offset
-	return _settle.get(b.id, Vector2.ZERO)
+	var o: Vector2 = _drag_offset + _drag_over if b == _drag else _settle.get(b.id, Vector2.ZERO)
+	o += _spring.get(b.id, Vector2.ZERO)
+	if _shake.has(b.id):
+		var s: Dictionary = _shake[b.id]
+		var t: float = s.t
+		o += s.axis * SHAKE_PX * (cell / 80.0) * sin(t * TAU * 3.0) * (1.0 - t)
+	o.y = maxf(o.y, -b.pos.y * cell)   # never drawn above the board top (over the sand picture)
+	return o
 
 
 ## Local-space point where a grain should land for `b`, near sand column `px_x`.
@@ -110,17 +130,25 @@ func _press(p: Vector2) -> void:
 		_release()  # a release was lost (e.g. focus change): never leave a block held
 	var c := Vector2i(floori(p.x / cell), floori(p.y / cell))
 	var b := game.board.block_at(c)
-	if b == null or _settle.has(b.id):
+	if b == null:
 		return
+	# Phase 6: a block still easing into its cell can be grabbed again at once (the settle is only
+	# drawing: its logical position is already final). It used to ignore touches for ~0.3 s.
+	_settle.erase(b.id)
+	_spring.erase(b.id)
 	_drag = b
 	_drag_start = p
 	_drag_axis = Vector2i.ZERO
 	_drag_offset = Vector2.ZERO
+	_drag_over = Vector2.ZERO
+	_at_limit = false
+	_bump[b.id] = 1.0
 	# The block keeps collecting until the drag really starts (_motion locks an axis):
 	# selecting a block, or pressing without moving it, does not pause its suction.
 	# Hint: which intake columns could feed this block's color right now (same rule as collection).
 	_hint = game.contact_masks()
 	Sfx.play("drag_start")
+	Sfx.haptic("light")
 
 
 func _motion(p: Vector2) -> void:
@@ -134,10 +162,45 @@ func _motion(p: Vector2) -> void:
 			(_views[_drag] as CrystalBlock).play_sweep()
 		_drag_min = -game.board.max_steps(_drag, -_drag_axis) * cell
 		_drag_max = game.board.max_steps(_drag, _drag_axis) * cell
-	var along := d.x if _drag_axis == Vector2i.RIGHT else d.y
-	along = clampf(along, _drag_min, _drag_max)
+		if _drag_min == 0.0 and _drag_max == 0.0:
+			refuse(_drag, Vector2(_drag_axis))
+	var raw := d.x if _drag_axis == Vector2i.RIGHT else d.y
+	var along := clampf(raw, _drag_min, _drag_max)
 	_drag_offset = Vector2(_drag_axis) * along
+	# Rubber band past the reachable range (drawing only; the move uses _drag_offset).
+	var over := raw - along
+	var k := cell / 80.0
+	_drag_over = Vector2(_drag_axis) * signf(over) * OVERSHOOT_MAX * k * (1.0 - exp(-absf(over) / OVERSHOOT_SOFT))
+	var at_limit := absf(over) > 4.0
+	if at_limit and not _at_limit and (_drag_min != 0.0 or _drag_max != 0.0):
+		Sfx.haptic("light")
+	_at_limit = at_limit
 	queue_redraw()
+
+
+## Refused move feedback: the vessel shakes along the axis, a muted tap and a medium haptic.
+func refuse(b: SandBlock, axis: Vector2) -> void:
+	_shake[b.id] = {"t": 0.0, "axis": axis}
+	Sfx.play("blocked")
+	Sfx.haptic("medium")
+
+
+## App switch / screen lock during a drag (Phase 6): the held block goes back to where it was;
+## nothing moves. Same as releasing without a step.
+func cancel_drag() -> void:
+	if _drag == null:
+		return
+	var b := _drag
+	_drag = null
+	_hint = PackedInt32Array()
+	_drag_offset = Vector2.ZERO
+	_drag_over = Vector2.ZERO
+	game.set_held(b, false)
+	queue_redraw()
+
+
+func is_dragging() -> bool:
+	return _drag != null
 
 
 func _release() -> void:
@@ -153,7 +216,12 @@ func _release() -> void:
 		if game.try_move(b, dir, absi(steps)):
 			_drag_offset -= Vector2(dir * absi(steps)) * cell
 			block_moved.emit(b)
+			_bump[b.id] = -1.0   # landing squash
 			Sfx.play("block_land")
+			Sfx.haptic("light")
+	if _drag_over.length() > 0.5:
+		_spring[b.id] = _drag_over  # rubber band springs back (drawing only)
+	_drag_over = Vector2.ZERO
 	if _drag_offset.length() > 0.5:
 		_settle[b.id] = _drag_offset
 	else:
@@ -179,6 +247,13 @@ func _on_block_filled(b: SandBlock) -> void:
 
 
 func _pop(b: SandBlock) -> void:
+	var last := _is_last(b)
+	if last:
+		Sfx.play("last_block")
+		Sfx.haptic("success")
+	else:
+		Sfx.play("block_full")
+		Sfx.haptic("medium")
 	if glass:
 		var v: CrystalBlock = _views.get(b)
 		if v != null:
@@ -186,7 +261,8 @@ func _pop(b: SandBlock) -> void:
 			v.play_complete()
 			_views.erase(b)
 			_anim.erase(b)
-		Sfx.play("block_full")
+		if last:
+			_send_finale()
 		return
 	# The pop starts as the block's exact crate outline and expands/fades from its centre.
 	var g := _block_geo(b)
@@ -197,7 +273,26 @@ func _pop(b: SandBlock) -> void:
 		"at": Vector2(b.pos) * cell + centre,
 		"color": g.c_shine, "rim": g.c_rim_light, "t": 0.0,
 	})
-	Sfx.play("block_full")
+	if last:
+		_send_finale()
+
+
+## True when `b` is the board's last vessel to complete (every other block removed and landed).
+func _is_last(b: SandBlock) -> bool:
+	for o in game.board.blocks:
+		if o != b and not o.removed:
+			return false
+	for o in _landing:
+		if o != b:
+			return false
+	return true
+
+
+func _send_finale() -> void:
+	if _finale_sent:
+		return
+	_finale_sent = true
+	all_collected.emit()
 
 
 func _process(delta: float) -> void:
@@ -212,6 +307,24 @@ func _process(delta: float) -> void:
 				game.set_held(b, false)
 		else:
 			_settle[id] = o
+	for id in _spring.keys():
+		var sp: Vector2 = _spring[id]
+		sp = sp.lerp(Vector2.ZERO, 1.0 - exp(-18.0 * delta))
+		if sp.length() < 0.3:
+			_spring.erase(id)
+		else:
+			_spring[id] = sp
+	for id in _shake.keys():
+		_shake[id].t += delta / SHAKE_SECONDS
+		if _shake[id].t >= 1.0:
+			_shake.erase(id)
+	for id in _bump.keys():
+		var v: float = _bump[id]
+		v = move_toward(v, 0.0, delta * BUMP_DECAY * maxf(0.15, absf(v)))
+		if absf(v) < 0.01:
+			_bump.erase(id)
+		else:
+			_bump[id] = v
 	for b in _landing.duplicate():
 		if fx == null or fx.pending(b.id) == 0:
 			_landing.erase(b)
@@ -701,6 +814,15 @@ func _update_glass(delta: float) -> void:
 		v.intake = st.intake
 		v.pour = st.intake
 		v.position = rest - Vector2(0, lift)
+		if not v.is_completing():
+			# Pick-up pop (grow 3%) / landing squash (wider, lower), about the vessel's centre.
+			var bm: float = _bump.get(b.id, 0.0)
+			var s := Vector2(1.0 + 0.03 * bm, 1.0 + 0.03 * bm) if bm >= 0.0 else Vector2(1.0 - 0.035 * bm, 1.0 + 0.03 * bm)
+			v.scale = s
+			var pivot := v.box_size() * 0.5
+			if v.position.y <= CrystalBlock.INSET * k + 0.5:
+				pivot.y = 0.0   # a vessel touching the landscape grows downward only (never over the sand)
+			v.position += pivot * (Vector2.ONE - s)
 		v.z_index = 5 if held else 0
 		v.set_fraction(shown_progress(b))
 	if _tray_glass:

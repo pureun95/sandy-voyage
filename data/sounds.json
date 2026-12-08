@@ -1,11 +1,41 @@
 {
-	"_comment": "Map sound events to audio files (res://...). Empty = silent. No audio assets are bundled yet.",
+	"_comment": "Sound events -> audio files (res://...). events = RELEASE mapping: empty = silent (no licensed/approved audio yet). candidates = Phase 6 development sounds synthesized in-house by tools/make_dev_sounds.py (no outside material); only debug builds play them (settings '효과음 후보'). limits: per event, voices = at most this many at once, interval = minimum seconds between two starts, volume_db = added gain.",
 	"events": {
+		"ui_tap": "",
 		"drag_start": "",
 		"block_land": "",
+		"blocked": "",
 		"collect_grain": "",
 		"block_full": "",
+		"last_block": "",
 		"stage_clear": "",
-		"ui_tap": ""
+		"postcard_new": ""
+	},
+	"music": "",
+	"music_volume_db": -14.0,
+	"candidates": {
+		"events": {
+			"ui_tap": "res://assets/audio/dev/ui_tap.wav",
+			"drag_start": "res://assets/audio/dev/drag_start.wav",
+			"block_land": "res://assets/audio/dev/block_land.wav",
+			"blocked": "res://assets/audio/dev/blocked.wav",
+			"collect_grain": "res://assets/audio/dev/collect_grain.wav",
+			"block_full": "res://assets/audio/dev/block_full.wav",
+			"last_block": "res://assets/audio/dev/last_block.wav",
+			"stage_clear": "res://assets/audio/dev/stage_clear.wav",
+			"postcard_new": "res://assets/audio/dev/postcard_new.wav"
+		},
+		"music": "res://assets/audio/dev/music_calm_loop.wav"
+	},
+	"limits": {
+		"ui_tap": { "voices": 2, "interval": 0.05 },
+		"drag_start": { "voices": 1, "interval": 0.06 },
+		"block_land": { "voices": 2, "interval": 0.06 },
+		"blocked": { "voices": 1, "interval": 0.25 },
+		"collect_grain": { "voices": 2, "interval": 0.07, "volume_db": -4.0 },
+		"block_full": { "voices": 2, "interval": 0.1 },
+		"last_block": { "voices": 1, "interval": 0.5 },
+		"stage_clear": { "voices": 1, "interval": 1.0 },
+		"postcard_new": { "voices": 1, "interval": 1.0 }
 	}
 }

@@ -461,7 +461,7 @@ static func button(text: String, cb: Callable, kind := "button", icon_name := ""
 	b.mouse_exited.connect(func(): glass.set_glow(false))
 	b.resized.connect(func(): b.pivot_offset = b.size * 0.5)
 	b.pressed.connect(func():
-		Sfx.play("ui_tap")
+		Sfx.tap()
 		cb.call())
 	return b
 
