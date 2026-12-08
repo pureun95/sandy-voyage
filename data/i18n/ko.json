@@ -10,7 +10,6 @@
 	"common.free": "무료",
 	"common.on": "켜짐",
 	"common.off": "꺼짐",
-
 	"home.title": "모래 세계 일주",
 	"home.stamps": "스탬프 %d / %d",
 	"home.start": "여행 시작하기",
@@ -22,13 +21,11 @@
 	"home.first": "첫 여행지",
 	"home.record": "여행 기록",
 	"home.all_done": "준비된 여행지를 모두 다녀왔어요",
-
 	"map.title": "세계 지도",
 	"map.hint": "대륙을 골라 여행지를 펼쳐 보세요",
 	"map.hint2": "지도에는 무료 여행지만 표시돼요",
 	"map.card_info": "%d곳 · 무료 %d · 플레이 가능 %d · 스탬프 %d",
 	"map.card_soon": "새 여행지 엽서를 준비하고 있어요",
-
 	"cont.sub": "%s · %d곳",
 	"cont.legend": "● 무료 · ○ 여행 패스",
 	"cont.legend_classic": "■ 무료 · ▫ 여행 패스",
@@ -36,7 +33,6 @@
 	"cont.free": "무료",
 	"cont.playable": "플레이 가능",
 	"cont.empty": "아직 떠날 수 있는 여행지가 없어요",
-
 	"sheet.premium": "프리미엄 여행지",
 	"sheet.free": "무료 여행지",
 	"sheet.unbuilt": "아직 준비 중인 여행지예요. 엽서가 완성되면 떠날 수 있어요.",
@@ -52,7 +48,6 @@
 	"sheet.go": "출발!",
 	"sheet.locked": "이전 엽서 먼저",
 	"sheet.dev_postcard": "개발용 임시 엽서",
-
 	"album.title": "여행 앨범",
 	"album.count": "엽서 %d/%d",
 	"album.stamps": "방문 완료 스탬프 %d / %d곳",
@@ -65,7 +60,6 @@
 	"album.soon_n": "%d. 준비 중",
 	"album.puzzle": "퍼즐 %s",
 	"album.tap_close": "화면을 누르면 닫혀요",
-
 	"game.load_error": "스테이지를 불러오지 못했어요",
 	"game.back_to_dest": "여행지로 돌아가기",
 	"game.btn_leave": "여행지",
@@ -87,7 +81,6 @@
 	"game.restart_title": "처음부터 다시 할까요?",
 	"game.restart_body": "모은 모래와 옮긴 블록이 모두 처음 상태로 돌아가요.",
 	"game.restart_ok": "다시 하기",
-
 	"settings.title": "설정",
 	"settings.sound": "소리: %s",
 	"settings.language": "언어: %s",
@@ -103,10 +96,8 @@
 	"settings.set_rel": "출시 설정",
 	"settings.expansion": "확장 콘텐츠 16곳: %s (개발용)",
 	"settings.dbg_note": "비교·개발용 항목은 개발 빌드에만 보여요",
-
 	"pass.title": "여행 패스",
 	"pass.body": "프리미엄 여행지는 여행 패스로 열 수 있어요.\n여행 패스는 아직 준비 중이라 지금은 구매할 수 없어요.\n무료 여행지는 언제든 떠날 수 있어요.",
-
 	"store.no_ads": "광고 제거",
 	"store.unavailable": "스토어에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.",
 	"store.not_ready": "구매 기능은 아직 준비 중이에요.",
@@ -115,7 +106,6 @@
 	"store.cancelled": "구매를 취소했어요.",
 	"store.failed": "구매를 완료하지 못했어요. 결제되지 않았다면 다시 시도해 주세요.",
 	"store.pending": "결제 확인을 기다리고 있어요. 확인되면 자동으로 열려요.",
-
 	"help.title": "게임 방법",
 	"help.1": "유리 블록을 손가락으로 끌어서 옮겨요.",
 	"help.2": "블록은 같은 색 모래만 모아요. 블록을 맨 윗줄로 옮겨 그 색 모래 아래에 놓아요.",
@@ -123,7 +113,6 @@
 	"help.4": "블록이 가득 차면 완료! 모든 모래를 모으면 스테이지 클리어예요.",
 	"help.5": "클리어하면 여행 엽서를 받아 여행 앨범에 모아요.",
 	"help.6": "막히면 아래 '다시 하기'로 처음부터 다시 할 수 있어요.",
-
 	"tut.drag": "유리 블록을 끌어서 옮겨 보세요",
 	"tut.color": "블록은 같은 색 모래만 모아요. 맨 윗줄, 그 색 모래 아래로!",
 	"tut.gravity": "아래 모래를 모으면 위의 모래가 무너져 내려와요",
@@ -132,8 +121,21 @@
 	"tut.postcard": "클리어하면 여행 엽서를 받아 앨범에 모아요",
 	"tut.skip": "안내 건너뛰기",
 	"tut.step": "%d / %d",
-
 	"lang.ko": "한국어",
 	"lang.en": "English",
-	"lang.system": "기기 설정"
+	"lang.system": "기기 설정",
+	"map.journey": "여행 진행",
+	"map.journey_line": "엽서 %d / %d · 완료한 여행지 %d / %d",
+	"map.next_stage": "이어서 여행하기 · %s",
+	"map.card_postcards": "엽서 %d/%d",
+	"cont.done": "완료",
+	"settings.sfx": "효과음\n%s",
+	"settings.music": "배경음악\n%s",
+	"settings.haptic": "진동\n%s",
+	"settings.sfx_cand": "효과음 후보(개발용 합성음): %s",
+	"settings.choose_language": "언어 선택",
+	"save.recovered": "저장 데이터에 문제가 있어 백업에서 복구했어요.",
+	"store.offline": "인터넷에 연결되어 있지 않아요. 연결한 뒤 다시 시도해 주세요.",
+	"ads.failed": "지금은 광고를 불러올 수 없어요. 잠시 후 다시 시도해 주세요.",
+	"ads.removed": "광고 제거가 적용되어 있어요."
 }

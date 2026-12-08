@@ -7,15 +7,19 @@ extends RefCounted
 ## comes from the data files themselves (name_ko, country_ko, ...), which stay the source of truth.
 ##
 ## Adding a language: add data/i18n/<locale>.json (+ content.<locale>.json) and the locale to
-## LANGUAGES. Nothing else changes. Missing keys fall back to English, then Korean, then the key.
-## Fonts: the UI uses the system fallback font (ThemeDB.fallback_font). CJK / Latin coverage
-## depends on the device; a shipped font per script (e.g. Noto Sans CJK) is the next step before
-## adding ja / zh. Stage ids, save keys and data ids never depend on the language.
+## LANGUAGES. Nothing else changes. Missing keys fall back to English, then Korean, then the key;
+## missing content names (a place, a stage) fall back to English content, then the Korean data.
+## Phase 6: 15 languages. The texts other than ko / en are generated from tools/i18n/ sources
+## (tools/i18n/build_i18n.py) and still need a native speaker's review.
+## Fonts: the UI uses Godot's default font with system fallback (ThemeDB.fallback_font). Scripts it
+## lacks (Hangul, CJK, Thai) come from the device's fonts; see the Phase 6 report for the font plan.
+## Stage ids, save keys and data ids never depend on the language.
 
-const LANGUAGES := ["ko", "en"]               # implemented and checked
-const PLANNED := ["ja", "zh_CN", "zh_TW", "es", "fr", "de"]  # structure ready, no texts yet
+const LANGUAGES := ["ko", "en", "ja", "zh_CN", "zh_TW", "es", "fr", "de", "pt", "it", "ru", "id", "th", "vi", "tr"]
+const PLANNED := []
 const NAMES := {"ko": "한국어", "en": "English", "ja": "日本語", "zh_CN": "简体中文", "zh_TW": "繁體中文",
-	"es": "Español", "fr": "Français", "de": "Deutsch"}
+	"es": "Español", "fr": "Français", "de": "Deutsch", "pt": "Português", "it": "Italiano",
+	"ru": "Русский", "id": "Bahasa Indonesia", "th": "ไทย", "vi": "Tiếng Việt", "tr": "Türkçe"}
 
 static var _lang := ""
 static var _content := {}      # locale -> content dict
@@ -46,12 +50,24 @@ static func _load_all() -> void:
 			_content[loc] = c if c is Dictionary else {}
 
 
-## Language for a saved setting ("" = follow the system: Korean systems get ko, others en).
+## Language for a saved setting ("" = follow the system language when supported, else English).
 static func resolve(saved: String) -> String:
 	if saved in LANGUAGES:
 		return saved
-	var sys := OS.get_locale_language()
-	return "ko" if sys == "ko" else "en"
+	return from_locale(OS.get_locale())
+
+
+## Device locale ("zh_TW", "pt_BR", "in_ID", "ko_KR"...) -> one of LANGUAGES ("en" when unknown).
+static func from_locale(locale: String) -> String:
+	var l := locale.replace("-", "_")
+	var lang := l.get_slice("_", 0).to_lower()
+	var region := l.get_slice("_", 1).to_upper() if l.contains("_") else ""
+	if lang == "zh":
+		# Traditional script: Taiwan, Hong Kong, Macau, or an explicit Hant tag.
+		return "zh_TW" if region in ["TW", "HK", "MO", "HANT"] or l.to_lower().contains("hant") else "zh_CN"
+	if lang == "in":   # old Android code for Indonesian
+		lang = "id"
+	return lang if lang in LANGUAGES else "en"
 
 
 static func setup(saved: String) -> void:
@@ -94,7 +110,10 @@ static func t(key: String, args: Variant = null) -> String:
 
 static func _c(section: String, id: String) -> Variant:
 	var c: Dictionary = _content.get(lang(), {})
-	return c.get(section, {}).get(id, null)
+	var v: Variant = c.get(section, {}).get(id, null)
+	if v == null and lang() != "en":
+		v = _content.get("en", {}).get(section, {}).get(id, null)   # Phase 6: English before Korean
+	return v
 
 
 ## Destination display name (catalog id).

@@ -10,7 +10,6 @@
 	"common.free": "Free",
 	"common.on": "On",
 	"common.off": "Off",
-
 	"home.title": "Sandy Voyage",
 	"home.stamps": "Stamps %d / %d",
 	"home.start": "Start Journey",
@@ -22,13 +21,11 @@
 	"home.first": "First destination",
 	"home.record": "Travel log",
 	"home.all_done": "You've visited every destination so far",
-
 	"map.title": "World Map",
 	"map.hint": "Pick a continent to see its destinations",
 	"map.hint2": "Only free destinations are pinned on the map",
 	"map.card_info": "%d places · %d free · %d playable · %d stamps",
 	"map.card_soon": "New destination postcards are on the way",
-
 	"cont.sub": "%s · %d places",
 	"cont.legend": "● Free · ○ Travel Pass",
 	"cont.legend_classic": "■ Free · ▫ Travel Pass",
@@ -36,7 +33,6 @@
 	"cont.free": "Free",
 	"cont.playable": "Playable",
 	"cont.empty": "No destinations to visit yet",
-
 	"sheet.premium": "Premium destination",
 	"sheet.free": "Free destination",
 	"sheet.unbuilt": "This destination is still being prepared. You can go once its postcards are ready.",
@@ -52,7 +48,6 @@
 	"sheet.go": "Go!",
 	"sheet.locked": "Earlier one first",
 	"sheet.dev_postcard": "Dev placeholder postcard",
-
 	"album.title": "Travel Album",
 	"album.count": "%d/%d",
 	"album.stamps": "Visit stamps %d / %d places",
@@ -65,7 +60,6 @@
 	"album.soon_n": "%d. Coming soon",
 	"album.puzzle": "Puzzle: %s",
 	"album.tap_close": "Tap anywhere to close",
-
 	"game.load_error": "Couldn't load this stage",
 	"game.back_to_dest": "Back to destination",
 	"game.btn_leave": "Leave",
@@ -87,7 +81,6 @@
 	"game.restart_title": "Restart from the beginning?",
 	"game.restart_body": "All collected sand and moved blocks go back to the start.",
 	"game.restart_ok": "Restart",
-
 	"settings.title": "Settings",
 	"settings.sound": "Sound: %s",
 	"settings.language": "Language: %s",
@@ -103,10 +96,8 @@
 	"settings.set_rel": "Release",
 	"settings.expansion": "Expansion (16 places): %s (dev)",
 	"settings.dbg_note": "Compare and dev options appear in development builds only",
-
 	"pass.title": "Travel Pass",
 	"pass.body": "Premium destinations open with the Travel Pass.\nThe Travel Pass isn't available to buy yet.\nFree destinations are always open.",
-
 	"store.no_ads": "Remove Ads",
 	"store.unavailable": "The store isn't available right now. Please try again later.",
 	"store.not_ready": "Purchases aren't available yet.",
@@ -115,7 +106,6 @@
 	"store.cancelled": "Purchase cancelled.",
 	"store.failed": "The purchase couldn't be completed. If you weren't charged, please try again.",
 	"store.pending": "Waiting for payment confirmation. It will unlock automatically.",
-
 	"help.title": "How to Play",
 	"help.1": "Drag a glass block with your finger to move it.",
 	"help.2": "A block only collects sand of its own color. Move it to the top row, under that color.",
@@ -123,7 +113,6 @@
 	"help.4": "A full block is done. Collect all the sand to clear the stage.",
 	"help.5": "Clear a stage to get a travel postcard for your album.",
 	"help.6": "Stuck? Use Restart below to start over.",
-
 	"tut.drag": "Drag a glass block to move it",
 	"tut.color": "Blocks collect only their own color. Top row, under that sand!",
 	"tut.gravity": "Collect sand from below and the sand above falls down",
@@ -132,8 +121,21 @@
 	"tut.postcard": "Clear a stage to get a travel postcard for your album",
 	"tut.skip": "Skip guide",
 	"tut.step": "%d / %d",
-
 	"lang.ko": "한국어",
 	"lang.en": "English",
-	"lang.system": "Device setting"
+	"lang.system": "Device setting",
+	"map.journey": "Your journey",
+	"map.journey_line": "Postcards %d / %d · Destinations completed %d / %d",
+	"map.next_stage": "Continue · %s",
+	"map.card_postcards": "Postcards %d/%d",
+	"cont.done": "Completed",
+	"settings.sfx": "Effects\n%s",
+	"settings.music": "Music\n%s",
+	"settings.haptic": "Haptics\n%s",
+	"settings.sfx_cand": "Candidate sounds (dev synth): %s",
+	"settings.choose_language": "Choose language",
+	"save.recovered": "Your save had a problem and was restored from a backup.",
+	"store.offline": "You're offline. Connect to the internet and try again.",
+	"ads.failed": "Couldn't load an ad right now. Please try again later.",
+	"ads.removed": "Ads are removed."
 }
