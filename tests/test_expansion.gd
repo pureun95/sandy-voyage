@@ -33,6 +33,8 @@ func _init() -> void:
 	check(StageLoader.stages().size() == 12 + ex_ids.size(), "12 + %d expansion stages" % ex_ids.size())
 	check(StageLoader.get_stage("hawaii_01").get("expansion", false) == false, "released stages untouched")
 	var dests := {}
+	# Glass needs the Sfx autoload (not loaded in -s scripts): read the theme data directly.
+	var themes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/ui_themes.json")).destinations
 	for sid in ex_ids:
 		var s := StageLoader.get_stage(sid)
 		var dest: String = s.destination
@@ -56,7 +58,7 @@ func _init() -> void:
 		check(str(art.get("postcard_pending", "")).ends_with("%s_album_1024.png" % sid) and str(art.album_path).contains("/expansion/placeholder/"),
 			"%s shows its dev placeholder until %s_album_1024.png exists" % [sid, sid])
 		check(TravelCatalog.postcard_id(sid) == sid and StageLoader.reward_path(s) != str(art.puzzle_paths["128"]), "%s own postcard id, reward != puzzle" % sid)
-		check(Loc.subject(str(s.puzzle_subject_ko)) != "" and Glass.destination_theme(dest).id == dest, "%s subject + %s theme" % [sid, dest])
+		check(Loc.subject(str(s.puzzle_subject_ko)) != "" and themes.has(dest), "%s subject + %s theme" % [sid, dest])
 	for dest in dests:
 		check(TravelCatalog.is_built(dest), "%s built (playable in expansion mode)" % dest)
 	Loc.set_language("en")
