@@ -15,6 +15,8 @@ func _ready() -> void:
 	theme = UiKit.theme()
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_to_group("main_root")
+	_last_size = get_viewport().get_visible_rect().size
+	get_viewport().size_changed.connect(_on_viewport_resized)
 	var auto := ""
 	# Debug builds only: release builds never start the autopilot (Phase 2.3 release check).
 	for a in (OS.get_cmdline_user_args() if OS.is_debug_build() else PackedStringArray()):
@@ -36,6 +38,38 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		handle_back()
+	# Phase 6 life cycle: home button, app switch, screen lock, focus loss. Audio pauses in Sfx; the
+	# game cancels a held drag. Progress is saved at each clear (SaveStore writes atomically), so
+	# nothing else has to be flushed here.
+	elif what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		app_paused()
+
+
+func app_paused() -> void:
+	if is_instance_valid(_screen) and _screen.has_method("on_app_paused"):
+		_screen.on_app_paused()
+
+
+## Window / screen size changed: the game shifts its layout in place (keeps the puzzle); other
+## screens are rebuilt for the new size (same screen, same place). Debounced.
+var _resize_pending := false
+var _last_size := Vector2.ZERO
+
+
+func _on_viewport_resized() -> void:
+	if _resize_pending:
+		return
+	_resize_pending = true
+	await get_tree().create_timer(0.15).timeout
+	_resize_pending = false
+	var vs := get_viewport().get_visible_rect().size
+	if vs == _last_size or not is_instance_valid(_screen):
+		return
+	_last_size = vs
+	if _screen is GameScreen:
+		(_screen as GameScreen).refit()
+	elif _screen.has_method("go_back"):
+		refresh_screen()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -87,6 +121,10 @@ func show_home() -> HomeScreen:
 	h.map_requested.connect(func(): nav(show_world_map))
 	h.album_requested.connect(func(): nav(func(): show_album()))
 	_swap(h)
+	# Phase 6: the save was unreadable and came back from its backup; say so once.
+	if App.save != null and App.save.recovered_from != "":
+		App.save.recovered_from = ""
+		UiKit.toast(h, Loc.t("save.recovered"), 3.2)
 	return h
 
 
@@ -94,6 +132,7 @@ func show_world_map() -> WorldMapScreen:
 	var w := WorldMapScreen.new()
 	w.back_requested.connect(func(): nav(show_home))
 	w.continent_chosen.connect(func(cid): nav(func(): show_continent(cid)))
+	w.stage_chosen.connect(func(sid): nav(func(): show_game(sid)))
 	_swap(w)
 	return w
 
