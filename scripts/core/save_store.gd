@@ -32,14 +32,9 @@ static func _defaults() -> Dictionary:
 func load_data() -> void:
 	data = _defaults()
 	recovered_from = ""
-	var parsed: Variant = _read(path)
-	if not parsed is Dictionary:
-		for alt in ["bak", "tmp"]:
-			parsed = _read(path + "." + alt)
-			if parsed is Dictionary:
-				recovered_from = alt
-				push_warning("SaveStore: %s unreadable, recovered from .%s" % [path, alt])
-				break
+	var got := read_with_backup(path)
+	var parsed: Variant = got.data
+	recovered_from = got.from
 	if parsed is Dictionary:
 		for k in data:
 			if parsed.has(k) and typeof(parsed[k]) == typeof(data[k]):
@@ -63,29 +58,58 @@ static func _read(p: String) -> Variant:
 
 
 func save_data() -> bool:
-	var tmp := path + ".tmp"
+	return write_atomic(path, JSON.stringify(data, "\t"))
+
+
+## Phase 7: the Phase 6 write path as a helper shared with RunSave (user://run.json).
+## Writes `<p>.tmp`, then main -> `<p>.bak`, then `.tmp` -> main. False (and the old files kept)
+## when the disk refuses the write.
+static func write_atomic(p: String, text: String) -> bool:
+	var tmp := p + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		push_error("SaveStore: cannot write %s (%s)" % [tmp, FileAccess.get_open_error()])
 		return false
-	f.store_string(JSON.stringify(data, "\t"))
+	f.store_string(text)
 	f.flush()
 	var ok := f.get_error() == OK
 	f.close()
 	if not ok:
 		push_error("SaveStore: write error on %s" % tmp)
+		DirAccess.remove_absolute(tmp)
 		return false
 	# Replace: main -> .bak, .tmp -> main. A crash between the two renames leaves .bak (+ .tmp).
-	var bak := path + ".bak"
-	if FileAccess.file_exists(path):
+	var bak := p + ".bak"
+	if FileAccess.file_exists(p):
 		if FileAccess.file_exists(bak):
 			DirAccess.remove_absolute(bak)
-		DirAccess.rename_absolute(path, bak)
-	var err := DirAccess.rename_absolute(tmp, path)
+		DirAccess.rename_absolute(p, bak)
+	var err := DirAccess.rename_absolute(tmp, p)
 	if err != OK:
 		push_error("SaveStore: cannot move %s into place (%s)" % [tmp, err])
 		return false
 	return true
+
+
+## Reads `p` as JSON; when it is missing or does not parse, `.bak` then `.tmp`.
+## Returns {"data": Dictionary or null, "from": "" (main / nothing) | "bak" | "tmp"}.
+static func read_with_backup(p: String) -> Dictionary:
+	var parsed: Variant = _read(p)
+	if parsed is Dictionary:
+		return {"data": parsed, "from": ""}
+	for alt in ["bak", "tmp"]:
+		parsed = _read(p + "." + alt)
+		if parsed is Dictionary:
+			push_warning("SaveStore: %s unreadable, recovered from .%s" % [p, alt])
+			return {"data": parsed, "from": alt}
+	return {"data": null, "from": ""}
+
+
+## Removes `p` and its .tmp / .bak (a finished run must never come back from a backup).
+static func remove_all(p: String) -> void:
+	for f in [p, p + ".tmp", p + ".bak"]:
+		if FileAccess.file_exists(f):
+			DirAccess.remove_absolute(f)
 
 
 func mark_cleared(stage_id: String, destination_id: String) -> void:

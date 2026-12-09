@@ -100,7 +100,7 @@ func test_settings_panel() -> void:
 	check(Settings.resolution_switch_visible() == OS.is_debug_build(), "visibility follows build type")
 	await process_frame
 	app.save = real_save
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	SaveStore.remove_all(path)
 
 
 func test_resolution_setting() -> void:
@@ -152,4 +152,4 @@ func test_resolution_setting() -> void:
 	check(again.get_setting("sound") == false and int(again.get_setting("resolution")) == 64,
 		"other settings and the saved resolution kept")
 	app.save = real_save
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	SaveStore.remove_all(path)

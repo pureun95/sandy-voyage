@@ -5,6 +5,7 @@ extends SceneTree
 ##       --extra=res://tests/fixtures/gyeongju_01_layout_candidates.json \
 ##       --stages=gyeongju_01,gyeongju_01_wide,gyeongju_01_8x4 [--runs=12] [--cap=400]
 ##   A stage id may name a puzzle art variant: --stages=hawaii_01,hawaii_01:pop_palm
+##   --res=64 plays the 64 sand grid (default 128; Phase 7 difficulty candidates are checked at both).
 ## Per stage: one run with the validator policy (LevelSolver.find_next_tiered), then `runs` runs
 ## with a randomised policy (a random block among those that can reach their color alone; the
 ## tiered search only when none can). Per decision it records
@@ -15,6 +16,7 @@ extends SceneTree
 ## Drag counts come from policies, not from an optimal solver: compare them between layouts only.
 
 var cap := 400
+var res := 128
 
 
 func _init() -> void:
@@ -32,6 +34,8 @@ func _init() -> void:
 			runs = int(a.substr(7))
 		elif a.begins_with("--cap="):
 			cap = int(a.substr(6))
+		elif a.begins_with("--res="):
+			res = int(a.substr(6))
 	var out := {}
 	for id in ids:
 		# "stage_id:variant" plays a puzzle art variant (Phase 2.2), e.g. hawaii_01:pop_palm.
@@ -52,7 +56,7 @@ func _init() -> void:
 
 
 func _play(stage: Dictionary, seed: int) -> Dictionary:
-	var built := StageLoader.build(stage, 128)
+	var built := StageLoader.build(stage, res)
 	var game: SandGame = built.game
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
@@ -168,7 +172,7 @@ func _summarize(stage: Dictionary, rows: Array) -> Dictionary:
 	for r in rnd:
 		if str(r.status).begins_with("stuck") or r.status == "cap":
 			stuck[r.status] = int(stuck.get(r.status, 0)) + 1
-	return {"board": "%dx%d" % [stage.board.cols, stage.board.rows], "free_cells": free, "not_cleared": stuck,
+	return {"board": "%dx%d" % [stage.board.cols, stage.board.rows], "res": res, "free_cells": free, "not_cleared": stuck,
 		"policy": rows[0],
 		"random_runs": rnd.size(), "random_cleared": cleared,
 		"random_drags_min_med_max": [d[0], d[d.size() / 2], d[-1]] if not d.is_empty() else [],

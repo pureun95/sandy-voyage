@@ -32,7 +32,7 @@ func _init() -> void:
 	test_reward_and_save()
 	test_candidates()
 	for p in _tmp:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+		SaveStore.remove_all(p)
 	print("PASSED %d  FAILURES %d" % [passes, failures])
 	quit(1 if failures > 0 else 0)
 

@@ -15,6 +15,7 @@ extends SceneTree
 const MAX_STATES := 100000
 
 var cap := 300
+var res := 128
 
 
 func _init() -> void:
@@ -30,6 +31,8 @@ func _init() -> void:
 			ids = a.substr(9).split(",")
 		elif a.begins_with("--runs="):
 			runs = int(a.substr(7))
+		elif a.begins_with("--res="):
+			res = int(a.substr(6))
 	for id in ids:
 		var parts := id.split(":")
 		var stage := StageLoader.get_stage(parts[0])
@@ -59,7 +62,7 @@ func _range(a: Array) -> String:
 
 
 func _play(stage: Dictionary, seed: int, agg: Dictionary) -> void:
-	var g: SandGame = StageLoader.build(stage, 128).game
+	var g: SandGame = StageLoader.build(stage, res).game
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
 	var dt := 1.0 / 60.0

@@ -86,6 +86,6 @@ func _init() -> void:
 		check(s2.is_cleared(sid0) and TravelCatalog.total_postcards(s2) >= 0, "save with an expansion clear loads without expansion")
 		check(TravelCatalog.cleared_count(s2, "hawaii") == 0, "released progress unaffected")
 	for p in _tmp:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+		SaveStore.remove_all(p)
 	print("PASSED %d  FAILURES %d" % [passes, failures])
 	quit(1 if failures > 0 else 0)

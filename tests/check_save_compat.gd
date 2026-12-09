@@ -47,6 +47,6 @@ func _init() -> void:
 	var cont := TravelCatalog.continue_stage(s, none)
 	check(cont == "" or not cont.begins_with("gyeongju"), "continue never points to gyeongju without the pass (%s)" % cont)
 	print("    stamps=%d postcards=%d continue=%s" % [TravelCatalog.total_stamps(s), TravelCatalog.total_postcards(s), cont])
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp))
+	SaveStore.remove_all(tmp)
 	print("FAILURES: %d" % failures)
 	quit(1 if failures > 0 else 0)

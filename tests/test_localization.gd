@@ -74,6 +74,6 @@ func _init() -> void:
 	s2.load_data()
 	check(s2.is_cleared("hawaii_01") and TravelCatalog.postcard_id("hawaii_01") == "hawaii_01", "cleared in English, read in Korean")
 	check(JSON.stringify(s2.data).find("Hawaii") < 0, "save holds ids, not display names")
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	SaveStore.remove_all(path)
 	print("PASSED %d  FAILURES %d" % [passes, failures])
 	quit(1 if failures > 0 else 0)
