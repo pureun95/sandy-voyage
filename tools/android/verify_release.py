@@ -71,8 +71,10 @@ def preflight():
     check(path == "build/android/sandy_voyage_%s_%s.aab" % (name, code),
           "export_path matches version: %s" % path)
     perms = cp.get(opt, "permissions/custom_permissions", fallback="")
-    on_perms = [k for k, v in cp.items(opt) if k.startswith("permissions/") and v == "true"]
-    check(perms == "PackedStringArray()" and not on_perms, "no permissions requested")
+    on_perms = sorted(k.split("/", 1)[1] for k, v in cp.items(opt) if k.startswith("permissions/") and v == "true")
+    # Phase 7: only the permissions in release_expectations.json (VIBRATE for haptics), nothing custom.
+    want = sorted(p.split(".")[-1].lower() for p in EXP["allowed_permissions"])
+    check(perms == "PackedStringArray()" and on_perms == want, "permissions requested %s (allowed %s)" % (on_perms, want))
     excl = unquote(cp.get(sec, "exclude_filter", fallback=""))
     for e in EXP["export_exclude_must_contain"]:
         check(e in [x.strip() for x in excl.split(",")], "exclude_filter has %s" % e)

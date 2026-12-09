@@ -12,13 +12,25 @@ extends Node
 ## - Settings (saved): sound (effects), music, haptic. Each is independent.
 ## - Overlap: per-event voice limit + minimum interval; a fixed pool of players.
 ## - App life cycle: paused/backgrounded -> music paused and effects stopped; resumed -> music
-##   continues where it was. Haptics need the VIBRATE permission in the Android export preset
-##   (not enabled yet: an owner decision, see the Phase 6 report) and a device to verify.
+##   continues where it was.
+##
+## Phase 7:
+## - Haptics: the Android presets request VIBRATE (owner approved). A vibration only starts when the
+##   setting is on, the app is in the foreground, the device is a phone (feature "mobile") and the
+##   throttle allows it: never while the previous pattern is still running (unless the new one is
+##   stronger), never closer than HAPTIC_MIN_GAP, at most HAPTIC_PER_SECOND in any second. Patterns
+##   stay short (12-45 ms). Felt strength is unverified until a device test.
+## - Release builds never load the development candidates (`_load_streams(cfg, debug)`); a missing
+##   or unreadable file is skipped silently (no error, the event is just silent).
+## - Debug: SoundTest panel (settings) plays every event and the music loop one by one.
 
 const SOUNDS_PATH := "res://data/sounds.json"
 const POOL_SIZE := 8
 ## Haptic patterns: duration ms, amplitude 0..1 (Input.vibrate_handheld; amplitude needs Android 8+).
-const HAPTICS := {"light": [12, 0.35], "medium": [22, 0.6], "heavy": [40, 0.9], "success": [60, 0.7]}
+const HAPTICS := {"light": [12, 0.35], "medium": [22, 0.6], "heavy": [36, 0.9], "success": [45, 0.7]}
+const HAPTIC_RANK := {"light": 0, "medium": 1, "heavy": 2, "success": 2}
+const HAPTIC_MIN_GAP := 0.05
+const HAPTIC_PER_SECOND := 6
 
 var _streams := {}
 var _limits := {}        # event -> {"voices": int, "interval": float}
@@ -30,7 +42,18 @@ var _music: AudioStreamPlayer
 var _music_stream: AudioStream
 var _paused := false
 var _last_haptic := -1.0
+var _haptic_until := -1.0        # the running pattern ends at this time
+var _haptic_rank := -1
+var _haptic_window: Array[float] = []   # start times in the last second
 var using_candidates := false   # debug: the in-house candidate sounds are mapped
+## Stats / test hooks (Phase 7). `force_mobile` lets desktop tests exercise the haptic gate;
+## `dry_run` counts vibrations without calling the OS.
+var haptic_requests := 0
+var haptic_fired := 0
+var haptic_blocked := {}
+var force_mobile := false
+var dry_run := false
+var load_skipped: Array[String] = []   # mapped files that do not exist in this build
 
 
 func _ready() -> void:
@@ -53,29 +76,45 @@ func _ready() -> void:
 	refresh_music.call_deferred()
 
 
-func _load_streams(cfg: Dictionary) -> void:
+func _load_streams(cfg: Dictionary, debug := OS.is_debug_build()) -> void:
 	_streams.clear()
-	var events: Dictionary = cfg.get("events", {})
+	load_skipped.clear()
+	var ev_cfg: Variant = cfg.get("events", {})
+	var events: Dictionary = ev_cfg if ev_cfg is Dictionary else {}
 	var music_path := str(cfg.get("music", ""))
-	using_candidates = OS.is_debug_build() and _setting("sfx_candidates", true)
+	using_candidates = debug and _setting("sfx_candidates", true)
 	if using_candidates:
-		var cand: Dictionary = cfg.get("candidates", {})
-		events = cand.get("events", events)
+		var cand_v: Variant = cfg.get("candidates", {})
+		var cand: Dictionary = cand_v if cand_v is Dictionary else {}
+		var cev: Variant = cand.get("events", events)
+		events = cev if cev is Dictionary else events
 		music_path = str(cand.get("music", music_path))
 	for ev in events:
 		var path := str(events[ev])
-		if path != "" and ResourceLoader.exists(path):
-			_streams[ev] = load(path)
-	_music_stream = load(music_path) if music_path != "" and ResourceLoader.exists(music_path) else null
+		if path == "":
+			continue
+		var s: Resource = load(path) if ResourceLoader.exists(path) else null
+		if s is AudioStream:
+			_streams[ev] = s
+		else:
+			load_skipped.append(path)
+	_music_stream = null
+	if music_path != "":
+		var m: Resource = load(music_path) if ResourceLoader.exists(music_path) else null
+		if m is AudioStream:
+			_music_stream = m
+		else:
+			load_skipped.append(music_path)
 	if _music_stream is AudioStreamWAV:
 		(_music_stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
 		(_music_stream as AudioStreamWAV).loop_end = int((_music_stream as AudioStreamWAV).get_length() * (_music_stream as AudioStreamWAV).mix_rate)
 
 
-## Debug: switch between the release mapping and the in-house candidate sounds.
-func reload() -> void:
+## Debug: switch between the release mapping and the in-house candidate sounds. `debug` false
+## loads exactly what a release build loads (tests).
+func reload(debug := OS.is_debug_build()) -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SOUNDS_PATH))
-	_load_streams(parsed if parsed is Dictionary else {})
+	_load_streams(parsed if parsed is Dictionary else {}, debug)
 	if _music != null:
 		_music.stop()
 		refresh_music()
@@ -146,14 +185,40 @@ func play(event: String, volume_db := 0.0, min_interval := 0.0, pitch := 0.0) ->
 
 ## Light / medium / heavy / success vibration on phones (no-op on desktop or when switched off).
 func haptic(kind := "light") -> void:
-	if _paused or not haptic_enabled() or not OS.has_feature("mobile"):
+	haptic_requests += 1
+	var why := _haptic_gate(kind)
+	if why != "":
+		haptic_blocked[why] = int(haptic_blocked.get(why, 0)) + 1
 		return
-	var now := Time.get_ticks_msec() / 1000.0
-	if now - _last_haptic < 0.05:   # never buzz continuously
-		return
-	_last_haptic = now
 	var h: Array = HAPTICS.get(kind, HAPTICS.light)
-	Input.vibrate_handheld(int(h[0]), float(h[1]))
+	var now := Time.get_ticks_msec() / 1000.0
+	_last_haptic = now
+	_haptic_until = now + float(h[0]) / 1000.0
+	_haptic_rank = int(HAPTIC_RANK.get(kind, 0))
+	_haptic_window.append(now)
+	haptic_fired += 1
+	if not dry_run:
+		Input.vibrate_handheld(int(h[0]), float(h[1]))
+
+
+## "" when a vibration of `kind` may start now, else the reason (stats / tests).
+func _haptic_gate(kind: String) -> String:
+	if not haptic_enabled():
+		return "off"
+	if _paused:
+		return "background"
+	if not (OS.has_feature("mobile") or force_mobile):
+		return "no_device"
+	var now := Time.get_ticks_msec() / 1000.0
+	if now < _haptic_until and int(HAPTIC_RANK.get(kind, 0)) <= _haptic_rank:
+		return "overlap"
+	if now - _last_haptic < HAPTIC_MIN_GAP:
+		return "gap"
+	while not _haptic_window.is_empty() and now - _haptic_window[0] >= 1.0:
+		_haptic_window.pop_front()
+	if _haptic_window.size() >= HAPTIC_PER_SECOND:
+		return "rate"
+	return ""
 
 
 ## Starts / stops the music to match the setting (call after changing it).
@@ -167,6 +232,33 @@ func refresh_music() -> void:
 			_music.play()
 		_music.stream_paused = false
 	elif _music.playing:
+		_music.stop()
+
+
+## Debug sound test (SoundTestPanel): the mapped stream of an event.
+func event_info(event: String) -> Dictionary:
+	var s: AudioStream = _streams.get(event)
+	return {"has_stream": s != null, "seconds": s.get_length() if s != null else 0.0,
+		"path": s.resource_path if s != null else "", "limits": _limits.get(event, {})}
+
+
+func music_seconds() -> float:
+	return _music_stream.get_length() if _music_stream != null else 0.0
+
+
+func music_loops() -> bool:
+	return _music_stream is AudioStreamWAV and (_music_stream as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_DISABLED
+
+
+## Debug: plays / stops the music loop regardless of the music setting (sound test only).
+func test_music(on: bool) -> void:
+	if _music == null or _music_stream == null:
+		return
+	if on:
+		_music.stream = _music_stream
+		_music.stream_paused = false
+		_music.play()
+	else:
 		_music.stop()
 
 
